@@ -22,7 +22,7 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 1. Copiar el MP4 a `videos/<slug>.mp4` (slug corto, en minúsculas, por tema y no por
    número de capítulo, para que no cambie si el libro se renumera).
 2. Agregar o editar su entrada en `reels.json`.
-3. Correr `python3 tools/generar.py` (necesita `pip install qrcode` y `ffmpeg`).
+3. Correr `python3 tools/generar.py` (necesita `pip install "qrcode[pil]"` y `ffmpeg`).
 4. Subir los cambios a `main`. GitHub Pages publica en uno o dos minutos.
 
 Para reemplazar un video ya impreso en el libro se sobrescribe el MP4 con el mismo
