@@ -1,5 +1,502 @@
 {
   "libro": "Matemática 3",
   "base_url": "https://aulataller.github.io/matematica-3",
-  "reels": []
+  "reels": [
+    {
+      "slug": "cifra-por-cifra",
+      "titulo": "Un punto, cifra por cifra",
+      "capitulo": "C1",
+      "seccion": "§1",
+      "tema": "Un punto para cada decimal",
+      "poster_s": 70
+    },
+    {
+      "slug": "en-los-dos-o-en-alguno",
+      "titulo": "En los dos o en alguno",
+      "capitulo": "C1",
+      "seccion": "§2.1",
+      "tema": "Intersección y unión de intervalos",
+      "poster_s": 68
+    },
+    {
+      "slug": "distancia-al-centro",
+      "titulo": "Cerca o lejos de un centro",
+      "capitulo": "C1",
+      "seccion": "§3",
+      "tema": "Módulo y distancia",
+      "poster_s": 70
+    },
+    {
+      "slug": "sumar-aproximaciones",
+      "titulo": "La duda también se suma",
+      "capitulo": "C1",
+      "seccion": "§4",
+      "tema": "Error al sumar aproximaciones",
+      "poster_s": 67
+    },
+    {
+      "slug": "un-irracional-en-medio",
+      "titulo": "Siempre hay un irracional",
+      "capitulo": "C1",
+      "seccion": "§4.1",
+      "tema": "Irracionales entre racionales",
+      "poster_s": 66
+    },
+    {
+      "slug": "exponente-par-o-impar",
+      "titulo": "¿Dos, una o ninguna?",
+      "capitulo": "C2",
+      "seccion": "§1",
+      "tema": "Raíz enésima",
+      "poster_s": 67
+    },
+    {
+      "slug": "juntar-radicales",
+      "titulo": "La misma medida",
+      "capitulo": "C2",
+      "seccion": "§3",
+      "tema": "Suma de radicales",
+      "poster_s": 67
+    },
+    {
+      "slug": "doblar-la-hoja",
+      "titulo": "La hoja que no cambia de forma",
+      "capitulo": "C2",
+      "seccion": "§4.1",
+      "tema": "Proporción de la hoja A4",
+      "poster_s": 70
+    },
+    {
+      "slug": "pasos-del-exponente",
+      "titulo": "Exponentes que no son enteros",
+      "capitulo": "C2",
+      "seccion": "§5",
+      "tema": "Exponente racional",
+      "poster_s": 75
+    },
+    {
+      "slug": "lo-que-sobra",
+      "titulo": "Lo que sobra es un cuadrado",
+      "capitulo": "C3",
+      "seccion": "§1",
+      "tema": "Trinomio cuadrado perfecto",
+      "poster_s": 67
+    },
+    {
+      "slug": "el-termino-del-medio",
+      "titulo": "El número del medio",
+      "capitulo": "C3",
+      "seccion": "§2.2",
+      "tema": "Factorizar un trinomio",
+      "poster_s": 77
+    },
+    {
+      "slug": "escalera-doble",
+      "titulo": "Dos escaleras iguales",
+      "capitulo": "C3",
+      "seccion": "§3",
+      "tema": "Suma de los primeros naturales",
+      "poster_s": 70
+    },
+    {
+      "slug": "cuarenta-aciertos",
+      "titulo": "Cuarenta aciertos y un error",
+      "capitulo": "C3",
+      "seccion": "§4.1",
+      "tema": "Ejemplos y contraejemplos",
+      "poster_s": 72
+    },
+    {
+      "slug": "recta-con-hueco",
+      "titulo": "Una recta con un hueco",
+      "capitulo": "C3",
+      "seccion": "§5",
+      "tema": "Simplificar expresiones racionales",
+      "poster_s": 79
+    },
+    {
+      "slug": "sombras-del-grafico",
+      "titulo": "Las sombras de un gráfico",
+      "capitulo": "C4",
+      "seccion": "§1",
+      "tema": "Dominio e imagen",
+      "poster_s": 68
+    },
+    {
+      "slug": "signo-por-tramos",
+      "titulo": "¿Dónde cambia el signo?",
+      "capitulo": "C4",
+      "seccion": "§2",
+      "tema": "Positividad y negatividad",
+      "poster_s": 76
+    },
+    {
+      "slug": "comparar-dos-entradas",
+      "titulo": "Comparar cualquier par",
+      "capitulo": "C4",
+      "seccion": "§3",
+      "tema": "Crecimiento y decrecimiento",
+      "poster_s": 70
+    },
+    {
+      "slug": "el-segundo-micro",
+      "titulo": "El segundo micro",
+      "capitulo": "C4",
+      "seccion": "§4",
+      "tema": "Desplazar un gráfico",
+      "poster_s": 69
+    },
+    {
+      "slug": "todas-pasan-por-ahi",
+      "titulo": "Todas pasan por ahí",
+      "capitulo": "C5",
+      "seccion": "§2",
+      "tema": "Sistemas equivalentes",
+      "poster_s": 75
+    },
+    {
+      "slug": "todas-gallinas",
+      "titulo": "Si fueran todas gallinas",
+      "capitulo": "C5",
+      "seccion": "§2.1",
+      "tema": "Reducción",
+      "poster_s": 82
+    },
+    {
+      "slug": "tapar-lo-que-no",
+      "titulo": "Tapar lo que no cumple",
+      "capitulo": "C5",
+      "seccion": "§5",
+      "tema": "Región de un sistema de inecuaciones",
+      "poster_s": 70
+    },
+    {
+      "slug": "la-ultima-esquina",
+      "titulo": "La última esquina",
+      "capitulo": "C5",
+      "seccion": "§5",
+      "tema": "Programación lineal",
+      "poster_s": 72
+    },
+    {
+      "slug": "parabola-de-cerca",
+      "titulo": "De cerca, casi recta",
+      "capitulo": "C6",
+      "seccion": "§1",
+      "tema": "Forma de la parábola",
+      "poster_s": 74
+    },
+    {
+      "slug": "mover-la-parabola",
+      "titulo": "De x² a cualquier parábola",
+      "capitulo": "C6",
+      "seccion": "§3",
+      "tema": "Forma canónica",
+      "poster_s": 76
+    },
+    {
+      "slug": "el-mejor-rectangulo",
+      "titulo": "¿Cuánto se pierde?",
+      "capitulo": "C6",
+      "seccion": "§3.1",
+      "tema": "Área máxima con perímetro fijo",
+      "poster_s": 78
+    },
+    {
+      "slug": "camino-del-vertice",
+      "titulo": "¿Por dónde viaja el vértice?",
+      "capitulo": "C6",
+      "seccion": "§5",
+      "tema": "Parámetros de la parábola",
+      "poster_s": 66
+    },
+    {
+      "slug": "completar-el-cuadrado",
+      "titulo": "La esquina que falta",
+      "capitulo": "C7",
+      "seccion": "§3",
+      "tema": "Completar cuadrados",
+      "poster_s": 74
+    },
+    {
+      "slug": "quitar-dos-franjas",
+      "titulo": "La esquina que se quitó dos veces",
+      "capitulo": "C7",
+      "seccion": "§3",
+      "tema": "Completar cuadrados con término negativo",
+      "poster_s": 77
+    },
+    {
+      "slug": "eje-y-distancia",
+      "titulo": "Leer la fórmula en el gráfico",
+      "capitulo": "C7",
+      "seccion": "§4",
+      "tema": "Fórmula resolvente",
+      "poster_s": 79
+    },
+    {
+      "slug": "dos-cortes-uno-ninguno",
+      "titulo": "Dos cortes, uno, ninguno",
+      "capitulo": "C7",
+      "seccion": "§4",
+      "tema": "Discriminante",
+      "poster_s": 77
+    },
+    {
+      "slug": "suma-y-producto",
+      "titulo": "Suman 14 y multiplicados dan 33",
+      "capitulo": "C7",
+      "seccion": "§4.1",
+      "tema": "Suma y producto de las soluciones",
+      "poster_s": 77
+    },
+    {
+      "slug": "centro-del-giro",
+      "titulo": "¿Alrededor de dónde giró?",
+      "capitulo": "C8",
+      "seccion": "§3",
+      "tema": "Rotación",
+      "poster_s": 75
+    },
+    {
+      "slug": "ejes-paralelos",
+      "titulo": "Dos espejos paralelos",
+      "capitulo": "C8",
+      "seccion": "§4",
+      "tema": "Componer simetrías: traslación",
+      "poster_s": 76
+    },
+    {
+      "slug": "ejes-que-se-cortan",
+      "titulo": "Dos espejos que se cortan",
+      "capitulo": "C8",
+      "seccion": "§4",
+      "tema": "Componer simetrías: rotación",
+      "poster_s": 67
+    },
+    {
+      "slug": "monedas-entre-espejos",
+      "titulo": "Monedas entre dos espejos",
+      "capitulo": "C8",
+      "seccion": "§4.1",
+      "tema": "Dos espejos",
+      "poster_s": 68
+    },
+    {
+      "slug": "espejos-de-un-cubo",
+      "titulo": "¿Cuántos espejos tiene un cubo?",
+      "capitulo": "C8",
+      "seccion": "§6",
+      "tema": "Planos de simetría",
+      "poster_s": 71
+    },
+    {
+      "slug": "mitad-del-central",
+      "titulo": "El ángulo del borde y el del centro",
+      "capitulo": "C9",
+      "seccion": "§1",
+      "tema": "Ángulo inscripto y central",
+      "poster_s": 75
+    },
+    {
+      "slug": "desde-la-tribuna",
+      "titulo": "Desde qué lugar se ve igual",
+      "capitulo": "C9",
+      "seccion": "§2",
+      "tema": "Mismo arco, mismo ángulo",
+      "poster_s": 80
+    },
+    {
+      "slug": "esquina-de-una-hoja",
+      "titulo": "Una hoja que dibuja un círculo",
+      "capitulo": "C9",
+      "seccion": "§2",
+      "tema": "Ángulo en una semicircunferencia",
+      "poster_s": 79
+    },
+    {
+      "slug": "tres-alturas",
+      "titulo": "¿Por qué se cortan las tres?",
+      "capitulo": "C9",
+      "seccion": "§4.1",
+      "tema": "Ortocentro",
+      "poster_s": 69
+    },
+    {
+      "slug": "de-dos-cortes-a-uno",
+      "titulo": "De dos cortes a uno",
+      "capitulo": "C9",
+      "seccion": "§5",
+      "tema": "Recta tangente",
+      "poster_s": 78
+    },
+    {
+      "slug": "ampliar-con-rayos",
+      "titulo": "Ampliar desde un punto",
+      "capitulo": "C10",
+      "seccion": "§1",
+      "tema": "Homotecia",
+      "poster_s": 74
+    },
+    {
+      "slug": "razon-negativa",
+      "titulo": "Del otro lado del centro",
+      "capitulo": "C10",
+      "seccion": "§2",
+      "tema": "Homotecia de razón negativa",
+      "poster_s": 73
+    },
+    {
+      "slug": "el-doble-de-area",
+      "titulo": "El doble de área",
+      "capitulo": "C10",
+      "seccion": "§4",
+      "tema": "Razón y área",
+      "poster_s": 67
+    },
+    {
+      "slug": "dos-partes-y-una",
+      "titulo": "Dos partes y una",
+      "capitulo": "C10",
+      "seccion": "§5",
+      "tema": "Baricentro",
+      "poster_s": 75
+    },
+    {
+      "slug": "tiras-en-equilibrio",
+      "titulo": "¿Dónde se sostiene?",
+      "capitulo": "C10",
+      "seccion": "§5",
+      "tema": "Equilibrio y medianas",
+      "poster_s": 73
+    },
+    {
+      "slug": "un-cociente-fijo",
+      "titulo": "Un cociente que no cambia",
+      "capitulo": "C11",
+      "seccion": "§1",
+      "tema": "Razones trigonométricas",
+      "poster_s": 82
+    },
+    {
+      "slug": "al-doble-de-distancia",
+      "titulo": "Al doble de distancia",
+      "capitulo": "C11",
+      "seccion": "§4",
+      "tema": "Ángulo de elevación",
+      "poster_s": 72
+    },
+    {
+      "slug": "pitagoras-con-correccion",
+      "titulo": "Pitágoras con corrección",
+      "capitulo": "C11",
+      "seccion": "§5",
+      "tema": "Teorema del coseno",
+      "poster_s": 79
+    },
+    {
+      "slug": "seno-y-coseno",
+      "titulo": "Un radio que dibuja dos curvas",
+      "capitulo": "C11",
+      "seccion": "§6",
+      "tema": "Gráficos de seno y coseno",
+      "poster_s": 72
+    },
+    {
+      "slug": "franja-de-la-media",
+      "titulo": "¿Dónde puede estar la media?",
+      "capitulo": "C12",
+      "seccion": "§1",
+      "tema": "Media con datos agrupados",
+      "poster_s": 81
+    },
+    {
+      "slug": "percentil-del-grupo",
+      "titulo": "Creció y bajó de percentil",
+      "capitulo": "C12",
+      "seccion": "§3",
+      "tema": "Percentiles",
+      "poster_s": 79
+    },
+    {
+      "slug": "cuatro-cuartos",
+      "titulo": "Un tramo largo, ¿más datos?",
+      "capitulo": "C12",
+      "seccion": "§4",
+      "tema": "Diagrama de caja",
+      "poster_s": 77
+    },
+    {
+      "slug": "alejar-un-dato",
+      "titulo": "Alejar un solo dato",
+      "capitulo": "C12",
+      "seccion": "§6",
+      "tema": "Datos atípicos",
+      "poster_s": 81
+    },
+    {
+      "slug": "letras-repetidas",
+      "titulo": "Cuando hay letras repetidas",
+      "capitulo": "C13",
+      "seccion": "§1",
+      "tema": "Ordenar con repetidos",
+      "poster_s": 77
+    },
+    {
+      "slug": "caminos-y-palabras",
+      "titulo": "Un camino es una palabra",
+      "capitulo": "C13",
+      "seccion": "§2",
+      "tema": "Contar caminos",
+      "poster_s": 70
+    },
+    {
+      "slug": "numeros-en-las-esquinas",
+      "titulo": "Un número en cada esquina",
+      "capitulo": "C13",
+      "seccion": "§3.1",
+      "tema": "Triángulo de Pascal",
+      "poster_s": 73
+    },
+    {
+      "slug": "una-letra-de-cada-uno",
+      "titulo": "Elegir una letra de cada uno",
+      "capitulo": "C13",
+      "seccion": "§5",
+      "tema": "Potencia de un binomio",
+      "poster_s": 69
+    },
+    {
+      "slug": "sobre-que-total",
+      "titulo": "¿Sobre qué total?",
+      "capitulo": "C14",
+      "seccion": "§2",
+      "tema": "Probabilidad condicional",
+      "poster_s": 80
+    },
+    {
+      "slug": "saberlo-cambia-algo",
+      "titulo": "¿Saberlo cambia algo?",
+      "capitulo": "C14",
+      "seccion": "§3",
+      "tema": "Independencia",
+      "poster_s": 74
+    },
+    {
+      "slug": "tres-puertas",
+      "titulo": "¿Conviene cambiar?",
+      "capitulo": "C14",
+      "seccion": "§4.1",
+      "tema": "Las tres puertas",
+      "poster_s": 70
+    },
+    {
+      "slug": "dio-positivo",
+      "titulo": "Dio positivo. ¿Está enfermo?",
+      "capitulo": "C14",
+      "seccion": "§5",
+      "tema": "Falsos positivos",
+      "poster_s": 79
+    }
+  ]
 }
