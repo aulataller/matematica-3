@@ -3,7 +3,7 @@
 Microvideos verticales que acompañan el libro *Matemática 3*. Cada reel tiene una
 página propia, y los códigos QR del libro apuntan a esas páginas:
 
-    https://aulataller.github.io/matematica-3/r/<slug>/
+    https://aperisse.com.ar/matematica-3/r/<slug>/
 
 | Reel | Libro | Dirección |
 |---|---|---|

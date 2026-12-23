@@ -66,9 +66,14 @@ def pagina(titulo, cuerpo, nivel):
 """
 
 
+# Con la máscara automática, OpenCV no lee estos códigos en tamaños chicos.
+MASCARAS = {"desde-la-tribuna": 0}
+
+
 def qr(url, slug):
     (RAIZ / "qr").mkdir(exist_ok=True)
-    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2)
+    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2,
+                      mask_pattern=MASCARAS.get(slug))
     q.add_data(url)
     q.make(fit=True)
     q.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(RAIZ / "qr" / f"{slug}.svg")
