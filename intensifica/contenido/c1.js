@@ -146,7 +146,7 @@ return {
       ]
     },
     {
-      id: 'cotas', t: 'Calcular con cotas', sec: 'Sección 4', pag: '12 a 14', antes: ['recta'],
+      id: 'cotas', t: 'Calcular con cotas', sec: 'Sección 4', pag: '13 a 15', antes: ['recta'],
       meta: 'Acotar una suma o un producto de irracionales y saber qué cifras son seguras.',
       esencial: [
         ['Una cota es un valor que queda por debajo o por encima.', `${m(`2,64 &lt; ${raiz(7)} &lt; 2,65`)}`],
@@ -278,7 +278,7 @@ return {
       ]
     },
     {
-      id: 'entre', t: 'Siempre hay otro en el medio', sec: 'Sección 4.1', pag: '14 a 16', antes: ['cotas'],
+      id: 'entre', t: 'Siempre hay otro en el medio', sec: 'Sección 4.1', pag: '15 y 16', antes: ['cotas'],
       meta: 'Encontrar un racional y un irracional entre dos números distintos.',
       esencial: [
         ['Entre dos reales distintos hay un racional y un irracional.', 'Se puede repetir con el número nuevo: hay infinitos de cada clase.'],

@@ -8,12 +8,12 @@ const esc = (h, k) => { let s = ''; for (let i = 0; i < h; i++) for (let j = 0; 
 return {
   num: 3, titulo: 'Expresiones algebraicas: factorización, patrones y demostraciones', corto: 'expresiones algebraicas', neg: true,
   mapa: [['productos', 'patrones'], ['factorizar', 'probar'], ['cero', 'dominio']],
-  fuera: 'La fórmula que parece dar siempre primos (sección 4.1, página 37) y los capicúas (sección 4, página 37) no están en esta ruta: si entran, estudialos del libro.',
+  fuera: 'La fórmula que parece dar siempre primos (sección 4.1, página 38) y los capicúas (sección 4, página 38) no están en esta ruta: si entran, estudialos del libro.',
   pregunta: 'si multiplicás dos números que difieren en 2 y sumás 1, siempre da un cuadrado. ¿Por qué?',
 
   temas: [
     {
-      id: 'productos', t: 'Multiplicar binomios', sec: 'Sección 1', pag: '31 y 32', antes: [],
+      id: 'productos', t: 'Multiplicar binomios', sec: 'Sección 1', pag: '32 y 33', antes: [],
       meta: 'Desarrollar un producto de dos binomios y reconocer la suma por diferencia.',
       esencial: [
         ['Cada término del primero multiplica a cada término del segundo.', 'Es la distributiva, dos veces.'],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'patrones', t: 'Sucesiones, patrones y sumas', sec: 'Sección 3', pag: '34 a 36', antes: [],
+      id: 'patrones', t: 'Sucesiones, patrones y sumas', sec: 'Sección 3', pag: '35 a 37', antes: [],
       meta: 'Encontrar el término que ocupa el lugar n y sumar los primeros naturales.',
       esencial: [
         ['El término n-ésimo es una fórmula que da el número según su lugar.', `${m(`2${N}`)} da los pares: 2, 4, 6...`],
@@ -144,7 +144,7 @@ return {
       ]
     },
     {
-      id: 'factorizar', t: 'Factorizar', sec: 'Secciones 2 y 2.2', pag: '33 y 34', antes: ['productos'],
+      id: 'factorizar', t: 'Factorizar', sec: 'Secciones 2 y 2.2', pag: '33 a 35', antes: ['productos'],
       meta: 'Escribir una suma como un producto, reconociendo tres formas.',
       esencial: [
         ['Factorizar es pasar de una suma a un producto.', 'El valor no cambia: es la misma expresión escrita de otra manera.'],
@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'probar', t: 'Demostraciones con letras', sec: 'Sección 4', pag: '37 y 38', antes: ['patrones'],
+      id: 'probar', t: 'Demostraciones con letras', sec: 'Sección 4', pag: '37 a 39', antes: ['patrones'],
       meta: 'Probar que algo vale siempre, o mostrar que no con un contraejemplo.',
       esencial: [
         ['Los ejemplos no prueban que algo vale siempre.', 'Siempre queda un número sin probar.'],
@@ -278,7 +278,7 @@ return {
       ]
     },
     {
-      id: 'cero', t: 'Resolver con el producto cero', sec: 'Sección 2.1', pag: '33 y 34', antes: ['factorizar'],
+      id: 'cero', t: 'Resolver con el producto cero', sec: 'Sección 2.1', pag: '34', antes: ['factorizar'],
       meta: 'Usar la factorización para resolver una ecuación.',
       esencial: [
         ['Si un producto da 0, algún factor es 0.', `Si ${m(`(${x} − 5)(${x} + 1) = 0`)}, entonces ${m(`${x} − 5 = 0`)} o ${m(`${x} + 1 = 0`)}.`],
@@ -343,7 +343,7 @@ return {
       ]
     },
     {
-      id: 'dominio', t: 'Expresiones con denominador', sec: 'Sección 5', pag: '38 a 40', antes: ['factorizar'],
+      id: 'dominio', t: 'Expresiones con denominador', sec: 'Sección 5', pag: '39 y 40', antes: ['factorizar'],
       meta: 'Simplificar una expresión y decir para qué números vale.',
       esencial: [
         ['No se puede dividir por 0.', `${m(fr(`${x2} − 9`, `${x} − 3`))} no está definida en 3.`],

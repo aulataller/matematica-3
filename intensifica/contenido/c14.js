@@ -15,13 +15,13 @@ function arbol(r, h, fin, rot) {
 return {
   num: 14, titulo: 'Probabilidad condicional e independencia', corto: 'probabilidad condicional',
   mapa: [['tabla'], ['condicional'], ['independencia', 'arboles'], ['test']],
-  fuera: 'La prueba de la regla del producto (sección 3, página 169) no está en esta ruta: si entra, estudiala del libro. El juego de las tres puertas (sección 4.1, página 170) está solo en el video del tema de árboles.',
+  fuera: 'La prueba de la regla del producto (sección 3, página 170) no está en esta ruta: si entra, estudiala del libro. El juego de las tres puertas (sección 4.1, página 171) está solo en el video del tema de árboles.',
   previo: 'Este capítulo usa la probabilidad con casos igualmente probables (Matemática 2). El libro la recuerda en la sección 1. Las fracciones se pueden dejar sin simplificar.',
   pregunta: 'un filtro de correo casi siempre acierta. Si marca un mensaje como no deseado, ¿es seguro que lo es?',
 
   temas: [
     {
-      id: 'tabla', t: 'Tablas de doble entrada', sec: 'Sección 1', pag: '166 y 167', antes: [],
+      id: 'tabla', t: 'Tablas de doble entrada', sec: 'Sección 1', pag: '167 y 168', antes: [],
       meta: 'Leer "y", "o" y "no" en una tabla.',
       esencial: [
         ['"A y B" es una celda.', 'Los casos que cumplen las dos cosas.'],
@@ -84,7 +84,7 @@ return {
       ]
     },
     {
-      id: 'condicional', t: 'Probabilidad condicional', sec: 'Sección 2', pag: '167 y 168', antes: ['tabla'],
+      id: 'condicional', t: 'Probabilidad condicional', sec: 'Sección 2', pag: '168 y 169', antes: ['tabla'],
       meta: 'Calcular una probabilidad cuando ya sabés algo.',
       esencial: [
         ['Si ya sabés que pasó B, la tabla se achica.', 'Solo importan los casos de B.'],
@@ -146,7 +146,7 @@ return {
       ]
     },
     {
-      id: 'independencia', t: 'Independencia', sec: 'Sección 3', pag: '168 a 170', antes: ['condicional'],
+      id: 'independencia', t: 'Independencia', sec: 'Sección 3', pag: '169 y 170', antes: ['condicional'],
       meta: 'Decidir si saber una cosa cambia la probabilidad de otra.',
       esencial: [
         ['Son independientes si saber una no cambia la otra.', `${cond('A', 'B')} = P(A).`],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'arboles', t: 'Árboles', sec: 'Sección 4', pag: '170 y 171', antes: ['condicional'],
+      id: 'arboles', t: 'Árboles', sec: 'Sección 4', pag: '170 a 172', antes: ['condicional'],
       meta: 'Calcular probabilidades en dos pasos.',
       esencial: [
         ['Cada rama lleva su probabilidad.', 'Las que salen de un mismo punto suman 1.'],
@@ -270,7 +270,7 @@ return {
       ]
     },
     {
-      id: 'test', t: 'Probabilidad condicional en un test médico', sec: 'Sección 5', pag: '171 a 173', antes: ['independencia', 'arboles'],
+      id: 'test', t: 'Probabilidad condicional en un test médico', sec: 'Sección 5', pag: '172 y 173', antes: ['independencia', 'arboles'],
       meta: 'Saber cuánto creerle a un aviso.',
       esencial: [
         ['Imaginá 1.000 casos y armá la tabla.', 'Los porcentajes pasan a ser cantidades.'],

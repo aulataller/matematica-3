@@ -8,13 +8,13 @@ const cubica = (a, b, c, k = .25) => t => k * (t - a) * (t - b) * (t - c);
 return {
   num: 4, titulo: 'Estudio de funciones: dominio, ceros y crecimiento', corto: 'estudio de funciones', neg: true,
   mapa: [['dominio'], ['signo', 'crecer'], ['mover'], ['estirar']],
-  fuera: 'El conjunto de llegada (sección 1.1, página 47) y la prueba de que una función crece comparando dos entradas con letras (sección 3, página 51) no están en esta ruta: si entran, estudialos del libro.',
+  fuera: 'El conjunto de llegada (sección 1.1, página 47) y la prueba de que una función crece comparando dos entradas con letras (sección 3, página 52) no están en esta ruta: si entran, estudialos del libro.',
   previo: 'Este capítulo usa los <a href="#1/intervalos">intervalos</a> y el <a href="#1/modulo">valor absoluto</a> (capítulo 1).',
   pregunta: 'un termómetro anota la temperatura cada 3 horas. ¿Qué se puede leer en el gráfico y qué no?',
 
   temas: [
     {
-      id: 'dominio', t: 'Dominio e imagen', sec: 'Sección 1', pag: '45 a 47', antes: [],
+      id: 'dominio', t: 'Dominio e imagen', sec: 'Sección 1', pag: '45 a 48', antes: [],
       meta: 'Decidir qué entradas admite una función y qué salidas da.',
       esencial: [
         ['El dominio son las entradas que admite.', 'Lo decide la situación o la fórmula.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'signo', t: 'Ceros y signo', sec: 'Sección 2', pag: '48 a 50', antes: ['dominio'],
+      id: 'signo', t: 'Ceros y signo', sec: 'Sección 2', pag: '48 a 51', antes: ['dominio'],
       meta: 'Encontrar dónde una función vale 0, dónde es positiva y dónde es negativa.',
       esencial: [
         ['Un cero es una entrada con salida 0.', 'En el gráfico, donde toca el eje horizontal.'],
@@ -148,7 +148,7 @@ return {
       ]
     },
     {
-      id: 'crecer', t: 'Crecimiento y extremos', sec: 'Sección 3', pag: '50 a 52', antes: ['dominio'],
+      id: 'crecer', t: 'Crecimiento y extremos', sec: 'Sección 3', pag: '51 a 53', antes: ['dominio'],
       meta: 'Decir dónde crece una función, dónde decrece y cuál es su mayor salida.',
       esencial: [
         ['Crece en un intervalo si, al agrandar la entrada, siempre se agranda la salida.', 'Tiene que pasar con cualquier par de entradas del intervalo.'],
@@ -214,7 +214,7 @@ return {
       ]
     },
     {
-      id: 'mover', t: 'Trasladar un gráfico', sec: 'Sección 4', pag: '52 y 53', antes: ['crecer', 'signo'],
+      id: 'mover', t: 'Trasladar un gráfico', sec: 'Sección 4', pag: '53 y 54', antes: ['crecer', 'signo'],
       meta: 'Correr un gráfico cambiando la fórmula, y saber hacia dónde va.',
       esencial: [
         ['Sumar afuera mueve en vertical.', `${m(`${fx(x)} + 5`)} sube 5. ${m(`${fx(x)} − 5`)} baja 5.`],
@@ -279,7 +279,7 @@ return {
       ]
     },
     {
-      id: 'estirar', t: 'Reflejar y estirar', sec: 'Sección 4.1', pag: '53 y 54', antes: ['mover'],
+      id: 'estirar', t: 'Reflejar y estirar', sec: 'Sección 4.1', pag: '55', antes: ['mover'],
       meta: 'Saber qué le pasa al gráfico cuando se multiplica la salida.',
       esencial: [
         ['Multiplicar la salida mueve los puntos en vertical.', 'La entrada no cambia.'],

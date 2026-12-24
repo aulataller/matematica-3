@@ -8,13 +8,13 @@ const molino = k => { const x0 = 170, y0 = 74, a = 360 / k; let s = ''; for (let
 return {
   num: 8, titulo: 'Isometrías: traslación, simetría y rotación', corto: 'isometrías', neg: true,
   mapa: [['trasladar', 'simetrias'], ['giro'], ['componer'], ['figura'], ['cuerpos']],
-  fuera: 'Los ejes de rotación de los cuerpos (sección 6, páginas 103 y 104) aparecen en un solo ejercicio. La prueba de que componer dos simetrías da el doble (sección 4, páginas 97 a 99) está en los videos: si entra, estudiala del libro.',
+  fuera: 'Los ejes de rotación de los cuerpos (sección 6, páginas 104 y 105) aparecen en un solo ejercicio. La prueba de que componer dos simetrías da el doble (sección 4, páginas 98 y 99) está en los videos: si entra, estudiala del libro.',
   previo: 'Este capítulo usa el teorema de Pitágoras y la mediatriz de un segmento (Matemática 2). El libro los recuerda en las secciones 1.1 y 2.',
   pregunta: 'mirá un azulejo que se repite en un piso. ¿Con qué movimientos se lleva uno sobre otro?',
 
   temas: [
     {
-      id: 'trasladar', t: 'Traslación y distancia', sec: 'Secciones 1 y 1.1', pag: '92 y 93', antes: [],
+      id: 'trasladar', t: 'Traslación y distancia', sec: 'Secciones 1 y 1.1', pag: '93 y 94', antes: [],
       meta: 'Correr una figura con coordenadas y comprobar que no se deforma.',
       esencial: [
         ['Una isometría conserva todas las distancias.', 'La figura y su imagen son congruentes. Una fotocopia ampliada no lo es.'],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'simetrias', t: 'Simetría axial y central', sec: 'Secciones 2 y 2.1', pag: '94 y 95', antes: [],
+      id: 'simetrias', t: 'Simetría axial y central', sec: 'Secciones 2 y 2.1', pag: '95 y 96', antes: [],
       meta: 'Reflejar en una recta o en un punto, y reconocer cuál de las dos es.',
       esencial: [
         ['Simetría axial: el eje es como un espejo.', `Es la mediatriz del segmento que une cada punto con su imagen.`],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'giro', t: 'Rotación y su centro', sec: 'Sección 3', pag: '95 a 97', antes: ['simetrias'],
+      id: 'giro', t: 'Rotación y su centro', sec: 'Sección 3', pag: '97 y 98', antes: ['simetrias'],
       meta: 'Girar puntos alrededor de un centro y encontrar un centro que no está marcado.',
       esencial: [
         ['Cada punto queda a la misma distancia del centro.', 'Y todos giran el mismo ángulo.'],
@@ -211,7 +211,7 @@ return {
       ]
     },
     {
-      id: 'componer', t: 'Dos simetrías seguidas', sec: 'Secciones 4 y 4.1', pag: '97 a 101', antes: ['giro'],
+      id: 'componer', t: 'Dos simetrías seguidas', sec: 'Secciones 4 y 4.1', pag: '98 a 101', antes: ['giro'],
       meta: 'Saber qué movimiento resulta de reflejar dos veces.',
       esencial: [
         ['Con ejes paralelos, resulta una traslación.', `Corre el doble de la distancia entre los ejes, en dirección perpendicular a ellos.`],
@@ -282,7 +282,7 @@ return {
       ]
     },
     {
-      id: 'figura', t: 'Ejes y giros de una figura', sec: 'Sección 5', pag: '101 y 102', antes: ['componer'],
+      id: 'figura', t: 'Ejes y giros de una figura', sec: 'Sección 5', pag: '101 a 103', antes: ['componer'],
       meta: 'Contar los movimientos que dejan una figura en su lugar.',
       esencial: [
         ['Dos figuras son congruentes si una isometría lleva una sobre la otra.', 'En triángulos alcanza con LLL, LAL o ALA. Tres ángulos iguales no alcanzan.'],
@@ -347,7 +347,7 @@ return {
       ]
     },
     {
-      id: 'cuerpos', t: 'Planos de simetría', sec: 'Sección 6', pag: '102 a 104', antes: ['figura'],
+      id: 'cuerpos', t: 'Planos de simetría', sec: 'Sección 6', pag: '103 a 105', antes: ['figura'],
       meta: 'Encontrar por dónde se corta un cuerpo para que una mitad sea el reflejo de la otra.',
       esencial: [
         ['En el espacio, el espejo es un plano.', 'Las dos mitades son reflejo una de la otra.'],
