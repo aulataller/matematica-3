@@ -15,7 +15,7 @@ function arbol(r, h, fin, rot) {
 return {
   num: 14, titulo: 'Probabilidad condicional e independencia', corto: 'probabilidad condicional',
   mapa: [['tabla'], ['condicional'], ['independencia', 'arboles'], ['test']],
-  fuera: 'La prueba de la regla del producto (sección 3, página 169) no está en esta ruta: si entra, estudiala del libro. El juego de las tres puertas (sección 4.1, página 171) está solo en el video del tema de árboles.',
+  fuera: 'La prueba de la regla del producto (sección 3, página 169) no está en esta ruta: si entra, estudiala del libro. El juego de las tres puertas (sección 4.1, página 170) está solo en el video del tema de árboles.',
   previo: 'Este capítulo usa la probabilidad con casos igualmente probables (Matemática 2). El libro la recuerda en la sección 1. Las fracciones se pueden dejar sin simplificar.',
   pregunta: 'un filtro de correo casi siempre acierta. Si marca un mensaje como no deseado, ¿es seguro que lo es?',
 
