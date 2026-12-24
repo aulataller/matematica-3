@@ -234,6 +234,7 @@ return {
         fin: 'Control: 6 + 0 + 5 = 11 y 0 + 6 + 5 = 11.'
       },
       cuidado: 'El orden importa. (3; 0; 1) y (1; 0; 3) son ternas distintas: la segunda da 2 + 15 = 17.',
+      videos: [['tres-incognitas', 'Tres incógnitas']],
       ej: [
         {
           tipo: 'op', ini: [2, 1, 3, 1, 4, 2], rnd: () => { let l, k; do { l = [azar(1, 4), azar(1, 4), azar(2, 5), azar(0, 5), azar(0, 5), azar(0, 5)]; k = l[0] * l[3] + l[1] * l[4] + l[2] * l[5]; } while (l[0] * l[5] + l[1] * l[4] + l[2] * l[3] === k || l[3] === l[5]); return l; },
