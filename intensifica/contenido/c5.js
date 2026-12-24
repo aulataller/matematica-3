@@ -491,14 +491,14 @@ return {
     { t: 'reducir', q: `Para eliminar ${y_} en ${m(`${x} + 2${y_} = 8`)} y ${m(`3${x} − ${y_} = 3`)}, ¿qué conviene?`, ok: 1, ops: ['Sumarlas así', 'Multiplicar la segunda por 2 y sumar', 'Multiplicar la primera por 2 y sumar'], err: { 0: 'Quedaría y con 1 adelante.', 2: 'Quedarían 4 y −1: no son opuestos.' } },
     { t: 'clasificar', q: `Al reducir quedó ${m('0 = −6')}. ¿Cuántas soluciones hay?`, ok: 2, ops: ['Infinitas', 'Una', 'Ninguna'], err: { 0: 'Infinitas hay cuando queda 0 = 0.', 1: 'No quedó el valor de ninguna incógnita.' } },
     { t: 'clasificar', q: `¿Cómo son las rectas ${m(`${x} + 5${y_} = 2`)} y ${m(`3${x} + 15${y_} = 6`)}?`, ok: 0, ops: ['Son la misma', 'Son paralelas', 'Se cortan en un punto'], err: { 1: 'La segunda es la primera por 3, también el otro miembro.', 2: 'Al reducir se van las dos incógnitas.' } },
-    { t: 'ternas', q: `¿Cuál es una solución de ${m(`${x} + 3${y_} + 2${z_} = 9`)}?`, ok: 1, ops: ['(2; 1; 1)', '(1; 2; 1)', '(1; 1; 2)'], err: { 0: 'Da 2 + 3 + 2 = 7.', 2: 'Da 1 + 3 + 4 = 8.' } },
-    { t: 'ternas', q: `¿Cuántas soluciones reales tiene ${m(`${x} + ${y_} + ${z_} = 3`)}?`, ok: 2, ops: ['Una: (1; 1; 1)', 'Tres', 'Infinitas'], err: { 0: 'Esa cumple, pero (3; 0; 0) también.', 1: 'Que haya tres letras no dice cuántas soluciones hay.' } },
     { t: 'semiplano', q: `¿Qué punto cumple ${m(`${x} − 2${y_} > 3`)}?`, ok: 1, ops: ['(0; 0)', '(5; 0)', '(5; 1)'], err: { 0: 'Da 0, que no es mayor que 3.', 2: 'Da justo 3, y el borde no entra.' } },
     { t: 'semiplano', q: `¿Cómo se dibuja el borde de ${m(`${x} + ${y_} &lt; 7`)}?`, ok: 2, ops: ['Entero, porque es una recta', 'No se dibuja', 'Punteado, porque no entra'], err: { 0: 'Con &lt; los puntos del borde no cumplen.', 1: 'Hace falta para ver dónde cambia.' } },
     { t: 'region', q: `Una región pide ${m(`${x} + ${y_} ≤ 9`)} y ${m(`${x} ≥ 4`)}. ¿Qué punto está?`, ok: 0, ops: ['(5; 3)', '(3; 2)', '(6; 5)'], err: { 1: 'Cumple la primera, pero 3 no es 4 o más.', 2: 'Cumple la segunda, pero 6 + 5 pasa de 9.' } },
     { t: 'region', q: `"Al menos 12 entre ${x} e ${y_}". ¿Cómo se escribe?`, ok: 1, ops: [m(`${x} + ${y_} ≤ 12`), m(`${x} + ${y_} ≥ 12`), m(`${x} + ${y_} > 12`)], err: { 0: 'Eso es "a lo sumo".', 2: 'Justo 12 también sirve.' } },
     { t: 'vertices', q: '¿Cómo se calcula el vértice donde se cortan dos bordes?', ok: 2, ops: ['Midiendo en el dibujo', 'Probando con el origen', 'Resolviendo el sistema de esos bordes'], err: { 0: 'El dibujo da una idea, pero no es exacto.', 1: 'Eso sirve para saber qué lado cumple.' } },
-    { t: 'vertices', q: `La ganancia es ${m(`6${x} + ${y_}`)} y los vértices, (0; 0), (5; 0), (3; 4) y (0; 6). ¿Dónde es mayor?`, ok: 0, ops: ['(5; 0)', '(3; 4)', '(0; 6)'], err: { 1: 'Ahí da 22. En (5; 0) da 30.', 2: 'Ahí da 6. En (5; 0) da 30.' } }
+    { t: 'vertices', q: `La ganancia es ${m(`6${x} + ${y_}`)} y los vértices, (0; 0), (5; 0), (3; 4) y (0; 6). ¿Dónde es mayor?`, ok: 0, ops: ['(5; 0)', '(3; 4)', '(0; 6)'], err: { 1: 'Ahí da 22. En (5; 0) da 30.', 2: 'Ahí da 6. En (5; 0) da 30.' } },
+    { t: 'ternas', q: `¿Cuál es una solución de ${m(`${x} + 3${y_} + 2${z_} = 9`)}?`, ok: 1, ops: ['(2; 1; 1)', '(1; 2; 1)', '(1; 1; 2)'], err: { 0: 'Da 2 + 3 + 2 = 7.', 2: 'Da 1 + 3 + 4 = 8.' } },
+    { t: 'ternas', q: `¿Cuántas soluciones reales tiene ${m(`${x} + ${y_} + ${z_} = 3`)}?`, ok: 2, ops: ['Una: (1; 1; 1)', 'Tres', 'Infinitas'], err: { 0: 'Esa cumple, pero (3; 0; 0) también.', 1: 'Que haya tres letras no dice cuántas soluciones hay.' } }
   ],
 
   examen: [
