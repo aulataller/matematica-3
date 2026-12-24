@@ -279,7 +279,7 @@ return {
       ]
     },
     {
-      id: 'comparar', t: 'Comparar con cajas', sec: 'Sección 5', pag: '141', antes: ['percentiles', 'caja'],
+      id: 'comparar', t: 'Comparación de grupos con diagramas de caja', sec: 'Sección 5', pag: '141', antes: ['percentiles', 'caja'],
       meta: 'Elegir entre dos grupos mirando el centro y la dispersión.',
       esencial: [
         ['Se dibujan sobre la misma recta.', 'Si no, no se pueden comparar.'],

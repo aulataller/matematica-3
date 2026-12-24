@@ -7,7 +7,7 @@ const SE = a => r3(Math.sin(G(a))), CO = a => r3(Math.cos(G(a))), TG = a => r3(M
 const firme = (arma, f, g) => { let v; do v = arma(); while (r1(f(...v)) !== r1(g(...v)) || Math.abs(f(...v) * 10 % 1 - .5) < .08); return v; };
 const terna = () => elegir([3, 4, 5], [4, 3, 5], [7, 24, 25], [24, 7, 25], [20, 21, 29], [21, 20, 29], [12, 35, 37], [9, 40, 41]);
 return {
-  num: 11, titulo: 'Trigonometría: medir con ángulos', corto: 'trigonometría',
+  num: 11, titulo: 'Trigonometría: seno, coseno y tangente', corto: 'trigonometría',
   mapa: [['razones'], ['lados', 'relaciones'], ['angulos', 'exactos'], ['coseno']],
   fuera: 'El área de un triángulo con el seno (sección 4.1, páginas 128 y 129) y los gráficos del seno y del coseno (sección 6, páginas 130 a 132) no están en esta ruta. Si entran, estudialos del libro.',
   previo: 'Este capítulo usa los <a href="#10/semejanza">triángulos semejantes</a> (capítulo 10), el teorema de Pitágoras y las <a href="#2/props">raíces</a> (capítulo 2). Vas a necesitar una calculadora científica en grados.',
@@ -269,7 +269,7 @@ return {
       ]
     },
     {
-      id: 'exactos', t: 'Valores exactos', sec: 'Sección 3', pag: '125 y 126', antes: ['relaciones'],
+      id: 'exactos', t: 'Valores exactos de ángulos notables', sec: 'Sección 3', pag: '125 y 126', antes: ['relaciones'],
       meta: 'Usar 30°, 45° y 60° sin calculadora.',
       esencial: [
         ['Medio cuadrado tiene ángulos de 45°.', `Con lado 1, la hipotenusa mide ${m(raiz(2))}.`],

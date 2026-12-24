@@ -6,7 +6,7 @@ const esp = [[90, 4], [60, 6], [45, 8], [30, 12], [22.5, 16], [18, 20], [15, 24]
 // Molinete: figura con orden de rotación k y sin ejes
 const molino = k => { const x0 = 170, y0 = 74, a = 360 / k; let s = ''; for (let i = 0; i < k; i++) { const q = (r, g) => { const t = (90 + a * i + g) * Math.PI / 180; return [x0 + r * Math.cos(t), y0 - r * Math.sin(t)]; }; s += P([[x0, y0], q(64, 0), q(42, -Math.min(a * .62, 58))], 'g'); } return svg(340, 148, s + C(x0, y0, 3.6, 'n'), `Molinete de ${k} aspas iguales, todas inclinadas para el mismo lado`); };
 return {
-  num: 8, titulo: 'Isometrías: mover sin deformar', corto: 'isometrías', neg: true,
+  num: 8, titulo: 'Isometrías: traslación, simetría y rotación', corto: 'isometrías', neg: true,
   mapa: [['trasladar', 'simetrias'], ['giro'], ['componer'], ['figura'], ['cuerpos']],
   fuera: 'Los ejes de rotación de los cuerpos (sección 6, páginas 99 y 100) aparecen en un solo ejercicio. La prueba de que componer dos simetrías da el doble (sección 4, páginas 93 y 94) está en los videos: si entra, estudiala del libro.',
   previo: 'Este capítulo usa el teorema de Pitágoras y la mediatriz de un segmento (Matemática 2). El libro los recuerda en las secciones 1.1 y 2.',

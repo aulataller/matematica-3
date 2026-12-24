@@ -4,7 +4,7 @@ const g = v => `${n(v)}°`;
 // Inscripto en P y central en O sobre el arco AB, con el arco abajo; a: medida del inscripto
 const fInsc = (a, { ri, rc, p0 = 90, central = 1, rot }) => circ({ oArriba: 1, pts: { A: 270 - a, B: 270 + a, P: p0 }, seg: ['PA', 'PB', ...(central ? [['OA', 'eje'], ['OB', 'eje']] : [])], arc: [['P', 'A', 'B', ri, 22, 14], ...(central ? [['O', 'A', 'B', rc, 16, 16, a > 90 ? 1 : 0]] : [])], rot });
 return {
-  num: 9, titulo: 'Circunferencia: ángulos, cuerdas y tangentes', corto: 'circunferencia',
+  num: 9, titulo: 'Circunferencia: ángulos, puntos notables y tangentes', corto: 'circunferencia',
   mapa: [['inscripto', 'tangente'], ['mismo', 'cuadri'], ['notables']],
   fuera: 'La prueba de que el inscripto es la mitad del central, en sus tres casos (sección 1, páginas 102 y 103), y la de que las alturas se cortan en un punto (sección 4.1, página 108) no están en esta ruta. Si entran, estudialas del libro.',
   previo: 'Este capítulo usa los ángulos de un triángulo y la bisectriz (Matemática 1), y la mediatriz y el teorema de Pitágoras (Matemática 2). El libro recuerda varios de esos temas.',

@@ -274,7 +274,7 @@ return {
       ]
     },
     {
-      id: 'racional', t: 'Racionalizar', sec: 'Sección 4', pag: '23 y 24', antes: ['extraer'],
+      id: 'racional', t: 'Racionalización de denominadores', sec: 'Sección 4', pag: '23 y 24', antes: ['extraer'],
       meta: 'Escribir una fracción sin raíces en el denominador, sin cambiar su valor.',
       esencial: [
         ['Racionalizar es quitar la raíz del denominador.', 'El valor no cambia: solo cambia la escritura.'],
