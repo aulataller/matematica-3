@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'intervalos', t: 'Intervalos', sec: 'Secciones 2 y 2.2', pag: '8 a 10', antes: ['recta'],
+      id: 'intervalos', t: 'Intervalos', sec: 'Secciones 2 y 2.2', pag: '9 y 10', antes: ['recta'],
       meta: 'Escribir un tramo de la recta como intervalo y dibujarlo.',
       esencial: [
         ['Un intervalo es un tramo de la recta, sin huecos.', 'Contiene todos los números que están entre dos de los suyos.'],
