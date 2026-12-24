@@ -430,6 +430,7 @@ return {
         fin: 'Control en la parábola: 16 − 8 = 8 y 1 + 2 = 3.'
       },
       cuidado: `La respuesta son puntos. 4 y −1 no son un punto: son la ${x} de dos puntos distintos.`,
+      videos: [['recta-y-parabola', 'La recta que baja']],
       ej: [
         {
           tipo: 'num', ini: [-2, 5, 1, 3], rnd: () => { let u, v; do { u = azar(-6, 6); v = azar(-5, 8); } while (u >= v); return [u, v, nz(-4, 5), nz(-6, 7)]; },
