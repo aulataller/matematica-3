@@ -9,13 +9,13 @@ const FORM = (b, r, d) => fr(`${b} ± ${r}`, d);
 return {
   num: 7, titulo: 'Ecuaciones cuadráticas: fórmula resolvente y discriminante', corto: 'ecuaciones cuadráticas', neg: true,
   mapa: [['cuadrado', 'cero'], ['completar'], ['formula'], ['cuantas', 'problemas']],
-  fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 80), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 82) está en un video y en dos ejercicios.',
+  fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 83), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 85) está en un video y en dos ejercicios. La intersección de una recta y una parábola (sección 5.1, páginas 86 y 87) no está en esta ruta: si entra, estudiala del libro.',
   previo: 'Este capítulo usa <a href="#3/factorizar">factorizar</a> y el <a href="#3/cero">producto cero</a> (capítulo 3), y la <a href="#6/canonica">forma canónica</a> (capítulo 6).',
   pregunta: 'el ancho de un cantero sale de una ecuación con dos soluciones. ¿Por qué el cantero tiene un solo ancho?',
 
   temas: [
     {
-      id: 'cuadrado', t: 'Un cuadrado igual a un número', sec: 'Sección 1', pag: '76 y 77', antes: [],
+      id: 'cuadrado', t: 'Un cuadrado igual a un número', sec: 'Sección 1', pag: '79', antes: [],
       meta: `Resolver ecuaciones como ${m(`${xe(2)} = 25`)} sin perder soluciones.`,
       esencial: [
         ['Si el número es positivo, hay dos soluciones opuestas.', `${m(`${xe(2)} = 25`)}: 5 y −5. ${m(`${xe(2)} = 11`)}: ${m(raiz(11))} y ${m(`−${raiz(11)}`)}.`],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'cero', t: 'Pasar todo y factorizar', sec: 'Sección 2', pag: '77', antes: [],
+      id: 'cero', t: 'Pasar todo y factorizar', sec: 'Sección 2', pag: '80', antes: [],
       meta: 'Resolver escribiendo un producto igual a 0.',
       esencial: [
         ['Pasamos todo a un miembro.', 'Del otro lado tiene que quedar 0.'],
@@ -148,7 +148,7 @@ return {
       ]
     },
     {
-      id: 'completar', t: 'Completar el cuadrado', sec: 'Sección 3', pag: '77 a 79', antes: ['cuadrado'],
+      id: 'completar', t: 'Completar el cuadrado', sec: 'Sección 3', pag: '80 a 82', antes: ['cuadrado'],
       meta: 'Sumar lo que falta para tener el cuadrado de un binomio.',
       esencial: [
         ['Dejamos el término sin letra del otro lado.', ''],
@@ -215,7 +215,7 @@ return {
       ]
     },
     {
-      id: 'formula', t: 'La fórmula resolvente', sec: 'Sección 4', pag: '79 a 81', antes: ['completar'],
+      id: 'formula', t: 'La fórmula resolvente', sec: 'Sección 4', pag: '82 a 84', antes: ['completar'],
       meta: 'Resolver cualquier ecuación cuadrática con sus tres coeficientes.',
       esencial: [
         ['Escribimos la ecuación igualada a 0.', m(`${a_}${xe(2)} + ${b_}${x} + ${c_} = 0`)],
@@ -278,7 +278,7 @@ return {
       ]
     },
     {
-      id: 'cuantas', t: 'Cuántas soluciones hay', sec: 'Sección 4', pag: '81 y 82', antes: ['formula'],
+      id: 'cuantas', t: 'Cuántas soluciones hay', sec: 'Sección 4', pag: '84 y 85', antes: ['formula'],
       meta: 'Saber cuántas soluciones tiene una ecuación sin resolverla.',
       esencial: [
         [`El discriminante es ${m(`${D_} = ${b_}<sup>2</sup> − 4${a_}${c_}`)}.`, 'Es el número que queda debajo de la raíz.'],
@@ -342,7 +342,7 @@ return {
       ]
     },
     {
-      id: 'problemas', t: 'Qué soluciones sirven', sec: 'Secciones 4.1 y 5', pag: '82 a 84', antes: ['formula'],
+      id: 'problemas', t: 'Qué soluciones sirven', sec: 'Secciones 4.1 y 5', pag: '85 y 86', antes: ['formula'],
       meta: 'Plantear la ecuación de un problema y quedarse con las soluciones que tienen sentido.',
       esencial: [
         ['Ponemos nombre a lo que buscamos.', 'Y escribimos qué valores puede tomar: es el dominio del problema.'],

@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'probar', t: 'Demostraciones con letras', sec: 'Sección 4', pag: '36 a 38', antes: ['patrones'],
+      id: 'probar', t: 'Demostraciones con letras', sec: 'Sección 4', pag: '37 y 38', antes: ['patrones'],
       meta: 'Probar que algo vale siempre, o mostrar que no con un contraejemplo.',
       esencial: [
         ['Los ejemplos no prueban que algo vale siempre.', 'Siempre queda un número sin probar.'],
@@ -343,7 +343,7 @@ return {
       ]
     },
     {
-      id: 'dominio', t: 'Expresiones con denominador', sec: 'Sección 5', pag: '38 y 39', antes: ['factorizar'],
+      id: 'dominio', t: 'Expresiones con denominador', sec: 'Sección 5', pag: '38 a 40', antes: ['factorizar'],
       meta: 'Simplificar una expresión y decir para qué números vale.',
       esencial: [
         ['No se puede dividir por 0.', `${m(fr(`${x2} − 9`, `${x} − 3`))} no está definida en 3.`],

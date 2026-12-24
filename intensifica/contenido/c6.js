@@ -11,13 +11,13 @@ const nz = (a, b) => { let v; do v = azar(a, b); while (!v); return v; };
 return {
   num: 6, titulo: 'Función cuadrática: la parábola y su vértice', corto: 'función cuadrática', neg: true,
   mapa: [['ax2'], ['canonica'], ['factorizada'], ['vertice'], ['formas', 'maximo']],
-  fuera: 'La prueba de que la parábola no tiene tramos rectos (sección 1, página 66) está solo en un video. La de que el eje pasa siempre por el punto medio de los ceros (sección 4, página 70) no está en esta ruta: estudiala del libro.',
+  fuera: 'La prueba de que la parábola no tiene tramos rectos (sección 1, páginas 68 y 69) está solo en un video. La de que el eje pasa siempre por el punto medio de los ceros (sección 4, página 74) no está en esta ruta: estudiala del libro.',
   previo: 'Este capítulo usa <a href="#4/mover">trasladar</a> y <a href="#4/estirar">estirar un gráfico</a> (capítulo 4), y <a href="#3/factorizar">factorizar</a> (capítulo 3).',
   pregunta: 'de todos los rectángulos que se arman con el mismo hilo, ¿cómo saber cuál tiene más área sin probarlos todos?',
 
   temas: [
     {
-      id: 'ax2', t: `La parábola ${y_} = ${a_}${xe(2)}`, sec: 'Secciones 1 y 2', pag: '65 a 68', antes: [],
+      id: 'ax2', t: `La parábola ${y_} = ${a_}${xe(2)}`, sec: 'Secciones 1 y 2', pag: '68 a 71', antes: [],
       meta: `Saber cómo es la parábola según el número que multiplica a ${xe(2)}.`,
       esencial: [
         [`El gráfico de ${m(`${y_} = ${xe(2)}`)} es una parábola.`, 'Su vértice es el origen, el punto más bajo.'],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'canonica', t: 'Forma canónica: se ve el vértice', sec: 'Sección 3', pag: '68', antes: ['ax2'],
+      id: 'canonica', t: 'Forma canónica: se ve el vértice', sec: 'Sección 3', pag: '71 y 72', antes: ['ax2'],
       meta: 'Leer el vértice, el eje y el máximo o el mínimo en la fórmula.',
       esencial: [
         [`${m(`${y_} = ${a_}(${x} − ${h_})<sup>2</sup> + ${k_}`)} es la forma canónica.`, `Su vértice es ${m(`(${h_}; ${k_})`)}.`],
@@ -147,7 +147,7 @@ return {
       ]
     },
     {
-      id: 'factorizada', t: 'Forma factorizada: se ven los ceros', sec: 'Sección 4', pag: '70 y 71', antes: ['canonica'],
+      id: 'factorizada', t: 'Forma factorizada: se ven los ceros', sec: 'Sección 4', pag: '73 a 75', antes: ['canonica'],
       meta: 'Leer los ceros en la fórmula y encontrar el vértice con ellos.',
       esencial: [
         [`${m(`${y_} = ${a_}(${x} − <i>r</i>)(${x} − <i>s</i>)`)} es la forma factorizada.`, `El libro llama ${m(`${x}<sub>1</sub>`)} y ${m(`${x}<sub>2</sub>`)} a los ceros.`],
@@ -211,7 +211,7 @@ return {
       ]
     },
     {
-      id: 'vertice', t: 'Vértice de la forma polinómica', sec: 'Sección 5', pag: '71 y 72', antes: ['factorizada'],
+      id: 'vertice', t: 'Vértice de la forma polinómica', sec: 'Sección 5', pag: '75 y 76', antes: ['factorizada'],
       meta: `Encontrar el vértice de ${m(`${y_} = ${a_}${xe(2)} + ${b_}${x} + ${c_}`)}.`,
       esencial: [
         [`El eje es ${m(`${x} = −${fr(b_, `2${a_}`)}`)}.`, `${a_} y ${b_} van con su signo.`],
@@ -275,7 +275,7 @@ return {
       ]
     },
     {
-      id: 'formas', t: 'Pasar de una forma a otra', sec: 'Sección 5', pag: '72 y 73', antes: ['vertice'],
+      id: 'formas', t: 'Pasar de una forma a otra', sec: 'Sección 5', pag: '75 y 76', antes: ['vertice'],
       meta: 'Elegir la forma que muestra lo que hace falta y escribirla.',
       esencial: [
         ['Las tres formas son la misma función.', `El número ${a_} es el mismo en las tres.`],
@@ -339,7 +339,7 @@ return {
       ]
     },
     {
-      id: 'maximo', t: 'Máximos y mínimos', sec: 'Secciones 3.1 y 5', pag: '68, 69 y 73', antes: ['vertice'],
+      id: 'maximo', t: 'Máximos y mínimos', sec: 'Secciones 3.1 y 5', pag: '72, 73 y 76', antes: ['vertice'],
       meta: 'Usar el vértice para contestar cuál es la mejor medida, el mejor precio o la mayor altura.',
       esencial: [
         ['Elegimos qué representa la entrada.', 'Un lado, un precio, un tiempo.'],

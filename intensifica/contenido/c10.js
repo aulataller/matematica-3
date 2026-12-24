@@ -6,13 +6,13 @@ const fz = (a, b) => (a * b < 0 ? '−' : '') + simple(Math.abs(a), Math.abs(b))
 return {
   num: 10, titulo: 'Homotecia y semejanza: áreas y volúmenes', corto: 'homotecia y semejanza', neg: true,
   mapa: [['homotecia'], ['negativa', 'semejanza'], ['areas'], ['baricentro']],
-  fuera: 'La prueba de que una homotecia multiplica las distancias (sección 1, página 113) y las cuatro copias que arman el doble (sección 4.1, páginas 117 y 118) no están en esta ruta: si entran, estudialas del libro.',
+  fuera: 'La prueba de que una homotecia multiplica las distancias (sección 1, página 117) y las cuatro copias que arman el doble (sección 4.1, página 122) no están en esta ruta: si entran, estudialas del libro.',
   previo: 'Este capítulo usa el teorema de Tales y los triángulos semejantes (Matemática 2), que el libro recuerda en la sección 1, y las <a href="#8/trasladar">isometrías</a> (capítulo 8).',
   pregunta: 'un pintor amplía un dibujo para que cada medida sea el triple. ¿Cuánta más pintura necesita?',
 
   temas: [
     {
-      id: 'homotecia', t: 'Homotecia', sec: 'Sección 1', pag: '113 y 114', antes: [],
+      id: 'homotecia', t: 'Homotecia', sec: 'Sección 1', pag: '117 y 118', antes: [],
       meta: 'Ampliar o reducir una figura desde un punto.',
       esencial: [
         ['Hay un centro O y una razón.', `Cada punto se corre sobre la semirrecta que sale de O y pasa por él.`],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'negativa', t: 'Homotecia de razón negativa', sec: 'Sección 2', pag: '114 y 115', antes: ['homotecia'],
+      id: 'negativa', t: 'Homotecia de razón negativa', sec: 'Sección 2', pag: '118 y 119', antes: ['homotecia'],
       meta: 'Saber dónde queda la imagen cuando la razón es menor que 0.',
       esencial: [
         ['La imagen queda del otro lado del centro.', 'Sobre la misma recta.'],
@@ -141,7 +141,7 @@ return {
       ]
     },
     {
-      id: 'semejanza', t: 'Triángulos semejantes', sec: 'Sección 3', pag: '115 a 117', antes: ['homotecia'],
+      id: 'semejanza', t: 'Triángulos semejantes', sec: 'Sección 3', pag: '119 a 121', antes: ['homotecia'],
       meta: 'Decidir si dos triángulos tienen la misma forma y calcular lados.',
       esencial: [
         ['Semejantes: una ampliación o reducción y después un movimiento.', 'La figura puede estar girada o dada vuelta.'],
@@ -205,7 +205,7 @@ return {
       ]
     },
     {
-      id: 'areas', t: 'Áreas y volúmenes al ampliar', sec: 'Sección 4', pag: '117 y 118', antes: ['semejanza'],
+      id: 'areas', t: 'Áreas y volúmenes al ampliar', sec: 'Sección 4', pag: '121 y 122', antes: ['semejanza'],
       meta: 'Saber por cuánto se multiplican el área y el volumen.',
       esencial: [
         [`Las longitudes se multiplican por ${k_}.`, 'Lados, alturas, perímetros, diagonales.'],
@@ -270,7 +270,7 @@ return {
       ]
     },
     {
-      id: 'baricentro', t: 'Medianas y baricentro', sec: 'Sección 5', pag: '118 a 120', antes: ['areas'],
+      id: 'baricentro', t: 'Medianas y baricentro', sec: 'Sección 5', pag: '123 a 125', antes: ['areas'],
       meta: 'Encontrar el punto donde se cortan las medianas.',
       esencial: [
         ['Una mediana une un vértice con el punto medio del lado opuesto.', 'Hay tres.'],
