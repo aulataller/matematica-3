@@ -9,13 +9,13 @@ const terna = () => elegir([3, 4, 5], [4, 3, 5], [7, 24, 25], [24, 7, 25], [20, 
 return {
   num: 11, titulo: 'Trigonometría: seno, coseno y tangente', corto: 'trigonometría',
   mapa: [['razones'], ['lados', 'relaciones'], ['angulos', 'exactos'], ['coseno']],
-  fuera: 'El área de un triángulo con el seno (sección 4.1, páginas 133 y 134) y los gráficos del seno y del coseno (sección 6, páginas 135 a 137) no están en esta ruta. Si entran, estudialos del libro. Los gráficos también se pueden <a href="https://aperisse.com.ar/matematica-3/g/ondas/">mover en pantalla</a>.',
+  fuera: 'El área de un triángulo con el seno (sección 4.1, páginas 137 y 138) y los gráficos del seno y del coseno (sección 6, páginas 139 a 141) no están en esta ruta. Si entran, estudialos del libro. Los gráficos también se pueden <a href="https://aperisse.com.ar/matematica-3/g/ondas/">mover en pantalla</a>.',
   previo: 'Este capítulo usa los <a href="#10/semejanza">triángulos semejantes</a> (capítulo 10), el teorema de Pitágoras y las <a href="#2/props">raíces</a> (capítulo 2). Vas a necesitar una calculadora científica en grados.',
   pregunta: '¿cómo se mide la altura de un árbol sin subirse?',
 
   temas: [
     {
-      id: 'razones', t: 'Seno, coseno y tangente', sec: 'Secciones 1 y 2', pag: '128 a 130', antes: [],
+      id: 'razones', t: 'Seno, coseno y tangente', sec: 'Secciones 1 y 2', pag: '132 a 134', antes: [],
       meta: 'Reconocer los lados y escribir las tres razones.',
       esencial: [
         ['La hipotenusa está enfrente del ángulo recto.', 'Es el lado más largo.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'lados', t: 'Calcular un lado', sec: 'Sección 4', pag: '131 y 132', antes: ['razones'],
+      id: 'lados', t: 'Calcular un lado', sec: 'Sección 4', pag: '135 y 136', antes: ['razones'],
       meta: 'Encontrar un lado con un ángulo y otro lado.',
       esencial: [
         ['Dibujá el triángulo y marcá el ángulo recto.', 'Escribí el lado que conocés y el que buscás.'],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'relaciones', t: 'Relaciones entre las razones', sec: 'Sección 2', pag: '129 y 130', antes: ['razones'],
+      id: 'relaciones', t: 'Relaciones entre las razones', sec: 'Sección 2', pag: '133 y 134', antes: ['razones'],
       meta: 'Pasar de una razón a las otras sin conocer el ángulo.',
       esencial: [
         ['El cuadrado del seno más el cuadrado del coseno da 1.', m(`sen<sup>2</sup> ${al} + cos<sup>2</sup> ${al} = 1`)],
@@ -206,7 +206,7 @@ return {
       ]
     },
     {
-      id: 'angulos', t: 'Calcular un ángulo', sec: 'Sección 4', pag: '132 y 133', antes: ['lados'],
+      id: 'angulos', t: 'Calcular un ángulo', sec: 'Sección 4', pag: '136 y 137', antes: ['lados'],
       meta: 'Encontrar el ángulo con dos lados, y usar elevación y depresión.',
       esencial: [
         ['Con dos lados se calcula una razón.', 'Elegís la que usa los dos que conocés.'],
@@ -269,7 +269,7 @@ return {
       ]
     },
     {
-      id: 'exactos', t: 'Valores exactos de ángulos notables', sec: 'Sección 3', pag: '130 y 131', antes: ['relaciones'],
+      id: 'exactos', t: 'Valores exactos de ángulos notables', sec: 'Sección 3', pag: '134 y 135', antes: ['relaciones'],
       meta: 'Usar 30°, 45° y 60° sin calculadora.',
       esencial: [
         ['Medio cuadrado tiene ángulos de 45°.', `Con lado 1, la hipotenusa mide ${m(raiz(2))}.`],
@@ -333,7 +333,7 @@ return {
       ]
     },
     {
-      id: 'coseno', t: 'Teorema del coseno', sec: 'Sección 5', pag: '134 y 135', antes: ['exactos'],
+      id: 'coseno', t: 'Teorema del coseno', sec: 'Sección 5', pag: '138 y 139', antes: ['exactos'],
       meta: 'Calcular el tercer lado cuando no hay ángulo recto.',
       esencial: [
         ['Sirve con dos lados y el ángulo agudo entre ellos.', `Los lados son ${m('<i>a</i>')} y ${m('<i>b</i>')}; el ángulo, ${m('C')}.`],
