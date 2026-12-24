@@ -8,13 +8,13 @@ const cubica = (a, b, c, k = .25) => t => k * (t - a) * (t - b) * (t - c);
 return {
   num: 4, titulo: 'Estudio de funciones: dominio, ceros y crecimiento', corto: 'estudio de funciones', neg: true,
   mapa: [['dominio'], ['signo', 'crecer'], ['mover'], ['estirar']],
-  fuera: 'El conjunto de llegada (sección 1.1, páginas 46 y 47) y la prueba de que una función crece comparando dos entradas con letras (sección 3, página 51) no están en esta ruta: si entran, estudialos del libro.',
+  fuera: 'El conjunto de llegada (sección 1.1, página 47) y la prueba de que una función crece comparando dos entradas con letras (sección 3, página 51) no están en esta ruta: si entran, estudialos del libro.',
   previo: 'Este capítulo usa los <a href="#1/intervalos">intervalos</a> y el <a href="#1/modulo">valor absoluto</a> (capítulo 1).',
   pregunta: 'un termómetro anota la temperatura cada 3 horas. ¿Qué se puede leer en el gráfico y qué no?',
 
   temas: [
     {
-      id: 'dominio', t: 'Dominio e imagen', sec: 'Sección 1', pag: '45 y 46', antes: [],
+      id: 'dominio', t: 'Dominio e imagen', sec: 'Sección 1', pag: '45 a 47', antes: [],
       meta: 'Decidir qué entradas admite una función y qué salidas da.',
       esencial: [
         ['El dominio son las entradas que admite.', 'Lo decide la situación o la fórmula.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'signo', t: 'Ceros y signo', sec: 'Sección 2', pag: '47 a 50', antes: ['dominio'],
+      id: 'signo', t: 'Ceros y signo', sec: 'Sección 2', pag: '48 a 50', antes: ['dominio'],
       meta: 'Encontrar dónde una función vale 0, dónde es positiva y dónde es negativa.',
       esencial: [
         ['Un cero es una entrada con salida 0.', 'En el gráfico, donde toca el eje horizontal.'],
