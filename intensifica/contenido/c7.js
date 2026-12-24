@@ -1,6 +1,6 @@
 // Capítulo 7
 CAPS[7] = (() => {
-const S_ = '<i>S</i>', P_ = '<i>P</i>', a_ = '<i>a</i>', b_ = '<i>b</i>', c_ = '<i>c</i>', k_ = '<i>k</i>', D_ = 'Δ';
+const y_ = '<i>y</i>', S_ = '<i>S</i>', P_ = '<i>P</i>', a_ = '<i>a</i>', b_ = '<i>b</i>', c_ = '<i>c</i>', k_ = '<i>k</i>', D_ = 'Δ';
 const eq = (a, b, c, d = 0) => m(`${poli(a, b, c)} = ${n(d)}`);
 const q2 = h => h ? `(${x}${mas(-h)})<sup>2</sup>` : xe(2);
 const nz = (a, b) => { let v; do v = azar(a, b); while (!v); return v; };
@@ -8,8 +8,8 @@ const ROT = ['Menor', 'Mayor'];
 const FORM = (b, r, d) => fr(`${b} ± ${r}`, d);
 return {
   num: 7, titulo: 'Ecuaciones cuadráticas: fórmula resolvente y discriminante', corto: 'ecuaciones cuadráticas', neg: true,
-  mapa: [['cuadrado', 'cero'], ['completar'], ['formula'], ['cuantas', 'problemas']],
-  fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 83), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 85) está en un video y en dos ejercicios. La intersección de una recta y una parábola (sección 5.1, páginas 86 y 87) no está en esta ruta: si entra, estudiala del libro.',
+  mapa: [['cuadrado', 'cero'], ['completar'], ['formula'], ['cuantas', 'problemas'], ['corte']],
+  fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 83), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 85) está en un video y en dos ejercicios.',
   previo: 'Este capítulo usa <a href="#3/factorizar">factorizar</a> y el <a href="#3/cero">producto cero</a> (capítulo 3), y la <a href="#6/canonica">forma canónica</a> (capítulo 6).',
   pregunta: 'el ancho de un cantero sale de una ecuación con dos soluciones. ¿Por qué el cantero tiene un solo ancho?',
 
@@ -406,6 +406,80 @@ return {
           mirar: ['Da los dos pares.', 'Explica que nada en el problema descarta los negativos.']
         }
       ]
+    },
+    {
+      id: 'corte', t: 'Recta y parábola', sec: 'Sección 5.1', pag: '86 y 87', antes: ['cuantas'],
+      meta: 'Encontrar los puntos donde se cortan una recta y una parábola, y saber cuántos hay.',
+      esencial: [
+        ['En un punto de corte, las dos salidas son iguales.', 'Por eso igualamos las dos fórmulas.'],
+        ['Queda una ecuación cuadrática.', 'Pasamos todo a un miembro y la resolvemos.'],
+        [`Cada solución es la ${x} de un punto.`, 'La otra coordenada se calcula en la recta, que es más corta.'],
+        ['El discriminante dice cuántos puntos hay.', 'Positivo: dos. Cero: uno. Negativo: ninguno.']
+      ],
+      fig: () => ejes({ ex: [-3, 5, 1], ey: [-4, 12, 2], alto: 250, curvas: [[t => t * t + 1], [t => 2 * t + 4, undefined, undefined, ''], [t => 2 * t, undefined, undefined, ''], [t => 2 * t - 3, undefined, undefined, '']], puntos: [[3, 10, ''], [-1, 2, ''], [1, 2, '']], fondo: (X, Y) => T(X(3.75), Y(10.6), 'dos', 'f izq') + T(X(4.1), Y(7), 'uno', 'f izq') + T(X(3.75), Y(2.8), 'ninguno', 'f izq'), rot: 'La parábola y = x² + 1 y tres rectas paralelas: y = 2x + 4 la corta en dos puntos, y = 2x la toca en uno e y = 2x − 3 no la corta' }),
+      ejemplo: {
+        t: `¿Dónde se cortan ${m(`${y_} = ${xe(2)} − 2${x}`)} e ${m(`${y_} = ${x} + 4`)}?`,
+        pasos: [
+          [`${xe(2)} − 2${x} = ${x} + 4`, 'La misma salida para la misma entrada.'],
+          [`${xe(2)} − 3${x} − 4 = 0`, 'Pasamos todo a un miembro.'],
+          ['9 + 16 = 25', 'El discriminante es positivo: hay dos puntos.'],
+          [`${x} = 4 o ${x} = −1`, 'Fórmula resolvente.'],
+          ['4 + 4 = 8 y −1 + 4 = 3', 'Las salidas, en la recta.'],
+          ['(4; 8) y (−1; 3)', 'Los puntos de corte.']
+        ],
+        fin: 'Control en la parábola: 16 − 8 = 8 y 1 + 2 = 3.'
+      },
+      cuidado: `La respuesta son puntos. 4 y −1 no son un punto: son la ${x} de dos puntos distintos.`,
+      ej: [
+        {
+          tipo: 'num', ini: [-2, 5, 1, 3], rnd: () => { let u, v; do { u = azar(-6, 6); v = azar(-5, 8); } while (u >= v); return [u, v, nz(-4, 5), nz(-6, 7)]; },
+          make: (u, v, a, k) => { const b = a - u - v, c = k + u * v; return {
+            q: `¿Para qué valores de ${x} se cortan ${m(`${y_} = ${poli(1, b, c)}`)} e ${m(`${y_} = ${recta1(a, k)}`)}? Escribí primero el menor.`, r: [u, v], rot: ROT,
+            pistas: ['En un punto de corte, las dos salidas son iguales.', eq(1, -u - v, u * v)],
+            err: [[[-v, -u], 'Revisá los signos al resolver.'], [[v, u], 'Son esos, pero primero va el menor.']].filter(e => String(e[0]) !== String([u, v])),
+            por: `Igualando queda ${eq(1, -u - v, u * v)}.` }; }
+        },
+        {
+          tipo: 'num', ini: [3, 2, -5], rnd: () => [nz(-4, 6), nz(-4, 5), nz(-7, 8)],
+          make: (u, a, k) => ({
+            q: `Una parábola corta a la recta ${m(`${y_} = ${recta1(a, k)}`)} en un punto con ${m(`${x} = ${n(u)}`)}. ¿Cuál es la ${y_} de ese punto?`, r: a * u + k,
+            pistas: ['El punto está en las dos. ¿De cuál tenés la fórmula?', m(`${n(a)} · ${p(u)}${mas(k)}`)],
+            err: [[k, `Esa es la salida en 0.`], [0, `${y_} sería 0 si cortara al eje horizontal. Reemplazá en la recta.`], [a * u, `Falta ${k > 0 ? 'sumar' : 'restar'} ${Math.abs(k)}.`]].filter(e => e[0] !== a * u + k),
+            por: `El punto es ${m(par(u, a * u + k))}.`
+          })
+        },
+        {
+          tipo: 'op', ini: [1, 2, 3, 2], rnd: () => [nz(-4, 4), nz(-3, 4), nz(-5, 6), azar(0, 2)],
+          make: (h, a, k, w) => { const d = [4, 0, -3][w], b = a - 2 * h, c = k + h * h - d; return {
+            q: `¿En cuántos puntos se cortan ${m(`${y_} = ${poli(1, b, c)}`)} e ${m(`${y_} = ${recta1(a, k)}`)}?`, ok: w, ops: ['En dos', 'En uno', 'En ninguno'],
+            pistas: ['Igualá y pasá todo a un miembro.', `Queda ${eq(1, -2 * h, h * h - d)}. Mirá su discriminante.`],
+            err: [[0, `El discriminante da ${4 * d === 0 ? 0 : n(4 * d)}, no un número positivo.`], [1, `Sería uno si el discriminante fuera 0, y da ${n(4 * d)}.`], [2, `El discriminante da ${n(4 * d)}: no es negativo.`]].filter(e => e[0] !== w),
+            por: `El discriminante es ${m(`${4 * h * h}${mas(-4 * (h * h - d)) === ' + 0' ? '' : mas(-4 * (h * h - d))} = ${n(4 * d)}`)}.` }; }
+        },
+        {
+          tipo: 'num', ini: [3, 2], rnd: () => [elegir(-5, -4, -3, -2, 2, 3, 4, 5), azar(1, 8)],
+          make: (h, c) => ({
+            q: `¿Cuánto tiene que valer ${N} para que ${m(`${y_} = ${coef(2 * h, x)} + ${N}`)} y ${m(`${y_} = ${xe(2)} + ${c}`)} tengan un solo punto en común?`, r: c - h * h,
+            pistas: ['¿Cuánto vale el discriminante cuando hay un solo punto?', `De ${m(`${xe(2)}${mas(-2 * h)}${x} + ${c} − ${N} = 0`)} sale ${m(`${4 * h * h} − 4(${c} − ${N}) = 0`)}.`],
+            err: [[h * h - c, 'Revisá el signo al despejar.'], [c + h * h, `Tiene que quedar ${m(`${c} − ${N} = ${h * h}`)}.`], [h * h, `Ese es el valor de ${m(`${c} − ${N}`)}. Falta despejar ${N}.`]].filter(e => e[0] !== c - h * h),
+            por: `${m(`${c} − ${N} = ${h * h}`)}. Se tocan en ${m(par(h, h * h + c))}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, 9, 3], rnd: () => { const u = azar(1, 5); return [u, u + azar(3, 8), azar(1, 5)]; },
+          make: (u, v, g) => ({
+            q: `Un puesto vende ${x} remeras por día. En miles de pesos, cobra ${m(`${y_} = −${xe(2)} + ${u + v + g}${x}`)} y gasta ${m(`${y_} = ${coef(g, x)} + ${u * v}`)}. ¿Con qué cantidades no gana ni pierde? Escribí primero la menor.`, r: [u, v], rot: ROT,
+            pistas: ['No gana ni pierde cuando cobra lo mismo que gasta.', eq(1, -u - v, u * v)],
+            err: [[[v, u], 'Son esas, pero primero va la menor.'], [[-v, -u], 'Revisá los signos: una cantidad de remeras no es negativa.'], [[0, u + v + g], 'Ahí cobra 0, pero el gasto no es 0.']],
+            por: `Con ${u} cobra y gasta ${m('$' + n((g * u + u * v) * 1000))}. Con ${v}, ${m('$' + n((g * v + u * v) * 1000))}.`
+          })
+        },
+        {
+          tipo: 'txt', q: `Alguien iguala ${m(`${y_} = ${xe(2)}`)} e ${m(`${y_} = 4${x} − 3`)}, obtiene 1 y 3, y contesta: "se cortan en (1; 3)". ¿Qué confundió? ¿Cuál es la respuesta?`,
+          modelo: 'Juntó dos valores de x como si fueran un punto. Cada uno es la x de un punto distinto, y la y se calcula en la recta: 4 · 1 − 3 = 1 y 4 · 3 − 3 = 9. Se cortan en (1; 1) y en (3; 9).',
+          mirar: ['Dice que 1 y 3 son valores de x.', 'Da los dos puntos: (1; 1) y (3; 9).']
+        }
+      ]
     }
   ],
 
@@ -421,7 +495,9 @@ return {
     { t: 'cuantas', q: `El discriminante de una ecuación es −3. ¿Cuántas soluciones tiene?`, ok: 1, ops: ['Dos', 'Ninguna', 'Una, negativa'], err: { 0: 'Con discriminante negativo no hay raíz real.', 2: 'El discriminante no es la solución.' } },
     { t: 'cuantas', q: `¿Cuál es el discriminante de ${eq(1, 5, 2)}?`, ok: 0, ops: ['17', '33', '2'], err: { 1: 'Se resta 4 · 1 · 2.', 2: '5 al cuadrado es 25, no 10.' } },
     { t: 'problemas', q: 'El lado de un cuadrado sale de una ecuación con soluciones −7 y 4. ¿Cuánto mide?', ok: 1, ops: ['7 o 4', '4', 'Falta un dato'], err: { 0: '−7 no se puede cambiar por 7: 7 no es solución.', 2: '−7 no puede ser una medida, así que queda una sola.' } },
-    { t: 'problemas', q: 'Dos números suman 3 y multiplicados dan −10. ¿De qué ecuación son soluciones?', ok: 2, ops: [eq(1, 3, -10), eq(1, -3, 10), eq(1, -3, -10)], err: { 0: 'La suma va con el signo cambiado.', 1: 'El producto va con su signo.' } }
+    { t: 'problemas', q: 'Dos números suman 3 y multiplicados dan −10. ¿De qué ecuación son soluciones?', ok: 2, ops: [eq(1, 3, -10), eq(1, -3, 10), eq(1, -3, -10)], err: { 0: 'La suma va con el signo cambiado.', 1: 'El producto va con su signo.' } },
+    { t: 'corte', q: `¿Cómo se busca dónde se cortan ${m(`${y_} = ${xe(2)} + 1`)} e ${m(`${y_} = 3${x} − 1`)}?`, ok: 0, ops: [`Con ${m(`${xe(2)} + 1 = 3${x} − 1`)}`, `Con ${m(`${xe(2)} + 1 = 0`)}`, `Con ${m(`${xe(2)} + 3${x} = 0`)}`], err: { 1: 'Eso busca los ceros de la parábola.', 2: 'Las salidas se igualan, no se suman.' } },
+    { t: 'corte', q: 'Al igualar una parábola y una recta queda una ecuación con discriminante 0. ¿Cuántos puntos tienen en común?', ok: 1, ops: ['Ninguno', 'Uno', 'Dos'], err: { 0: 'Ninguno sería con discriminante negativo.', 2: 'Dos sería con discriminante positivo.' } }
   ],
 
   examen: [
@@ -440,9 +516,9 @@ return {
     { temas: ['problemas', 'formula'], q: ['Alrededor de una pileta de 6 m por 4 m se pone un borde de ancho uniforme. La pileta con el borde ocupa 48 m².', [`Si el ancho del borde es ${x}, ¿cuánto miden el largo y el ancho totales?`, 'Escribí la ecuación y resolvela.', '¿Cuánto mide el borde?']],
       res: [`<b>a)</b> ${m(`6 + 2${x}`)} y ${m(`4 + 2${x}`)}.`, `<b>b)</b> ${m(`(6 + 2${x})(4 + 2${x}) = 48`)} queda ${m(`4${xe(2)} + 20${x} − 24 = 0`)}. Dividimos por 4: ${eq(1, 5, -6)}. Da 1 y −6.`, '<b>c)</b> 1 m. −6 no puede ser un ancho. Control: 8 · 6 = 48.'],
       si: 'Suma dos veces el borde en cada lado.', no: `Usar ${m(`6 + ${x}`)} y ${m(`4 + ${x}`)}.` },
-    { temas: ['problemas', 'cuantas'], q: ['Contestá y explicá.', ['Encontrá dos números que sumen 15 y multiplicados den 54.', '¿Hay dos números reales que sumen 8 y multiplicados den 17?']],
-      res: [`<b>a)</b> ${eq(1, -15, 54)}. El discriminante es ${m('225 − 216 = 9')}: son 9 y 6.`, `<b>b)</b> ${eq(1, -8, 17)}. El discriminante es ${m('64 − 68 = −4')}: no hay.`],
-      si: 'En b usa el discriminante y no solo pruebas.', no: 'En b, contestar que no porque no encontró enteros.' }
+    { temas: ['problemas', 'cuantas', 'corte'], q: ['Contestá y explicá.', ['Encontrá dos números que sumen 15 y multiplicados den 54.', '¿Hay dos números reales que sumen 8 y multiplicados den 17?', `¿En qué puntos se cortan ${m(`${y_} = ${xe(2)} − 3${x}`)} e ${m(`${y_} = ${x} + 5`)}?`]],
+      res: [`<b>a)</b> ${eq(1, -15, 54)}. El discriminante es ${m('225 − 216 = 9')}: son 9 y 6.`, `<b>b)</b> ${eq(1, -8, 17)}. El discriminante es ${m('64 − 68 = −4')}: no hay.`, `<b>c)</b> ${eq(1, -4, -5)} da 5 y −1. En la recta, 10 y 4: (5; 10) y (−1; 4).`],
+      si: 'En b usa el discriminante y en c da los dos puntos.', no: 'En b, contestar que no porque no encontró enteros.' }
   ]
 };
 })();
@@ -467,6 +543,10 @@ CAPS[7].resumen = {
   problemas: [
     ['La ecuación propone, el problema decide', 'No toda solución de la ecuación sirve. Fijate si tiene sentido.', 'Para el ancho de una alfombra salen 5 y −8. Sirve 5: un ancho no puede ser negativo.', '', 'Una positiva tampoco sirve si alguna otra medida queda negativa.'],
     ['Dos números con su suma y su producto', 'Son las soluciones de una ecuación que se arma con esos dos datos.', 'Suman 15 y multiplicados dan 54: {x^{2} − 15x + 54 = 0}. Son 9 y 6.', 'Si {u + v = S} y {u · v = P}, son las soluciones de {x^{2} − Sx + P = 0}.', 'La suma va con el signo cambiado.']
+  ],
+  corte: [
+    ['Donde valen lo mismo', 'En un punto de corte, la recta y la parábola dan la misma salida. Igualás las dos fórmulas y resolvés.', '{x^{2} − 2x = x + 4} da 4 y −1. En la recta: (4; 8) y (−1; 3).', 'Si {ax^{2} + bx + c = mx + n}, entonces {ax^{2} + (b − m)x + (c − n) = 0}.', 'La segunda coordenada se calcula en la recta.'],
+    ['Cuántos puntos hay', 'Lo dice el discriminante de esa ecuación.', 'En el dibujo, {y = x^{2} + 1}: con {y = 2x + 4} hay dos, con {y = 2x} hay uno y con {y = 2x − 3}, ninguno.', 'Positivo: dos.<br>Cero: uno.<br>Negativo: ninguno.', '']
   ]
 };
-CAPS[7].figs = { cuadrado: 0, completar: 0, cuantas: 0 };
+CAPS[7].figs = { cuadrado: 0, completar: 0, cuantas: 0, corte: 1 };
