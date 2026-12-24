@@ -222,7 +222,7 @@ return {
         ['Sumar adentro mueve a la izquierda.', `${m(fx(`${x} + 5`))} va 5 a la izquierda.`],
         [`La V de ${m(`${y_} = ${v(x)}`)} tiene el vértice en el origen.`, `${m(V(3, 2))} lo tiene en ${m(par(3, 2))}.`]
       ],
-      fig: () => ejes({ ex: [-4, 8, 1], ey: [-1, 7, 1], alto: 190, curvas: [[Math.abs, -4, 8, 'eje'], [t => Math.abs(t - 3) + 2]], puntos: [[0, 0, ''], [3, 2, '(3; 2)', 10, 6]], rot: 'La V de |x| y la misma V corrida 3 a la derecha y 2 hacia arriba' }),
+      fig: () => ejes({ ex: [-4, 8, 1], ey: [-1, 7, 1], alto: 190, curvas: [[Math.abs, -4, 8, 'eje'], [t => Math.abs(t - 3) + 2]], puntos: [[0, 0, ''], [3, 2, '(3; 2)', 10, 6]], rot: 'La V de |x| y la misma V corrida 3 a la derecha y 2 hacia arriba' }) + mover('transformar', 'Mover el gráfico'),
       ejemplo: {
         t: `¿Cómo se obtiene ${V(-6, -4)} a partir de ${y_} = ${v(x)}?`,
         pasos: [

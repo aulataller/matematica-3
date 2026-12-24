@@ -219,7 +219,7 @@ return {
         ['El orden importa.', 'Al cambiarlo, el movimiento va en el sentido contrario.'],
         ['Dos espejos que forman un ángulo.', 'Se divide 360° por el ángulo. Si da un número par, es la cantidad de copias que se ven, con la real.']
       ],
-      fig: () => { const b = (x0, s, c = 'g') => L(x0, 92, x0, 32, 'gr') + P([[x0, 32], [x0 + 30 * s, 44], [x0, 58]], c); return svg(340, 132, L(110, 10, 110, 104, 'eje') + L(210, 10, 210, 104, 'eje') + b(66, 1) + b(154, -1, 'cl') + b(266, 1) + T(66, 112, '1', 'f') + T(154, 112, '2', 'f') + T(266, 112, '3', 'f') + T(160, 22, 'd') + L(114, 27, 206, 27) + T(166, 128, 'de la 1 a la 3: 2d', 'f'), 'Una bandera se refleja en un eje y después en otro paralelo. La tercera quedó corrida el doble de la distancia entre los ejes'); },
+      fig: () => { const b = (x0, s, c = 'g') => L(x0, 92, x0, 32, 'gr') + P([[x0, 32], [x0 + 30 * s, 44], [x0, 58]], c); return svg(340, 132, L(110, 10, 110, 104, 'eje') + L(210, 10, 210, 104, 'eje') + b(66, 1) + b(154, -1, 'cl') + b(266, 1) + T(66, 112, '1', 'f') + T(154, 112, '2', 'f') + T(266, 112, '3', 'f') + T(160, 22, 'd') + L(114, 27, 206, 27) + T(166, 128, 'de la 1 a la 3: 2d', 'f'), 'Una bandera se refleja en un eje y después en otro paralelo. La tercera quedó corrida el doble de la distancia entre los ejes') + mover('espejos', 'Mover los ejes'); },
       ejemplo: {
         t: `Ejes en ${x} = 2 y en ${x} = 6. ¿A dónde va un punto que está en ${x} = 1?`,
         pasos: [
