@@ -8,7 +8,7 @@ const molino = k => { const x0 = 170, y0 = 74, a = 360 / k; let s = ''; for (let
 return {
   num: 8, titulo: 'Isometrías: traslación, simetría y rotación', corto: 'isometrías', neg: true,
   mapa: [['trasladar', 'simetrias'], ['giro'], ['componer'], ['figura'], ['cuerpos']],
-  fuera: 'Los ejes de rotación de los cuerpos (sección 6, páginas 102 y 103) aparecen en un solo ejercicio. La prueba de que componer dos simetrías da el doble (sección 4, páginas 97 y 98) está en los videos: si entra, estudiala del libro.',
+  fuera: 'Los ejes de rotación de los cuerpos (sección 6, páginas 103 y 104) aparecen en un solo ejercicio. La prueba de que componer dos simetrías da el doble (sección 4, páginas 97 a 99) está en los videos: si entra, estudiala del libro.',
   previo: 'Este capítulo usa el teorema de Pitágoras y la mediatriz de un segmento (Matemática 2). El libro los recuerda en las secciones 1.1 y 2.',
   pregunta: 'mirá un azulejo que se repite en un piso. ¿Con qué movimientos se lleva uno sobre otro?',
 
@@ -211,7 +211,7 @@ return {
       ]
     },
     {
-      id: 'componer', t: 'Dos simetrías seguidas', sec: 'Secciones 4 y 4.1', pag: '97 a 100', antes: ['giro'],
+      id: 'componer', t: 'Dos simetrías seguidas', sec: 'Secciones 4 y 4.1', pag: '97 a 101', antes: ['giro'],
       meta: 'Saber qué movimiento resulta de reflejar dos veces.',
       esencial: [
         ['Con ejes paralelos, resulta una traslación.', `Corre el doble de la distancia entre los ejes, en dirección perpendicular a ellos.`],
@@ -282,7 +282,7 @@ return {
       ]
     },
     {
-      id: 'figura', t: 'Ejes y giros de una figura', sec: 'Sección 5', pag: '100 y 101', antes: ['componer'],
+      id: 'figura', t: 'Ejes y giros de una figura', sec: 'Sección 5', pag: '101 y 102', antes: ['componer'],
       meta: 'Contar los movimientos que dejan una figura en su lugar.',
       esencial: [
         ['Dos figuras son congruentes si una isometría lleva una sobre la otra.', 'En triángulos alcanza con LLL, LAL o ALA. Tres ángulos iguales no alcanzan.'],
@@ -347,7 +347,7 @@ return {
       ]
     },
     {
-      id: 'cuerpos', t: 'Planos de simetría', sec: 'Sección 6', pag: '101 a 103', antes: ['figura'],
+      id: 'cuerpos', t: 'Planos de simetría', sec: 'Sección 6', pag: '102 a 104', antes: ['figura'],
       meta: 'Encontrar por dónde se corta un cuerpo para que una mitad sea el reflejo de la otra.',
       esencial: [
         ['En el espacio, el espejo es un plano.', 'Las dos mitades son reflejo una de la otra.'],
