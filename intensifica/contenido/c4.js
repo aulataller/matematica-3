@@ -6,7 +6,7 @@ const V = (h, k, a = 1) => `${y_} = ${a === 1 ? '' : a === -1 ? '−' : n(a)}${v
 // Curva suave de tercer grado con ceros a, b, c
 const cubica = (a, b, c, k = .25) => t => k * (t - a) * (t - b) * (t - c);
 return {
-  num: 4, titulo: 'Estudio de funciones: leer un gráfico', corto: 'estudio de funciones', neg: true,
+  num: 4, titulo: 'Estudio de funciones: dominio, ceros y crecimiento', corto: 'estudio de funciones', neg: true,
   mapa: [['dominio'], ['signo', 'crecer'], ['mover'], ['estirar']],
   fuera: 'El conjunto de llegada (sección 1.1, página 45) y la prueba de que una función crece comparando dos entradas con letras (sección 3, página 49) no están en esta ruta: si entran, estudialos del libro.',
   previo: 'Este capítulo usa los <a href="#1/intervalos">intervalos</a> y el <a href="#1/modulo">valor absoluto</a> (capítulo 1).',

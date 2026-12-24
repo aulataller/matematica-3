@@ -6,7 +6,7 @@ const prod = (a, b) => a === b ? `${bin(a)}<sup>2</sup>` : bin(a) + bin(b);
 const lineal = (a, b, v) => suma([a, v], [b, '']);                            // 3n + 1
 const esc = (h, k) => { let s = ''; for (let i = 0; i < h; i++) for (let j = 0; j <= h; j++) s += C(170 - (h + 1) * k / 2 + k / 2 + j * k, 4 + k / 2 + i * k, k * .34, j <= i ? 'n' : 'b'); return svg(340, h * k + 10, s, `Dos escaleras de ${h} escalones forman un rectángulo de ${h} por ${h + 1}`); };
 return {
-  num: 3, titulo: 'Expresiones algebraicas: escribir de otra manera', corto: 'expresiones algebraicas', neg: true,
+  num: 3, titulo: 'Expresiones algebraicas: factorización, patrones y demostraciones', corto: 'expresiones algebraicas', neg: true,
   mapa: [['productos', 'patrones'], ['factorizar', 'probar'], ['cero', 'dominio']],
   fuera: 'La fórmula que parece dar siempre primos (sección 4.1, página 37) y los capicúas (sección 4, página 37) no están en esta ruta: si entran, estudialos del libro.',
   pregunta: 'si multiplicás dos números que difieren en 2 y sumás 1, siempre da un cuadrado. ¿Por qué?',
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'patrones', t: 'Patrones y sumas', sec: 'Sección 3', pag: '34 a 36', antes: [],
+      id: 'patrones', t: 'Sucesiones, patrones y sumas', sec: 'Sección 3', pag: '34 a 36', antes: [],
       meta: 'Encontrar el término que ocupa el lugar n y sumar los primeros naturales.',
       esencial: [
         ['El término n-ésimo es una fórmula que da el número según su lugar.', `${m(`2${N}`)} da los pares: 2, 4, 6...`],
@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'probar', t: 'Probar con letras', sec: 'Sección 4', pag: '36 a 38', antes: ['patrones'],
+      id: 'probar', t: 'Demostraciones con letras', sec: 'Sección 4', pag: '36 a 38', antes: ['patrones'],
       meta: 'Probar que algo vale siempre, o mostrar que no con un contraejemplo.',
       esencial: [
         ['Los ejemplos no prueban que algo vale siempre.', 'Siempre queda un número sin probar.'],

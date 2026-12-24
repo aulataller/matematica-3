@@ -14,7 +14,7 @@ return {
 
   temas: [
     {
-      id: 'sustituir', t: 'Sustitución', sec: 'Sección 1', pag: '55 y 56', antes: [],
+      id: 'sustituir', t: 'Método de sustitución', sec: 'Sección 1', pag: '55 y 56', antes: [],
       meta: 'Resolver un sistema reemplazando una incógnita por una expresión que vale lo mismo.',
       esencial: [
         ['Una solución es un par que cumple las dos ecuaciones.', 'En el gráfico, el punto donde se cortan las rectas.'],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'reducir', t: 'Reducción', sec: 'Sección 2', pag: '56 y 57', antes: [],
+      id: 'reducir', t: 'Método de reducción', sec: 'Sección 2', pag: '56 y 57', antes: [],
       meta: 'Resolver un sistema sumando las ecuaciones para que se vaya una incógnita.',
       esencial: [
         ['Si dos igualdades valen, su suma también vale.', 'Se suman cosas iguales a cosas iguales.'],

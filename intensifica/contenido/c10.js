@@ -4,7 +4,7 @@ const y_ = '<i>y</i>', k_ = '<i>k</i>';
 const nz = (a, b) => { let v; do v = azar(a, b); while (!v); return v; };
 const fz = (a, b) => (a * b < 0 ? '−' : '') + simple(Math.abs(a), Math.abs(b));
 return {
-  num: 10, titulo: 'Homotecia y semejanza: ampliar desde un punto', corto: 'homotecia y semejanza', neg: true,
+  num: 10, titulo: 'Homotecia y semejanza: áreas y volúmenes', corto: 'homotecia y semejanza', neg: true,
   mapa: [['homotecia'], ['negativa', 'semejanza'], ['areas'], ['baricentro']],
   fuera: 'La prueba de que una homotecia multiplica las distancias (sección 1, página 113) y las cuatro copias que arman el doble (sección 4.1, páginas 117 y 118) no están en esta ruta: si entran, estudialas del libro.',
   previo: 'Este capítulo usa el teorema de Tales y los triángulos semejantes (Matemática 2), que el libro recuerda en la sección 1, y las <a href="#8/trasladar">isometrías</a> (capítulo 8).',
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'negativa', t: 'Razón negativa', sec: 'Sección 2', pag: '114 y 115', antes: ['homotecia'],
+      id: 'negativa', t: 'Homotecia de razón negativa', sec: 'Sección 2', pag: '114 y 115', antes: ['homotecia'],
       meta: 'Saber dónde queda la imagen cuando la razón es menor que 0.',
       esencial: [
         ['La imagen queda del otro lado del centro.', 'Sobre la misma recta.'],
@@ -270,7 +270,7 @@ return {
       ]
     },
     {
-      id: 'baricentro', t: 'El baricentro', sec: 'Sección 5', pag: '118 a 120', antes: ['areas'],
+      id: 'baricentro', t: 'Medianas y baricentro', sec: 'Sección 5', pag: '118 a 120', antes: ['areas'],
       meta: 'Encontrar el punto donde se cortan las medianas.',
       esencial: [
         ['Una mediana une un vértice con el punto medio del lado opuesto.', 'Hay tres.'],

@@ -7,7 +7,7 @@ const nz = (a, b) => { let v; do v = azar(a, b); while (!v); return v; };
 const ROT = ['Menor', 'Mayor'];
 const FORM = (b, r, d) => fr(`${b} ± ${r}`, d);
 return {
-  num: 7, titulo: 'Ecuaciones cuadráticas: cuántas soluciones y cuáles sirven', corto: 'ecuaciones cuadráticas', neg: true,
+  num: 7, titulo: 'Ecuaciones cuadráticas: fórmula resolvente y discriminante', corto: 'ecuaciones cuadráticas', neg: true,
   mapa: [['cuadrado', 'cero'], ['completar'], ['formula'], ['cuantas', 'problemas']],
   fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 80), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 82) está en un video y en dos ejercicios.',
   previo: 'Este capítulo usa <a href="#3/factorizar">factorizar</a> y el <a href="#3/cero">producto cero</a> (capítulo 3), y la <a href="#6/canonica">forma canónica</a> (capítulo 6).',

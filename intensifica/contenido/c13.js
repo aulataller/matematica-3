@@ -17,7 +17,7 @@ function calles(a, b, { nums, ruta, marca, tapa = [], rot = '' } = {}) {
 }
 const pascal = N_ => { let s = ''; for (let i = 0; i <= N_; i++) for (let j = 0; j <= i; j++) s += T(170 + (j - i / 2) * 44, 18 + i * 26, comb(i, j), i > 1 && j && j < i ? 'f' : ''); return svg(340, N_ * 26 + 30, s + L(150, 104, 163, 114, 'gr') + L(190, 104, 177, 114, 'gr'), `Triángulo de Pascal hasta la fila ${N_}`); };
 return {
-  num: 13, titulo: 'Combinatoria: caminos, Pascal y binomios', corto: 'combinatoria', neg: true,
+  num: 13, titulo: 'Combinatoria y binomio de Newton', corto: 'combinatoria', neg: true,
   mapa: [['contar', 'repetidos'], ['condiciones', 'caminos'], ['pascal'], ['binomio']],
   fuera: 'Las pruebas con letras de las fórmulas (secciones 2 y 3, páginas 147 a 150) no están en esta ruta. Si entran, estudialas del libro.',
   previo: 'Este capítulo usa el factorial y los números combinatorios (Matemática 2). El libro los recuerda en las secciones 1 y 2. Un factorial es un producto: 4! = 4 · 3 · 2 · 1.',
@@ -89,7 +89,7 @@ return {
       ]
     },
     {
-      id: 'repetidos', t: 'Ordenar con repetidos', sec: 'Sección 1', pag: '146 y 147', antes: [],
+      id: 'repetidos', t: 'Permutaciones con elementos repetidos', sec: 'Sección 1', pag: '146 y 147', antes: [],
       meta: 'Contar palabras cuando hay letras iguales.',
       esencial: [
         ['Si todas las letras fueran distintas, sería el factorial.', 'Con 4 letras, 4! = 24.'],
@@ -151,7 +151,7 @@ return {
       ]
     },
     {
-      id: 'condiciones', t: 'Elegir con condiciones', sec: 'Sección 4', pag: '150 y 151', antes: ['contar'],
+      id: 'condiciones', t: 'Combinaciones con condiciones', sec: 'Sección 4', pag: '150 y 151', antes: ['contar'],
       meta: 'Contar grupos que cumplen algo.',
       esencial: [
         ['Si alguien tiene que estar, ya está elegido.', 'Falta elegir uno menos, entre uno menos.'],
@@ -344,7 +344,7 @@ return {
       ]
     },
     {
-      id: 'binomio', t: 'Potencia de un binomio', sec: 'Sección 5', pag: '151 y 152', antes: ['pascal'],
+      id: 'binomio', t: 'Binomio de Newton', sec: 'Sección 5', pag: '151 y 152', antes: ['pascal'],
       meta: 'Desarrollar sin multiplicar paréntesis.',
       esencial: [
         ['Los coeficientes son una fila de Pascal.', `Para ${m('(<i>a</i> + <i>b</i>)<sup>4</sup>')}, la fila 4: 1, 4, 6, 4, 1.`],

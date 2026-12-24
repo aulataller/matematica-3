@@ -13,7 +13,7 @@ function arbol(r, h, fin, rot) {
   return svg(340, 194, s, rot);
 }
 return {
-  num: 14, titulo: 'Probabilidad condicional: cuando ya sabés algo', corto: 'probabilidad condicional',
+  num: 14, titulo: 'Probabilidad condicional e independencia', corto: 'probabilidad condicional',
   mapa: [['tabla'], ['condicional'], ['independencia', 'arboles'], ['test']],
   fuera: 'La prueba de la regla del producto (sección 3, página 157) no está en esta ruta: si entra, estudiala del libro. El juego de las tres puertas (sección 4.1, página 158) está solo en el video del tema de árboles.',
   previo: 'Este capítulo usa la probabilidad con casos igualmente probables (Matemática 2). El libro la recuerda en la sección 1. Las fracciones se pueden dejar sin simplificar.',
@@ -270,7 +270,7 @@ return {
       ]
     },
     {
-      id: 'test', t: 'Un test que da positivo', sec: 'Sección 5', pag: '159 y 160', antes: ['independencia', 'arboles'],
+      id: 'test', t: 'Probabilidad condicional en un test médico', sec: 'Sección 5', pag: '159 y 160', antes: ['independencia', 'arboles'],
       meta: 'Saber cuánto creerle a un aviso.',
       esencial: [
         ['Imaginá 1.000 casos y armá la tabla.', 'Los porcentajes pasan a ser cantidades.'],

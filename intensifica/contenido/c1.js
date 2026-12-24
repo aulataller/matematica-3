@@ -6,7 +6,7 @@ const corta = (z, k) => Math.floor(z * 10 ** k + 1e-9) / 10 ** k;
 const largo = z => n(corta(z, 6)) + '…';
 const fijo = (z, k) => z.toFixed(k).replace('.', ',');
 return {
-  num: 1, titulo: 'Números reales: la recta sin huecos', corto: 'números reales', neg: true,
+  num: 1, titulo: 'Números reales: intervalos, valor absoluto y operaciones', corto: 'números reales', neg: true,
   mapa: [['recta'], ['intervalos', 'cotas'], ['union', 'entre'], ['modulo']],
   fuera: `La desigualdad triangular (sección 3.1, página 11) y la irracionalidad de una suma de raíces (sección 4, página 13) no están en esta ruta: si entran, estudialas del libro.`,
   pregunta: 'entre 1,41 y 1,42 hay un racional y un irracional. ¿Hay más de uno de cada clase?',
