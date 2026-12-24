@@ -1,14 +1,14 @@
 // Capítulo 5
 CAPS[5] = (() => {
-const y_ = '<i>y</i>', ec = (a, b, c, s = '=') => m(`${suma([a, x], [b, y_])} ${s} ${n(c)}`);
+const y_ = '<i>y</i>', z_ = '<i>z</i>', ter = (a, b, c) => `(${n(a)}; ${n(b)}; ${n(c)})`, ec = (a, b, c, s = '=') => m(`${suma([a, x], [b, y_])} ${s} ${n(c)}`);
 const sis = (...l) => `<span class="m">${l[0]}</span> y ${l[1]}`;
 const nz = (a, b) => { let v; do v = azar(a, b); while (!v); return v; };
 // Recta a x + b y = c dentro de un gráfico
 const bor = (a, b, c, k) => [t => (c - a * t) / b, undefined, undefined, k];
 return {
   num: 5, titulo: 'Sistemas e inecuaciones con dos variables', corto: 'sistemas e inecuaciones', neg: true,
-  mapa: [['sustituir', 'reducir'], ['clasificar'], ['semiplano'], ['region'], ['vertices']],
-  fuera: 'La cuenta del Conejo, que supone que todos los animales son gallinas (sección 2.1, página 59), está solo en un video. Las soluciones que no sirven para el problema (sección 3.1, páginas 60 y 61) aparecen en un ejercicio. Leé las dos en el libro. Las ecuaciones con tres incógnitas (sección 3.2, página 61) no están en esta ruta: si entran, estudialas del libro.',
+  mapa: [['sustituir', 'reducir'], ['clasificar'], ['ternas', 'semiplano'], ['region'], ['vertices']],
+  fuera: 'La cuenta del Conejo, que supone que todos los animales son gallinas (sección 2.1, página 59), está solo en un video. Las soluciones que no sirven para el problema (sección 3.1, páginas 60 y 61) aparecen en un ejercicio. Leé las dos en el libro.',
   previo: 'Este capítulo usa las rectas y la igualación de Matemática 2 (capítulos 6 y 7) y las inecuaciones con una variable.',
   pregunta: 'dos precios desconocidos y dos compras. ¿Cuándo alcanza para saber los precios?',
 
@@ -208,6 +208,79 @@ return {
           tipo: 'txt', q: '¿Puede un sistema de dos ecuaciones lineales tener exactamente dos soluciones? Explicalo con las rectas.',
           modelo: 'No. Cada ecuación es una recta. Si las rectas tuvieran dos puntos en común, serían la misma, porque por dos puntos pasa una sola recta. Entonces tendrían infinitas soluciones.',
           mirar: ['Dice que no.', 'Usa que por dos puntos pasa una sola recta.']
+        }
+      ]
+    },
+    {
+      id: 'ternas', t: 'Tres incógnitas', sec: 'Sección 3.2', pag: '61', antes: ['clasificar'],
+      meta: 'Encontrar soluciones de una ecuación con tres incógnitas y decidir cuáles sirven.',
+      esencial: [
+        ['Una solución es una terna.', `Tres números en orden, ${m(`(${x}; ${y_}; ${z_})`)}, que cumplen la igualdad.`],
+        ['Elegimos dos y la tercera queda decidida.', `En ${m(`${x} + ${y_} + 2${z_} = 4`)}, con ${m(`${y_} = 1`)} y ${m(`${z_} = 1`)}, ${x} tiene que ser 1.`],
+        ['Hay infinitas soluciones en los reales.', 'Se puede elegir cualquier par de números para empezar. En el espacio, todas juntas forman un plano.'],
+        ['En un problema pueden servir pocas.', 'Si se cuentan cosas, van números naturales, contando el 0.']
+      ],
+      fig: () => { const o = [150, 118], a = [58, 176], b = [290, 118], c = [150, 34], q = [150 + 35 - 23, 118 + 14.5 - 42]; return svg(340, 206, P([a, b, c], 'g') + L(...o, 34, 191).replace('/>', ` ${PUNTA}/>`) + L(...o, 326, 118).replace('/>', ` ${PUNTA}/>`) + L(...o, 150, 8).replace('/>', ` ${PUNTA}/>`) + [a, b, c].map(v => C(...v, 3.6, 'n')).join('') + C(...q, 4.6, 'n') + T(a[0] + 12, a[1] + 14, '4', 'f izq') + T(b[0], b[1] + 20, '4', 'f') + T(c[0] - 10, c[1] + 4, '2', 'f der') + T(q[0] + 9, q[1] - 4, '(1; 1; 1)', 'f izq') + T(22, 200, 'x', 'f') + T(328, 106, 'y', 'f') + T(164, 16, 'z', 'f'), 'Tres ejes en el espacio. Un triángulo gris corta a los ejes en 4, 4 y 2, y pasa por el punto (1; 1; 1). Es la parte del plano x + y + 2z = 4 con coordenadas positivas o nulas'); },
+      ejemplo: {
+        t: 'Se guardan 11 libros en cajas de 2, de 3 y de 5, todas llenas. Se usa una sola de 5. ¿Cuántas de cada una?',
+        pasos: [
+          [`2${x} + 3${y_} + 5${z_} = 11`, `${x} cajas de 2, ${y_} de 3 y ${z_} de 5.`],
+          [`2${x} + 3${y_} = 6`, `Reemplazamos ${z_} por 1 y restamos 5.`],
+          [`${y_} = 0: ${x} = 3`, 'Primera posibilidad.'],
+          [`${y_} = 1: 2${x} = 3`, 'No sirve: no hay una caja y media.'],
+          [`${y_} = 2: ${x} = 0`, `Segunda. Con más cajas de 3, ${x} sería negativo.`],
+          ['(3; 0; 1) y (0; 2; 1)', 'Las dos maneras de guardarlos.']
+        ],
+        fin: 'Control: 6 + 0 + 5 = 11 y 0 + 6 + 5 = 11.'
+      },
+      cuidado: 'El orden importa. (3; 0; 1) y (1; 0; 3) son ternas distintas: la segunda da 2 + 15 = 17.',
+      ej: [
+        {
+          tipo: 'op', ini: [2, 1, 3, 1, 4, 2], rnd: () => { let l, k; do { l = [azar(1, 4), azar(1, 4), azar(2, 5), azar(0, 5), azar(0, 5), azar(0, 5)]; k = l[0] * l[3] + l[1] * l[4] + l[2] * l[5]; } while (l[0] * l[5] + l[1] * l[4] + l[2] * l[3] === k || l[3] === l[5]); return l; },
+          make: (a, b, c, s, t, u) => { const k = a * s + b * t + c * u, v = (i, j, h) => a * i + b * j + c * h; return {
+            q: `¿Qué terna es solución de ${m(`${suma([a, x], [b, y_], [c, z_])} = ${k}`)}?`, ok: 2, ops: [ter(u, t, s), ter(s, t + 1, u), ter(s, t, u)],
+            pistas: [`El primer número va en ${x}, el segundo en ${y_} y el tercero en ${z_}.`, 'Reemplazá cada terna y fijate cuál da el otro miembro.'],
+            err: [[0, `Da ${v(u, t, s)}. Fijate qué número va en cada letra.`], [1, `Da ${v(s, t + 1, u)}, y tiene que dar ${k}.`]],
+            por: m(`${a} · ${s} + ${b} · ${t} + ${c} · ${u} = ${k}`) }; }
+        },
+        {
+          tipo: 'num', ini: [3, 4, 2, 5, -1], rnd: () => [azar(2, 5), azar(2, 6), nz(-6, 7), nz(-4, 6), nz(-4, 6)],
+          make: (b, c, s, t, u) => { const k = s + b * t + c * u; return {
+            q: `En ${m(`${x} + ${b}${y_} + ${c}${z_} = ${n(k)}`)}, se elige ${m(`${y_} = ${n(t)}`)} y ${m(`${z_} = ${n(u)}`)}. ¿Cuánto vale ${x}?`, r: s,
+            pistas: ['Reemplazá las dos letras que ya conocés.', m(`${x}${mas(b * t)}${mas(c * u)} = ${n(k)}`)],
+            err: [[k + b * t + c * u, 'Revisá los signos al despejar.'], [k - t - u, 'Falta multiplicar por los números de adelante.'], [k, 'Falta restar lo que aportan las otras dos.']].filter(e => e[0] !== s),
+            por: `${m(`${n(s)}${mas(b * t)}${mas(c * u)} = ${n(k)}`)}: la terna es ${m(ter(s, t, u))}.` }; }
+        },
+        {
+          tipo: 'num', ini: [18, 2], rnd: () => { const k = azar(1, 3); return [5 * k + azar(4, 13), k]; },
+          make: (T0, k) => { const r = T0 - 5 * k, c = Math.floor(r / 2) + 1; return {
+            q: `En un juego hay fichas de 1, 2 y 5 puntos. ¿De cuántas maneras se juntan ${T0} puntos justos usando ${k === 1 ? 'una sola ficha' : `exactamente ${k} fichas`} de 5?`, r: c,
+            pistas: [`¿Cuántos puntos faltan juntar con fichas de 1 y de 2?`, `Faltan ${r}. ¿Cuántas fichas de 2 se pueden usar? Contá también la posibilidad de no usar ninguna.`],
+            err: [[c - 1, 'Falta una: también se puede no usar fichas de 2.'], [r, 'Esos son los puntos que faltan juntar. Contá de cuántas maneras se logra.']].filter(e => e[0] !== c),
+            por: `Con las fichas de 2 se puede ir de 0 a ${c - 1}. Lo que falta se completa con fichas de 1.` }; }
+        },
+        {
+          tipo: 'op', ini: [2, 5, 20, 1], rnd: () => { const a = azar(2, 4), b = azar(3, 6); return [a, b, a + b + azar(5, 20), azar(0, 1)]; },
+          make: (a, b, c, w) => ({
+            q: `¿Cuántas soluciones tiene ${m(`${x} + ${a}${y_} + ${b}${z_} = ${c}`)} ${w ? 'si las tres letras cuentan cajas' : 'si las letras pueden ser cualquier número real'}?`, ok: w ? 1 : 2, ops: ['Una sola', 'Varias, y se pueden contar todas', 'Infinitas'],
+            pistas: ['Elegí dos números y calculá el tercero. ¿Podés volver a elegir?', w ? 'Una cantidad de cajas no puede ser negativa ni tener decimales.' : '¿Se terminan los números para elegir?'],
+            err: [[0, 'Si cambiás los dos que elegís, aparece otra.'], w ? [2, `Hay un límite: ${y_} no puede pasar de ${Math.floor(c / a)}, por ejemplo.`] : [1, 'También valen los negativos y los decimales: no se terminan.']],
+            por: w ? 'Cada letra es un natural y tiene un máximo: la cantidad es finita.' : `Para cada par ${m(`(${y_}; ${z_})`)} hay un ${x}, y los pares no se terminan.`
+          })
+        },
+        {
+          tipo: 'num', ini: [15, 3, 4], rnd: () => [azar(9, 25), azar(2, 5), azar(2, 7)],
+          make: (s, k, u) => ({
+            q: `Tres números cumplen ${m(`${x} + ${y_} + ${z_} = ${s}`)} y ${m(`${x} + ${y_} + ${k}${z_} = ${s + (k - 1) * u}`)}. ¿Cuánto vale ${z_}?`, r: u,
+            pistas: ['¿Qué pasa si restás las dos ecuaciones?', `Queda ${m(`${suma([k - 1, z_])} = ${(k - 1) * u}`)}.`],
+            err: [[(k - 1) * u, `Falta dividir por ${k - 1}.`], [s - u, `Eso vale ${m(`${x} + ${y_}`)}.`]].filter(e => e[0] !== u),
+            por: `Al restar se van ${x} e ${y_}. De ellas se sabe solo que suman ${s - u}.`
+          })
+        },
+        {
+          tipo: 'txt', q: `Alguien encuentra que (2; 2; 1) cumple ${m(`${x} + ${y_} + ${z_} = 5`)} y dice: "listo, esa es la solución". ¿Qué le dirías?`,
+          modelo: 'Que esa terna cumple, pero no es la única. Por ejemplo, (5; 0; 0) y (1; 1; 3) también suman 5. Se pueden elegir dos números cualesquiera y calcular el tercero, así que en los reales hay infinitas.',
+          mirar: ['Da por lo menos otra terna que cumple.', 'Explica por qué hay infinitas.']
         }
       ]
     },
@@ -418,6 +491,8 @@ return {
     { t: 'reducir', q: `Para eliminar ${y_} en ${m(`${x} + 2${y_} = 8`)} y ${m(`3${x} − ${y_} = 3`)}, ¿qué conviene?`, ok: 1, ops: ['Sumarlas así', 'Multiplicar la segunda por 2 y sumar', 'Multiplicar la primera por 2 y sumar'], err: { 0: 'Quedaría y con 1 adelante.', 2: 'Quedarían 4 y −1: no son opuestos.' } },
     { t: 'clasificar', q: `Al reducir quedó ${m('0 = −6')}. ¿Cuántas soluciones hay?`, ok: 2, ops: ['Infinitas', 'Una', 'Ninguna'], err: { 0: 'Infinitas hay cuando queda 0 = 0.', 1: 'No quedó el valor de ninguna incógnita.' } },
     { t: 'clasificar', q: `¿Cómo son las rectas ${m(`${x} + 5${y_} = 2`)} y ${m(`3${x} + 15${y_} = 6`)}?`, ok: 0, ops: ['Son la misma', 'Son paralelas', 'Se cortan en un punto'], err: { 1: 'La segunda es la primera por 3, también el otro miembro.', 2: 'Al reducir se van las dos incógnitas.' } },
+    { t: 'ternas', q: `¿Cuál es una solución de ${m(`${x} + 3${y_} + 2${z_} = 9`)}?`, ok: 1, ops: ['(2; 1; 1)', '(1; 2; 1)', '(1; 1; 2)'], err: { 0: 'Da 2 + 3 + 2 = 7.', 2: 'Da 1 + 3 + 4 = 8.' } },
+    { t: 'ternas', q: `¿Cuántas soluciones reales tiene ${m(`${x} + ${y_} + ${z_} = 3`)}?`, ok: 2, ops: ['Una: (1; 1; 1)', 'Tres', 'Infinitas'], err: { 0: 'Esa cumple, pero (3; 0; 0) también.', 1: 'Que haya tres letras no dice cuántas soluciones hay.' } },
     { t: 'semiplano', q: `¿Qué punto cumple ${m(`${x} − 2${y_} > 3`)}?`, ok: 1, ops: ['(0; 0)', '(5; 0)', '(5; 1)'], err: { 0: 'Da 0, que no es mayor que 3.', 2: 'Da justo 3, y el borde no entra.' } },
     { t: 'semiplano', q: `¿Cómo se dibuja el borde de ${m(`${x} + ${y_} &lt; 7`)}?`, ok: 2, ops: ['Entero, porque es una recta', 'No se dibuja', 'Punteado, porque no entra'], err: { 0: 'Con &lt; los puntos del borde no cumplen.', 1: 'Hace falta para ver dónde cambia.' } },
     { t: 'region', q: `Una región pide ${m(`${x} + ${y_} ≤ 9`)} y ${m(`${x} ≥ 4`)}. ¿Qué punto está?`, ok: 0, ops: ['(5; 3)', '(3; 2)', '(6; 5)'], err: { 1: 'Cumple la primera, pero 3 no es 4 o más.', 2: 'Cumple la segunda, pero 6 + 5 pasa de 9.' } },
@@ -433,8 +508,8 @@ return {
     { temas: ['reducir', 'sustituir'], q: ['En una función se vendieron plateas a $9.000 y populares a $6.000. Fueron 50 entradas y se juntaron $360.000.', ['Escribí el sistema.', '¿Cuántas de cada una se vendieron?']],
       res: [`<b>a)</b> Con ${x} plateas e ${y_} populares: ${m(`${x} + ${y_} = 50`)} y ${m(`9.000${x} + 6.000${y_} = 360.000`)}.`, `<b>b)</b> Restamos 6.000 veces la primera: ${m(`3.000${x} = 60.000`)}. Son 20 plateas y 30 populares.`],
       si: 'Dice qué representa cada letra y controla con el dinero.', no: 'Sumar los precios y dividir.' },
-    { temas: ['clasificar'], q: ['Decidí cuántas soluciones tiene cada sistema, sin graficar.', [`${m(`${x} − 4${y_} = 3`)} y ${m(`−2${x} + 8${y_} = −6`)}`, `${m(`5${x} + ${y_} = 2`)} y ${m(`10${x} + 2${y_} = 9`)}`, `${m(`${x} + ${y_} = 0`)} y ${m(`${x} − ${y_} = 0`)}`]],
-      res: ['<b>a)</b> La segunda es la primera por −2: queda 0 = 0. Infinitas.', '<b>b)</b> Queda 0 = 5. Ninguna.', `<b>c)</b> Al sumar, ${m(`2${x} = 0`)}. Una: (0; 0).`],
+    { temas: ['clasificar', 'ternas'], q: ['Decidí cuántas soluciones reales hay en cada caso, sin graficar.', [`${m(`${x} − 4${y_} = 3`)} y ${m(`−2${x} + 8${y_} = −6`)}`, `${m(`5${x} + ${y_} = 2`)} y ${m(`10${x} + 2${y_} = 9`)}`, `${m(`${x} + ${y_} = 0`)} y ${m(`${x} − ${y_} = 0`)}`, `${m(`${x} − 2${y_} + ${z_} = 5`)}. Escribí también dos soluciones.`]],
+      res: ['<b>a)</b> La segunda es la primera por −2: queda 0 = 0. Infinitas.', '<b>b)</b> Queda 0 = 5. Ninguna.', `<b>c)</b> Al sumar, ${m(`2${x} = 0`)}. Una: (0; 0).`, `<b>d)</b> Infinitas: se eligen ${y_} y ${z_}, y queda decidido ${x}. Por ejemplo, (5; 0; 0) y (6; 1; 1).`],
       si: 'Muestra lo que queda al reducir.', no: 'En c, contestar "ninguna" porque da 0.' },
     { temas: ['semiplano'], q: ['Representá cada inecuación en un gráfico distinto.', [m(`${x} + 3${y_} ≤ 9`), m(`${y_} > ${x} + 2`)]],
       res: ['<b>a)</b> Borde por (0; 3) y (9; 0), entero. El origen cumple: va el lado del origen.', '<b>b)</b> Borde por (0; 2) y (−2; 0), punteado. En el origen queda 0 > 2, que es falso: va el otro lado, el de arriba.'],
@@ -461,6 +536,10 @@ CAPS[5].resumen = {
   clasificar: [
     ['Cuántas soluciones hay', 'Al reducir, lo que queda te lo dice.', 'Si queda {x = 4}, hay una. Si queda 0 = 0, hay infinitas. Si queda 0 = 5, no hay ninguna.', 'Rectas que se cortan: una.<br>Paralelas: ninguna.<br>La misma recta: infinitas.', '']
   ],
+  ternas: [
+    ['Elegir dos y calcular la tercera', 'Una solución son tres números en orden que cumplen la igualdad. Se llama terna.', 'En {x + y + 2z = 4}, si elegís {y = 1} y {z = 1}, queda {x = 1}. La terna es (1; 1; 1).', 'Si {x + by + cz = d}, entonces {x = d − by − cz}.', 'Como podés elegir los dos primeros a gusto, hay infinitas. En el espacio forman un plano.'],
+    ['Cuáles sirven en un problema', 'Si las letras cuentan cosas, sirven solo los números naturales, contando el 0.', 'Con cajas de 2, 3 y 5, una sola de 5 y 11 libros, hay dos maneras: (3; 0; 1) y (0; 2; 1).', '', '']
+  ],
   semiplano: [
     ['El borde y un lado', 'Los puntos que cumplen una inecuación con dos letras son todos los de un lado de una recta.', 'En el dibujo, {3x + 4y ≤ 16}. El (0; 0) da 0, que cumple: es el lado del origen.', '', 'Ese lado se llama semiplano. Para decidirlo, probá con un punto que no esté en la recta.'],
     ['¿Entra el borde?', 'Entra si el signo incluye el igual.', '(4; 1) da justo 16: cumple {3x + 4y ≤ 16}, pero no {3x + 4y < 16}.', '≤ y ≥: línea entera.<br>&lt; y >: línea punteada.', '']
@@ -473,4 +552,4 @@ CAPS[5].resumen = {
     ['Dónde se gana más', 'Calculás la ganancia en cada vértice y te quedás con la mayor.', 'Con 5.000 por mesa y 4.000 por banco: (6; 0) da 30.000; (0; 6), 24.000; (4; 4), 36.000.', '', 'Vale para regiones como estas, con una ganancia fija por cada producto. El libro lo admite, sin probarlo.']
   ]
 };
-CAPS[5].figs = { clasificar: 0, semiplano: 0, region: 0, vertices: 1 };
+CAPS[5].figs = { clasificar: 0, ternas: 0, semiplano: 0, region: 0, vertices: 1 };
