@@ -9,7 +9,7 @@ const terna = () => elegir([3, 4, 5], [4, 3, 5], [7, 24, 25], [24, 7, 25], [20, 
 return {
   num: 11, titulo: 'Trigonometría: seno, coseno y tangente', corto: 'trigonometría',
   mapa: [['razones'], ['lados', 'relaciones'], ['angulos', 'exactos'], ['coseno']],
-  fuera: 'El área de un triángulo con el seno (sección 4.1, páginas 133 y 134) y los gráficos del seno y del coseno (sección 6, páginas 135 a 137) no están en esta ruta. Si entran, estudialos del libro.',
+  fuera: 'El área de un triángulo con el seno (sección 4.1, páginas 133 y 134) y los gráficos del seno y del coseno (sección 6, páginas 135 a 137) no están en esta ruta. Si entran, estudialos del libro. Los gráficos también se pueden <a href="https://aperisse.com.ar/matematica-3/g/ondas/">mover en pantalla</a>.',
   previo: 'Este capítulo usa los <a href="#10/semejanza">triángulos semejantes</a> (capítulo 10), el teorema de Pitágoras y las <a href="#2/props">raíces</a> (capítulo 2). Vas a necesitar una calculadora científica en grados.',
   pregunta: '¿cómo se mide la altura de un árbol sin subirse?',
 

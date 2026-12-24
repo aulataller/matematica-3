@@ -203,3 +203,7 @@ function trir({ b, h, t = {}, alto = 120, rot = '' }) {
   const k = Math.min(alto / h, 190 / b), x0 = 170 - b * k / 2, y0 = h * k + 14, x1 = x0 + b * k, y1 = 14, g = Math.atan2(h, b) * 180 / Math.PI;
   return svg(340, y0 + 26, P([[x0, y0], [x1, y0], [x1, y1]], 'cl') + recto(x1, y0, 10, -1, -1) + ang(x0, y0, 0, g, 26, t.a || '', 16) + (t.b ? T((x0 + x1) / 2, y0 + 19, t.b, 'f') : '') + (t.h ? T(x1 + 9, (y0 + y1) / 2 + 5, t.h, 'f izq') : '') + (t.c ? T((x0 + x1) / 2 - 9, (y0 + y1) / 2 - 6, t.c, 'f der') : ''), rot);
 }
+
+// Actividad para mover una figura: páginas propias de matematica-3/g/. Va debajo del dibujo del tema.
+const enG = a => `https://aperisse.com.ar/matematica-3/g/${a}/`;
+const mover = (a, t) => `<p><a class="btn sec" href="${enG(a)}">${t}</a></p>`;

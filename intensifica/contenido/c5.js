@@ -294,7 +294,7 @@ return {
         ['Con un punto de prueba decidimos el lado.', 'Tiene que estar fuera de la recta. Si se puede, conviene el (0; 0).'],
         [`Con ${m('≤')} o ${m('≥')}, el borde entra.`, `Con ${m('&lt;')} o ${m('>')} no entra, y se dibuja punteado.`]
       ],
-      fig: () => ejes({ ex: [-2, 7, 1], ey: [-2, 6, 1], alto: 200, fondo: pol([[-3, 6.25], [9, -2.75], [-3, -2.75]]), curvas: [bor(3, 4, 16)], puntos: [[0, 0, 'cumple', 8, -7], [4, 4, 'no cumple', 8, -7, 1]], rot: 'El borde 3x + 4y = 16 y el semiplano que contiene el origen, sombreado' }),
+      fig: () => ejes({ ex: [-2, 7, 1], ey: [-2, 6, 1], alto: 200, fondo: pol([[-3, 6.25], [9, -2.75], [-3, -2.75]]), curvas: [bor(3, 4, 16)], puntos: [[0, 0, 'cumple', 8, -7], [4, 4, 'no cumple', 8, -7, 1]], rot: 'El borde 3x + 4y = 16 y el semiplano que contiene el origen, sombreado' }) + mover('region', 'Mover la recta'),
       ejemplo: {
         t: `Representar 3${x} + 4${y_} ≤ 16`,
         pasos: [

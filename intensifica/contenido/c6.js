@@ -89,7 +89,7 @@ return {
         [`El eje es la recta ${m(`${x} = ${h_}`)}.`, 'Pasa por el vértice.'],
         [`${k_} es el mínimo o el máximo.`, `Mínimo si ${m(`${a_} > 0`)}. Máximo si ${m(`${a_} &lt; 0`)}.`]
       ],
-      fig: () => ejes({ ex: [-2, 8, 1], ey: [-4, 7, 1], alto: 220, curvas: [[t => 2 * (t - 4) ** 2 - 3]], guias: [[4, -4, 4, 7]], puntos: [[4, -3, '(4; −3)', 9, 12]], rot: 'La parábola y = 2(x − 4)² − 3, con vértice en (4; −3) y su eje' }),
+      fig: () => ejes({ ex: [-2, 8, 1], ey: [-4, 7, 1], alto: 220, curvas: [[t => 2 * (t - 4) ** 2 - 3]], guias: [[4, -4, 4, 7]], puntos: [[4, -3, '(4; −3)', 9, 12]], rot: 'La parábola y = 2(x − 4)² − 3, con vértice en (4; −3) y su eje' }) + mover('parabola', 'Mover la parábola'),
       ejemplo: {
         t: 'Escribir la parábola con vértice (4; −3) que pasa por (6; 5)',
         pasos: [
