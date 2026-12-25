@@ -20,13 +20,13 @@ const acum = tabla(['Menos de…', 'Porcentaje'], [['10 kg', '20 %'], ['20 kg', 
 return {
   num: 12, titulo: 'Estadística: cuartiles y diagramas de caja', corto: 'cuartiles y diagramas de caja', neg: true,
   mapa: [['marcas', 'cuartiles'], ['percentiles', 'caja'], ['comparar'], ['atipicos']],
-  fuera: 'El índice de desarrollo humano (sección 1, página 148) no está en esta ruta. Si entra, estudialo del libro.',
+  fuera: 'El índice de desarrollo humano (sección 1, página 149) no está en esta ruta. Si entra, estudialo del libro.',
   previo: 'Este capítulo usa la media, la mediana y la frecuencia acumulada (Matemática 2). El libro las recuerda en las secciones 1 y 3.',
   pregunta: 'dos heladerías tardan, en promedio, lo mismo en atender. ¿Da igual a cuál ir?',
 
   temas: [
     {
-      id: 'marcas', t: 'Media de datos agrupados', sec: 'Sección 1', pag: '146 a 148', antes: [],
+      id: 'marcas', t: 'Media de datos agrupados', sec: 'Sección 1', pag: '148 y 149', antes: [],
       meta: 'Estimar la media cuando solo tenés intervalos.',
       esencial: [
         ['La marca de clase es el punto medio del intervalo.', `La de ${m('[10; 20)')} es 15.`],
@@ -89,7 +89,7 @@ return {
       ]
     },
     {
-      id: 'cuartiles', t: 'Cuartiles', sec: 'Sección 2', pag: '148 y 149', antes: [],
+      id: 'cuartiles', t: 'Cuartiles', sec: 'Sección 2', pag: '150 y 151', antes: [],
       meta: 'Partir una lista ordenada en cuatro partes iguales.',
       esencial: [
         ['Primero, ordenar los datos.', 'De menor a mayor, con los repetidos.'],
@@ -153,7 +153,7 @@ return {
       ]
     },
     {
-      id: 'percentiles', t: 'Percentiles', sec: 'Sección 3', pag: '150 y 151', antes: ['marcas', 'cuartiles'],
+      id: 'percentiles', t: 'Percentiles', sec: 'Sección 3', pag: '151 y 152', antes: ['marcas', 'cuartiles'],
       meta: 'Entender un percentil y leerlo en la acumulada.',
       esencial: [
         ['El percentil 80 deja por debajo al 80 % de los datos.', 'Compara a cada uno con el grupo.'],
@@ -218,7 +218,7 @@ return {
       ]
     },
     {
-      id: 'caja', t: 'Diagrama de caja', sec: 'Sección 4', pag: '151 y 152', antes: ['cuartiles'],
+      id: 'caja', t: 'Diagrama de caja', sec: 'Sección 4', pag: '152 y 153', antes: ['cuartiles'],
       meta: 'Leer y dibujar una caja con cinco números.',
       esencial: [
         ['Se dibuja con cinco números.', 'Mínimo, Q1, Q2, Q3 y máximo.'],
@@ -279,7 +279,7 @@ return {
       ]
     },
     {
-      id: 'comparar', t: 'Comparación de grupos con diagramas de caja', sec: 'Sección 5', pag: '152 y 153', antes: ['percentiles', 'caja'],
+      id: 'comparar', t: 'Comparación de grupos con diagramas de caja', sec: 'Sección 5', pag: '153 y 154', antes: ['percentiles', 'caja'],
       meta: 'Elegir entre dos grupos mirando el centro y la dispersión.',
       esencial: [
         ['Se dibujan sobre la misma recta.', 'Si no, no se pueden comparar.'],
@@ -341,7 +341,7 @@ return {
       ]
     },
     {
-      id: 'atipicos', t: 'Datos atípicos', sec: 'Sección 6', pag: '153 y 154', antes: ['comparar'],
+      id: 'atipicos', t: 'Datos atípicos', sec: 'Sección 6', pag: '154 y 155', antes: ['comparar'],
       meta: 'Decidir si un dato está demasiado lejos.',
       esencial: [
         ['Se llama atípico al que se aleja mucho de la caja.', 'Más de 1,5 veces el rango intercuartil. Es un acuerdo, no un teorema.'],
