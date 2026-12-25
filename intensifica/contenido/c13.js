@@ -19,13 +19,13 @@ const pascal = N_ => { let s = ''; for (let i = 0; i <= N_; i++) for (let j = 0;
 return {
   num: 13, titulo: 'Combinatoria y binomio de Newton', corto: 'combinatoria', neg: true,
   mapa: [['contar', 'repetidos'], ['condiciones', 'caminos'], ['pascal'], ['binomio']],
-  fuera: 'Las pruebas con letras de las fórmulas (secciones 2 y 3, páginas 159 a 161) no están en esta ruta. Si entran, estudialas del libro.',
+  fuera: 'Las pruebas con letras de las fórmulas (secciones 2 y 3, páginas 176 a 179) no están en esta ruta. Si entran, estudialas del libro.',
   previo: 'Este capítulo usa el factorial y los números combinatorios (Matemática 2). El libro los recuerda en las secciones 1 y 2. Un factorial es un producto: 4! = 4 · 3 · 2 · 1.',
   pregunta: '¿cuántas palabras distintas, con o sin sentido, se arman con las letras de COCO?',
 
   temas: [
     {
-      id: 'contar', t: 'Qué cuenta usar', sec: 'Sección 2', pag: '159 a 161', antes: [],
+      id: 'contar', t: 'Qué cuenta usar', sec: 'Sección 2', pag: '176 a 178', antes: [],
       meta: 'Decidir si importa el orden y si se puede repetir.',
       esencial: [
         ['¿Importa el orden? ¿Se puede repetir?', 'Con esas dos preguntas se elige la cuenta.'],
@@ -89,7 +89,7 @@ return {
       ]
     },
     {
-      id: 'repetidos', t: 'Permutaciones con elementos repetidos', sec: 'Sección 1', pag: '158', antes: [],
+      id: 'repetidos', t: 'Permutaciones con elementos repetidos', sec: 'Sección 1', pag: '175', antes: [],
       meta: 'Contar palabras cuando hay letras iguales.',
       esencial: [
         ['Si todas las letras fueran distintas, sería el factorial.', 'Con 4 letras, 4! = 24.'],
@@ -151,7 +151,7 @@ return {
       ]
     },
     {
-      id: 'condiciones', t: 'Combinaciones con condiciones', sec: 'Sección 4', pag: '162 y 163', antes: ['contar'],
+      id: 'condiciones', t: 'Combinaciones con condiciones', sec: 'Sección 4', pag: '180 y 181', antes: ['contar'],
       meta: 'Contar grupos que cumplen algo.',
       esencial: [
         ['Si alguien tiene que estar, ya está elegido.', 'Falta elegir uno menos, entre uno menos.'],
@@ -214,7 +214,7 @@ return {
       ]
     },
     {
-      id: 'caminos', t: 'Contar caminos', sec: 'Sección 2', pag: '159 a 161', antes: ['repetidos'],
+      id: 'caminos', t: 'Contar caminos', sec: 'Sección 2', pag: '176 a 178', antes: ['repetidos'],
       meta: 'Convertir un camino en una palabra y contar.',
       esencial: [
         ['En una cuadrícula se avanza solo a la derecha o hacia arriba.', 'Todos los caminos tienen el mismo largo.'],
@@ -278,7 +278,7 @@ return {
       ]
     },
     {
-      id: 'pascal', t: 'El triángulo de Pascal', sec: 'Sección 3', pag: '161 y 162', antes: ['caminos'],
+      id: 'pascal', t: 'El triángulo de Pascal', sec: 'Sección 3', pag: '179 y 180', antes: ['caminos'],
       meta: 'Construirlo y usarlo para no hacer cuentas largas.',
       esencial: [
         ['En los bordes van unos.', 'Hay una sola manera de no elegir a nadie y una de elegir a todos.'],
@@ -344,7 +344,7 @@ return {
       ]
     },
     {
-      id: 'binomio', t: 'Binomio de Newton', sec: 'Sección 5', pag: '163 y 164', antes: ['pascal'],
+      id: 'binomio', t: 'Binomio de Newton', sec: 'Sección 5', pag: '181 y 182', antes: ['pascal'],
       meta: 'Desarrollar sin multiplicar paréntesis.',
       esencial: [
         ['Los coeficientes son una fila de Pascal.', `Para ${m('(<i>a</i> + <i>b</i>)<sup>4</sup>')}, la fila 4: 1, 4, 6, 4, 1.`],

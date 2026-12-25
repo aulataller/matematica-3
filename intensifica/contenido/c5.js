@@ -8,13 +8,13 @@ const bor = (a, b, c, k) => [t => (c - a * t) / b, undefined, undefined, k];
 return {
   num: 5, titulo: 'Sistemas e inecuaciones con dos variables', corto: 'sistemas e inecuaciones', neg: true,
   mapa: [['sustituir', 'reducir'], ['clasificar'], ['ternas', 'semiplano'], ['region'], ['vertices']],
-  fuera: 'La cuenta del Conejo, que supone que todos los animales son gallinas (sección 2.1, página 60), está solo en un video. Las soluciones que no sirven para el problema (sección 3.1, página 62) aparecen en un ejercicio. Leé las dos en el libro.',
+  fuera: 'La cuenta del Conejo, que supone que todos los animales son gallinas (sección 2.1, página 66), está solo en un video. Las soluciones que no sirven para el problema (sección 3.1, página 68) aparecen en un ejercicio. Leé las dos en el libro.',
   previo: 'Este capítulo usa las rectas y la igualación de Matemática 2 (capítulos 6 y 7) y las inecuaciones con una variable.',
   pregunta: 'dos precios desconocidos y dos compras. ¿Cuándo alcanza para saber los precios?',
 
   temas: [
     {
-      id: 'sustituir', t: 'Método de sustitución', sec: 'Sección 1', pag: '58 y 59', antes: [],
+      id: 'sustituir', t: 'Método de sustitución', sec: 'Sección 1', pag: '64 y 65', antes: [],
       meta: 'Resolver un sistema reemplazando una incógnita por una expresión que vale lo mismo.',
       esencial: [
         ['Una solución es un par que cumple las dos ecuaciones.', 'En el gráfico, el punto donde se cortan las rectas.'],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'reducir', t: 'Método de reducción', sec: 'Sección 2', pag: '59 a 61', antes: [],
+      id: 'reducir', t: 'Método de reducción', sec: 'Sección 2', pag: '65 a 67', antes: [],
       meta: 'Resolver un sistema sumando las ecuaciones para que se vaya una incógnita.',
       esencial: [
         ['Si dos igualdades valen, su suma también vale.', 'Se suman cosas iguales a cosas iguales.'],
@@ -147,7 +147,7 @@ return {
       ]
     },
     {
-      id: 'clasificar', t: '¿Una, ninguna o infinitas?', sec: 'Sección 3', pag: '61 y 62', antes: ['sustituir', 'reducir'],
+      id: 'clasificar', t: '¿Una, ninguna o infinitas?', sec: 'Sección 3', pag: '68 y 69', antes: ['sustituir', 'reducir'],
       meta: 'Decidir en la cuenta cuántas soluciones tiene un sistema.',
       esencial: [
         ['Reducimos y miramos qué queda.', 'A veces se van las dos incógnitas juntas.'],
@@ -212,7 +212,7 @@ return {
       ]
     },
     {
-      id: 'ternas', t: 'Tres incógnitas', sec: 'Sección 3.2', pag: '62 y 63', antes: ['clasificar'],
+      id: 'ternas', t: 'Tres incógnitas', sec: 'Sección 3.2', pag: '69 y 70', antes: ['clasificar'],
       meta: 'Encontrar soluciones de una ecuación con tres incógnitas y decidir cuáles sirven.',
       esencial: [
         ['Una solución es una terna.', `Tres números en orden, ${m(`(${x}; ${y_}; ${z_})`)}, que cumplen la igualdad.`],
@@ -286,7 +286,7 @@ return {
       ]
     },
     {
-      id: 'semiplano', t: 'Inecuaciones y semiplanos', sec: 'Sección 4', pag: '63 y 64', antes: ['clasificar'],
+      id: 'semiplano', t: 'Inecuaciones y semiplanos', sec: 'Sección 4', pag: '70 y 71', antes: ['clasificar'],
       meta: 'Representar todos los puntos que cumplen una inecuación con dos variables.',
       esencial: [
         ['El borde es una recta.', 'Son los puntos que cumplen la igualdad.'],
@@ -351,7 +351,7 @@ return {
       ]
     },
     {
-      id: 'region', t: 'Varias restricciones a la vez', sec: 'Sección 5', pag: '64 y 65', antes: ['semiplano'],
+      id: 'region', t: 'Varias restricciones a la vez', sec: 'Sección 5', pag: '71 y 72', antes: ['semiplano'],
       meta: 'Escribir las condiciones de un problema y encontrar la región que las cumple todas.',
       esencial: [
         ['Cada condición es una inecuación.', '"A lo sumo" y "como máximo" son ≤. "Al menos" y "como mínimo" son ≥.'],
@@ -417,7 +417,7 @@ return {
       ]
     },
     {
-      id: 'vertices', t: 'Vértices y mayor ganancia', sec: 'Sección 5', pag: '65 y 66', antes: ['region'],
+      id: 'vertices', t: 'Vértices y mayor ganancia', sec: 'Sección 5', pag: '72 y 73', antes: ['region'],
       meta: 'Calcular las esquinas de una región y decidir qué combinación conviene más.',
       esencial: [
         ['Cada esquina se llama vértice.', 'Es donde se cortan dos bordes.'],

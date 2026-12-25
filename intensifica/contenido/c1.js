@@ -8,12 +8,12 @@ const fijo = (z, k) => z.toFixed(k).replace('.', ',');
 return {
   num: 1, titulo: 'Números reales: intervalos, valor absoluto y operaciones', corto: 'números reales', neg: true,
   mapa: [['recta'], ['intervalos', 'cotas'], ['union', 'entre'], ['modulo']],
-  fuera: `La desigualdad triangular (sección 3.1, página 11) y la irracionalidad de una suma de raíces (sección 4, página 13) no están en esta ruta: si entran, estudialas del libro.`,
+  fuera: `La desigualdad triangular (sección 3.1, página 12) y la irracionalidad de una suma de raíces (sección 4, página 14) no están en esta ruta: si entran, estudialas del libro.`,
   pregunta: 'entre 1,41 y 1,42 hay un racional y un irracional. ¿Hay más de uno de cada clase?',
 
   temas: [
     {
-      id: 'recta', t: 'Los reales y su orden', sec: 'Sección 1', pag: '7 y 8', antes: [],
+      id: 'recta', t: 'Los reales y su orden', sec: 'Sección 1', pag: '7 a 9', antes: [],
       meta: 'Ubicar y comparar números reales mirando su decimal.',
       esencial: [
         ['Los reales son todos los puntos de la recta.', 'Los racionales y los irracionales juntos. El conjunto se escribe ℝ.'],
@@ -146,7 +146,7 @@ return {
       ]
     },
     {
-      id: 'cotas', t: 'Calcular con cotas', sec: 'Sección 4', pag: '13 a 15', antes: ['recta'],
+      id: 'cotas', t: 'Calcular con cotas', sec: 'Sección 4', pag: '13 a 16', antes: ['recta'],
       meta: 'Acotar una suma o un producto de irracionales y saber qué cifras son seguras.',
       esencial: [
         ['Una cota es un valor que queda por debajo o por encima.', `${m(`2,64 &lt; ${raiz(7)} &lt; 2,65`)}`],
@@ -212,7 +212,7 @@ return {
       ]
     },
     {
-      id: 'union', t: 'Intersección y unión', sec: 'Sección 2.1', pag: '9 y 10', antes: ['intervalos'],
+      id: 'union', t: 'Intersección y unión', sec: 'Sección 2.1', pag: '10', antes: ['intervalos'],
       meta: 'Encontrar los números que cumplen dos condiciones, o al menos una.',
       esencial: [
         ['La intersección ∩ son los que están en los dos.', 'La parte común.'],
@@ -278,7 +278,7 @@ return {
       ]
     },
     {
-      id: 'entre', t: 'Siempre hay otro en el medio', sec: 'Sección 4.1', pag: '15 y 16', antes: ['cotas'],
+      id: 'entre', t: 'Siempre hay otro en el medio', sec: 'Sección 4.1', pag: '16 a 18', antes: ['cotas'],
       meta: 'Encontrar un racional y un irracional entre dos números distintos.',
       esencial: [
         ['Entre dos reales distintos hay un racional y un irracional.', 'Se puede repetir con el número nuevo: hay infinitos de cada clase.'],
@@ -342,7 +342,7 @@ return {
       ]
     },
     {
-      id: 'modulo', t: 'Valor absoluto', sec: 'Secciones 3 y 3.2', pag: '10 a 12', antes: ['union'],
+      id: 'modulo', t: 'Valor absoluto', sec: 'Secciones 3 y 3.2', pag: '11 a 13', antes: ['union'],
       meta: 'Leer el valor absoluto como una distancia y resolver con la recta.',
       esencial: [
         [`${m(v(A))} es la distancia de ${A} al 0.`, `${m(`${v('−6')} = 6`)} y ${m(`${v('6')} = 6`)}. Nunca es negativo.`],
