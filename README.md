@@ -1,4 +1,4 @@
-# Reels de Matemática 3 · Aula Taller
+# Reels de Matemática 3 · Ediciones del Aula Taller
 
 Microvideos verticales que acompañan el libro *Matemática 3*. Cada reel tiene una
 página propia, y los códigos QR del libro apuntan a esas páginas:
