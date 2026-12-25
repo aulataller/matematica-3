@@ -6,13 +6,13 @@ const cr = (k, m_) => (k === 1 ? '' : k) + raiz(m_);                            
 return {
   num: 2, titulo: 'Radicales y exponente fraccionario', corto: 'radicales', neg: true,
   mapa: [['raiz'], ['props'], ['extraer', 'expo'], ['racional']],
-  fuera: `La razón entre los lados de la hoja A4 (sección 4.1, páginas 24 y 25) y por qué se rompe el exponente fraccionario con base negativa (sección 5.1, página 28) no están en esta ruta: si entran, estudialas del libro.`,
+  fuera: `La razón entre los lados de la hoja A4 (sección 4.1, páginas 26 y 27) y por qué se rompe el exponente fraccionario con base negativa (sección 5.1, página 30) no están en esta ruta: si entran, estudialas del libro.`,
   previo: 'Este capítulo usa los <a href="#1/recta">números irracionales</a> y las <a href="#1/cotas">cotas</a> (capítulo 1).',
   pregunta: 'al doblar una hoja A4 por la mitad, la mitad tiene la misma forma. ¿Qué relación tienen los lados?',
 
   temas: [
     {
-      id: 'raiz', t: 'La raíz de cualquier índice', sec: 'Sección 1', pag: '19 y 20', antes: [],
+      id: 'raiz', t: 'La raíz de cualquier índice', sec: 'Sección 1', pag: '21 y 22', antes: [],
       meta: 'Calcular raíces de cualquier índice y decidir cuántas soluciones tiene una ecuación.',
       esencial: [
         [`${m(`${rn('<i>n</i>', A)}`)} es el número que elevado a la ${N} da ${A}.`, `${m(`${rn(3, 343)} = 7`)}, porque ${m('7<sup>3</sup> = 343')}. El índice es 3 y el radicando, 343.`],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'props', t: 'Propiedades de los radicales', sec: 'Sección 2', pag: '20 a 22', antes: ['raiz'],
+      id: 'props', t: 'Propiedades de los radicales', sec: 'Sección 2', pag: '22 a 24', antes: ['raiz'],
       meta: 'Multiplicar y dividir raíces, y saber qué no se puede repartir.',
       esencial: [
         ['Producto: con el mismo índice, se multiplican los radicandos.', `${m(`${r(5)} · ${r(20)} = ${r(100)} = 10`)}`],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'extraer', t: 'Extraer factores y sumar', sec: 'Sección 3', pag: '22 y 23', antes: ['props'],
+      id: 'extraer', t: 'Extraer factores y sumar', sec: 'Sección 3', pag: '24 y 25', antes: ['props'],
       meta: 'Simplificar un radical y juntar los que son semejantes.',
       esencial: [
         ['Buscá un factor que sea un cuadrado y sacalo de la raíz.', `${m(`${r(50)} = ${r('25 · 2')} = 5${r(2)}`)}`],
@@ -208,7 +208,7 @@ return {
       ]
     },
     {
-      id: 'expo', t: 'Exponente fraccionario', sec: 'Sección 5', pag: '26 a 29', antes: ['props'],
+      id: 'expo', t: 'Exponente fraccionario', sec: 'Sección 5', pag: '28 a 31', antes: ['props'],
       meta: 'Pasar de una potencia con exponente fraccionario a una raíz, y calcular.',
       esencial: [
         ['El denominador es el índice de la raíz. El numerador, el exponente.', `${m(`${pe(A, '<i>m</i>', '<i>n</i>').replace('NaN', '<i>m</i>')} = ${rn('<i>n</i>', `${A}<sup><i>m</i></sup>`)}`)}, con base positiva.`],
@@ -274,7 +274,7 @@ return {
       ]
     },
     {
-      id: 'racional', t: 'Racionalización de denominadores', sec: 'Sección 4', pag: '23 a 25', antes: ['extraer'],
+      id: 'racional', t: 'Racionalización de denominadores', sec: 'Sección 4', pag: '25 a 28', antes: ['extraer'],
       meta: 'Escribir una fracción sin raíces en el denominador, sin cambiar su valor.',
       esencial: [
         ['Racionalizar es quitar la raíz del denominador.', 'El valor no cambia: solo cambia la escritura.'],
