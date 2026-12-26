@@ -3,10 +3,14 @@ CAPS[9] = (() => {
 const g = v => `${n(v)}°`;
 // Inscripto en P y central en O sobre el arco AB, con el arco abajo; a: medida del inscripto
 const fInsc = (a, { ri, rc, p0 = 90, central = 1, rot }) => circ({ oArriba: 1, pts: { A: 270 - a, B: 270 + a, P: p0 }, seg: ['PA', 'PB', ...(central ? [['OA', 'eje'], ['OB', 'eje']] : [])], arc: [['P', 'A', 'B', ri, 22, 14], ...(central ? [['O', 'A', 'B', rc, 16, 16, a > 90 ? 1 : 0]] : [])], rot });
+// Tangentes desde un punto exterior: O a la izquierda, P a la derecha y la circunferencia de diámetro OP
+const fTan = (paso = 3) => { const O = [104, 104], r = 60, P_ = [264, 104], d = 160, M_ = [184, 104], u = r * r / d, h = Math.sqrt(r * r - u * u), T_ = [O[0] + u, O[1] - h], S = [O[0] + u, O[1] + h];
+  const l = (a, b, c) => L(a[0], a[1], b[0], b[1], c), q = (a, t, dx, dy) => C(a[0], a[1], 3.6, 'n') + T(a[0] + dx, a[1] + dy, t, 'f'); const w = 9, e = (a, s) => { const v = [(O[0] - a[0]) / r, (O[1] - a[1]) / r], b = [-v[1] * s, v[0] * s]; return `<path class="nada" d="M${a[0] + v[0] * w} ${a[1] + v[1] * w}l${b[0] * w} ${b[1] * w}l${-v[0] * w} ${-v[1] * w}"/>`; };
+  return svg(340, 208, C(...O, r, 'nada') + `<circle cx="${M_[0]}" cy="${M_[1]}" r="${d / 2}" class="nada" stroke-dasharray="4 4"/>` + l(O, P_, 'eje') + l(O, T_, '') + l(O, S, '') + l(T_, P_, 'gr') + l(S, P_, 'gr') + e(T_, 1) + e(S, -1) + q(O, 'O', -13, 5) + q(P_, 'P', 14, 5) + q(M_, 'M', 0, 18) + q(T_, 'T', 0, -10) + q(S, 'S', 0, 20), 'Desde P salen dos tangentes a la circunferencia de centro O, en T y en S. Una circunferencia punteada con diámetro OP pasa por T y por S. Los ángulos en T y en S son rectos'); };
 return {
   num: 9, titulo: 'Circunferencia: ángulos, puntos notables y tangentes', corto: 'circunferencia',
-  mapa: [['inscripto', 'tangente'], ['mismo', 'cuadri'], ['notables']],
-  fuera: 'La prueba de que el inscripto es la mitad del central, en sus tres casos (sección 1, páginas 119 y 120), y la de que las alturas se cortan en un punto (sección 4.1, página 126) no están en esta ruta. Si entran, estudialas del libro. La prueba del recíproco para cuadriláteros (sección 3, página 123) y cómo trazar tangentes con regla y compás (sección 5.2, página 130) también se estudian del libro.',
+  mapa: [['inscripto', 'tangente'], ['mismo', 'cuadri'], ['notables', 'trazar']],
+  fuera: 'La prueba de que el inscripto es la mitad del central, en sus tres casos (sección 1, páginas 119 y 120), la de que las alturas se cortan en un punto (sección 4.1, página 126) y la del recíproco para cuadriláteros (sección 3, página 123) no están en esta ruta. Si entran, estudialas del libro.',
   previo: 'Este capítulo usa los ángulos de un triángulo y la bisectriz (Matemática 1), y la mediatriz y el teorema de Pitágoras (Matemática 2). El libro recuerda varios de esos temas.',
   pregunta: 'si movés el vértice de un ángulo por el borde de un círculo, sin mover los otros dos puntos, ¿cambia el ángulo?',
 
@@ -328,7 +332,73 @@ return {
           mirar: ['Usa que las distancias a A, B y C son iguales.', 'Concluye que la tercera pasa por ese punto.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'trazar', t: 'Trazar tangentes con regla y compás', sec: 'Sección 5.2', pag: '130', antes: ['mismo'],
+      meta: 'Dibujar la tangente por un punto y las dos tangentes desde afuera.',
+      esencial: [
+        ['La tangente es perpendicular al radio en el punto donde toca.', 'Por un punto T de la circunferencia, se traza la perpendicular a OT.'],
+        ['Desde un punto exterior P salen dos tangentes.', 'Tocan en T y en S.'],
+        ['T y S están en la circunferencia de diámetro OP.', 'Desde ahí, el diámetro se ve con un ángulo recto.'],
+        ['Los dos tramos miden lo mismo: PT = PS.', 'Se calculan con Pitágoras: {PT^2 = OP^2 − OT^2}.']
+      ],
+      fig: () => fTan(),
+      ejemplo: {
+        t: 'Una circunferencia tiene radio 6 cm y P está a 10 cm del centro. Trazar las tangentes y medir PT',
+        pasos: [
+          ['M, punto medio de OP', 'Se encuentra con la mediatriz de OP.'],
+          ['Centro M, radio MO', 'La circunferencia pasa por O y por P. Corta a la otra en T y en S.'],
+          ['Rectas PT y PS', 'Son las tangentes: los ángulos en T y en S son rectos.'],
+          ['{PT^2 = 10^2 − 6^2 = 64}', 'OP es la hipotenusa del triángulo OTP.'],
+          ['{PT = 8} cm', 'Y PS mide lo mismo.']
+        ]
+      },
+      cuidado: 'Apoyar la regla hasta que "parezca que toca" no alcanza. El ángulo recto con el radio asegura que toca en un solo punto.',
+      videos: [['justo-donde-toca', 'Justo donde toca']],
+      ej: [
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 2)],
+          make: w => ({
+            q: ['Para trazar la tangente en un punto T de la circunferencia, ¿qué recta hay que dibujar?', 'Para trazar las tangentes desde un punto exterior P, ¿qué se busca primero?', 'La circunferencia auxiliar pasa por O y por P. ¿Dónde está su centro?'][w], ok: [1, 0, 2][w],
+            ops: [['La que pasa por T y por O', 'La perpendicular a OT que pasa por T', 'La mediatriz de OT'], ['El punto medio de OP', 'El punto de la circunferencia más cercano a P', 'La perpendicular a OP por O'], ['En P', 'En T', 'En el punto medio de OP']][w],
+            pistas: [['¿Qué ángulo forma la tangente con el radio?', 'En T tiene que haber un ángulo recto.'], ['Hace falta una circunferencia de diámetro OP.', '¿Dónde está el centro de esa circunferencia?'], ['OP es un diámetro.', 'El centro está a la misma distancia de los dos extremos.']][w],
+            err: [[[0, 'Esa contiene al radio: corta la circunferencia en dos puntos.'], [2, 'Esa pasa por la mitad del radio, no por T.']], [[1, 'Desde ese punto no se ve un ángulo recto con el radio y P.'], [2, 'Con esa recta no se encuentran los puntos donde toca.']], [[0, 'Entonces no pasaría por P.'], [1, 'T es uno de los puntos que se buscan.']]][w],
+            por: ['La tangente es perpendicular al radio.', 'Con el punto medio se traza la circunferencia de diámetro OP.', 'El centro es el punto medio de un diámetro.'][w]
+          })
+        },
+        {
+          tipo: 'num', ini: [8, 17], rnd: () => elegir([8, 17], [7, 25], [9, 15], [12, 20], [9, 41], [12, 13], [20, 29], [15, 25]),
+          make: (r_, d) => { const t = Math.sqrt(d * d - r_ * r_); return {
+            q: `Una circunferencia tiene radio ${r_} cm y P está a ${d} cm del centro. ¿Cuánto mide el tramo de tangente PT?`, r: t, u: 'cm',
+            pistas: ['¿Dónde está el ángulo recto del triángulo OTP?', `La hipotenusa es OP: {PT^2 = ${d}^2 − ${r_}^2}.`],
+            err: errs(t, [d - r_, 'Esa es la distancia de P a la circunferencia, sobre la recta OP.'], [d * d - r_ * r_, 'Falta la raíz.'], [redondear(Math.sqrt(d * d + r_ * r_), 2), 'OP es la hipotenusa: se resta.']),
+            por: `{${d * d} − ${r_ * r_} = ${t * t}}, y su raíz es ${t}.` }; }
+        },
+        {
+          tipo: 'num', ini: [35], rnd: () => [azar(15, 75)],
+          make: a => ({
+            q: `PT es tangente a la circunferencia de centro O. El ángulo OPT mide ${a}°. ¿Cuánto mide el ángulo TOP?`, r: 90 - a, u: '°',
+            pistas: ['¿Cuánto mide el ángulo en T?', `{180 − 90 − ${a}}`],
+            err: errs(90 - a, [180 - a, 'Falta restar el ángulo recto en T.'], [a, 'El triángulo OTP tiene un ángulo recto en T: los otros dos suman 90°.'], [2 * a, 'No es un inscripto y su central.']),
+            por: `En T hay 90°: {90 − ${a} = ${90 - a}}`
+          })
+        },
+        {
+          tipo: 'num', ini: [50], rnd: () => [2 * azar(12, 60)],
+          make: a => ({
+            q: `Las dos tangentes desde P forman un ángulo TPS de ${a}°. ¿Cuánto mide el ángulo central TOS?`, r: 180 - a, u: '°',
+            pistas: ['OTPS es un cuadrilátero. ¿Cuánto suman sus ángulos?', 'En T y en S hay ángulos rectos.'],
+            err: errs(180 - a, [2 * a, 'TPS no está inscripto: P está afuera.'], [360 - a, 'Faltan restar los dos ángulos rectos.'], [90 - a / 2, 'Esa es la mitad: el ángulo TOP.']),
+            por: `{360 − 90 − 90 − ${a} = ${180 - a}}`
+          })
+        },
+        {
+          tipo: 'txt', q: '¿Por qué los puntos donde la circunferencia de diámetro OP corta a la otra dan rectas tangentes, y no solo parecidas?',
+          modelo: 'Porque desde cualquier punto de esa circunferencia, el diámetro OP se ve con un ángulo de 90°. Entonces el ángulo OTP es recto y la recta PT es perpendicular al radio OT en T. Una recta perpendicular al radio en ese punto toca la circunferencia solo ahí.',
+          mirar: ['Usa que OP es un diámetro.', 'Dice que la recta es perpendicular al radio.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -341,7 +411,11 @@ return {
     { t: 'cuadri', q: 'En un cuadrilátero inscripto, un ángulo mide 77°. ¿Cuánto mide el opuesto?', ok: 1, ops: ['77°', '103°', '283°'], err: { 0: 'Los opuestos suman 180°.', 2: 'Suman 180°, no 360°.' } },
     { t: 'cuadri', q: '¿Cuál se puede inscribir siempre en una circunferencia?', ok: 2, ops: ['Un rombo', 'Un paralelogramo', 'Un rectángulo'], err: { 0: 'Solo si es un cuadrado.', 1: 'Solo si tiene ángulos rectos.' } },
     { t: 'notables', q: '¿Qué punto está a la misma distancia de los tres lados de un triángulo?', ok: 0, ops: ['El incentro', 'El circuncentro', 'El ortocentro'], err: { 1: 'Ese está a la misma distancia de los vértices.', 2: 'Ahí se cortan las alturas.' } },
-    { t: 'notables', q: '¿Qué rectas se cortan en el circuncentro?', ok: 1, ops: ['Las bisectrices', 'Las mediatrices', 'Las alturas'], err: { 0: 'Se cortan en el incentro.', 2: 'Se cortan en el ortocentro.' } }
+    { t: 'notables', q: '¿Qué rectas se cortan en el circuncentro?', ok: 1, ops: ['Las bisectrices', 'Las mediatrices', 'Las alturas'], err: { 0: 'Se cortan en el incentro.', 2: 'Se cortan en el ortocentro.' } },
+    ...conMat([
+    { t: 'trazar', q: '¿Cuántas tangentes a una circunferencia se pueden trazar desde un punto que está afuera?', ok: 1, ops: ['Una', 'Dos', 'Infinitas'], err: { 0: 'Del otro lado hay otra igual.', 2: 'Las demás rectas cortan en dos puntos o no tocan.' } },
+    { t: 'trazar', q: 'PT es tangente en T a una circunferencia de centro O. ¿Dónde está el ángulo recto del triángulo OTP?', ok: 0, ops: ['En T', 'En O', 'En P'], err: { 1: 'El radio y la tangente se juntan en T.', 2: 'P es el punto de afuera. La tangente es perpendicular al radio en T.' } }
+    ])
   ],
 
   examen: [
@@ -386,6 +460,9 @@ CAPS[9].resumen = {
     ['Igual de lejos de las tres puntas', 'Trazás las mediatrices de los lados. Se cortan en un punto que está a la misma distancia de los tres vértices.', 'Sirve para una fuente a la misma distancia de tres faroles.', '', 'Se llama circuncentro. Es el centro de la circunferencia que pasa por los vértices.'],
     ['Igual de lejos de los tres lados', 'Trazás las bisectrices de los ángulos. Se cortan en un punto que está a la misma distancia de los tres lados.', 'Sirve para el círculo más grande que entra en una chapa triangular.', '', 'Se llama incentro. Siempre está adentro del triángulo.'],
     ['Donde se cortan las alturas', 'Las tres alturas, o sus prolongaciones, también pasan por un mismo punto.', 'En un triángulo rectángulo es el vértice del ángulo recto.', '', 'Se llama ortocentro. En un triángulo obtusángulo queda afuera.']
+  ],
+  trazar: [
+    ['Tangentes desde afuera', 'Con diámetro OP se traza otra circunferencia. Donde corta a la primera están los puntos T y S.', 'En el dibujo, PT y PS son tangentes. Con radio 6 y OP = 10, miden 8.', '{PT^{2} = OP^{2} − OT^{2}}, y PT = PS.', 'Los ángulos en T y en S son rectos porque abarcan media circunferencia.']
   ]
 };
-CAPS[9].figs = { inscripto: 0, tangente: 0, mismo: 0, cuadri: 0, notables: 0 };
+CAPS[9].figs = { inscripto: 0, tangente: 0, mismo: 0, cuadri: 0, notables: 0, trazar: 0 };

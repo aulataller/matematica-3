@@ -10,8 +10,8 @@ const POL = (a, b, c) => `${y_} = ${poli(a, b, c)}`;
 const nz = (a, b) => { let v; do v = azar(a, b); while (!v); return v; };
 return {
   num: 6, titulo: 'Función cuadrática: la parábola y su vértice', corto: 'función cuadrática', neg: true,
-  mapa: [['ax2'], ['canonica'], ['factorizada'], ['vertice'], ['formas', 'maximo']],
-  fuera: 'La prueba de que la parábola no tiene tramos rectos (sección 1, página 76) está solo en un video. La de que el eje pasa siempre por el punto medio de los ceros (sección 4, páginas 81 y 82) no está en esta ruta: estudiala del libro. El gráfico con cinco puntos y el estudio completo de una parábola (sección 5.2, página 84) reúnen los temas de esta ruta: leelos en el libro.',
+  mapa: [['ax2'], ['canonica'], ['factorizada'], ['vertice'], ['formas', 'maximo'], ['graficar']],
+  fuera: 'La prueba de que la parábola no tiene tramos rectos (sección 1, página 76) está solo en un video. La de que el eje pasa siempre por el punto medio de los ceros (sección 4, páginas 81 y 82) no está en esta ruta: estudiala del libro.',
   previo: 'Este capítulo usa <a href="#4/mover">trasladar</a> y <a href="#4/estirar">estirar un gráfico</a> (capítulo 4), y <a href="#3/factorizar">factorizar</a> (capítulo 3).',
   pregunta: 'de todos los rectángulos que se arman con el mismo hilo, ¿cómo saber cuál tiene más área sin probarlos todos?',
 
@@ -403,7 +403,71 @@ return {
           mirar: ['Dice que es lo que falta para llegar a 64.', 'Dice que vale 0 solo cuando el lado es 8.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'graficar', t: 'Graficar y estudiar una parábola', sec: 'Sección 5.2', pag: '84', antes: ['formas'],
+      meta: 'Dibujar una parábola con cinco puntos y leer todo lo que muestra.',
+      esencial: [
+        ['Primero, el eje y el vértice.', 'El eje está en {−[b/2a]}. La altura se calcula reemplazando.'],
+        ['Después, los ceros.', 'Si no tiene, se usan otra entrada y su reflejo.'],
+        ['Por último, la ordenada al origen y su reflejo.', 'Dos entradas a la misma distancia del eje dan la misma altura.'],
+        ['Con el dibujo se lee todo.', 'Imagen y extremo, en las alturas. Signo y crecimiento, en las entradas.']
+      ],
+      fig: () => ejes({ ex: [-1, 7, 1], ey: [-5, 7, 1], alto: 220, curvas: [[t => t * t - 6 * t + 5]], puntos: [[3, -4, '(3; −4)', 10, 12], [1, 0, '', 0, 0], [5, 0, '', 0, 0], [0, 5, '5', 9, 14], [6, 5, '(6; 5)', -10, 0]], guias: [[3, -5, 3, 7], [0, 5, 6, 5]], rot: 'Parábola con eje en 3, vértice (3; −4), ceros 1 y 5, y los puntos (0; 5) y (6; 5)' }),
+      ejemplo: {
+        t: 'Graficar y estudiar {f(x) = x^2 − 6x + 5}',
+        pasos: [
+          ['{−[−6/2] = 3}', 'El eje. Y {f(3) = 9 − 18 + 5 = −4}: el vértice es (3; −4).'],
+          ['{(x − 1)(x − 5) = 0}', 'Los ceros son 1 y 5, uno a cada lado del eje.'],
+          ['{f(0) = 5}', 'El 0 está a 3 del eje. Del otro lado, el 6 da la misma altura.'],
+          ['Imagen [−4; +∞)', 'Abre hacia arriba: el mínimo es −4, en 3.'],
+          ['Negativa en (1; 5)', 'Decrece en (−∞; 3) y crece en (3; +∞).']
+        ]
+      },
+      cuidado: 'Los puntos se unen con una curva, no con segmentos. En el vértice la parábola no tiene punta.',
+      videos: [['cinco-puntos', 'Una parábola en cinco puntos']],
+      ej: [
+        {
+          tipo: 'num', ini: [4, -7], rnd: () => { let h, k; do { h = azar(-5, 6); k = azar(-9, 9); } while (!h || !k || h === -1 && k === -4 || h === 3 && k === -4); return [h, k]; },
+          make: (h, k) => ({
+            q: `¿Cuál es el vértice de {y = ${poli(1, -2 * h, h * h + k)}}?`, r: [h, k], rot: ['{x}', '{y}'],
+            pistas: ['Empezá por el eje.', `{−[${n(-2 * h)}/2] = ${n(h)}}. ¿Qué altura tiene ahí?`],
+            err: [[[-h, k], 'Revisá el signo en la fórmula del eje.'], [[h, h * h + k], 'Esa altura es la ordenada al origen. Reemplazá la entrada del eje.'], [[k, h], 'Están al revés.']].filter(z => z[0].join() !== [h, k].join()),
+            por: `En ${n(h)} vale {${n(h * h)}${mas(-2 * h * h)}${h * h + k ? mas(h * h + k) : ''} = ${n(k)}}`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, 7], rnd: () => { let h, c; do { h = azar(-6, 6); c = azar(-9, 9); } while (!h || !c); return [h, c]; },
+          make: (h, c) => ({
+            q: `Una parábola tiene eje {x = ${n(h)}} y pasa por (0; ${n(c)}). ¿Por qué otro punto de esa altura pasa?`, r: [2 * h, c], rot: ['{x}', '{y}'],
+            pistas: ['El eje parte la parábola en dos mitades iguales.', `El 0 está a ${Math.abs(h)} del eje. ¿Qué número está a ${Math.abs(h)}, del otro lado?`],
+            err: [[[-h, c], `Eso refleja respecto del eje vertical. El eje de la parábola está en ${n(h)}.`], [[h, c], 'Esa es la entrada del eje. El reflejo está a la misma distancia, del otro lado.'], [[2 * h, -c], 'El reflejo tiene la misma altura.']],
+            por: `{${n(h)}${mas(h)} = ${n(2 * h)}}`
+          })
+        },
+        {
+          tipo: 'op', ini: [-1, 3, 6], rnd: () => { let l; do l = [elegir(1, -1, 2, -2), azar(-6, 6), azar(-8, 8)]; while (!l[1] || !l[2] || l[1] === l[2]); return l; },
+          make: (a, h, k) => { const w = a > 0 ? 1 : 2; return {
+            q: `Una parábola tiene {a = ${n(a)}} y vértice (${n(h)}; ${n(k)}). ¿Qué se puede decir?`, ok: w, ops: [`Su extremo vale ${n(h)}`, `Su mínimo es ${n(k)}, en ${n(h)}`, `Su máximo es ${n(k)}, en ${n(h)}`],
+            pistas: ['¿Hacia dónde abre?', 'El extremo es una altura.'],
+            err: [[0, `${n(h)} dice dónde está el extremo. Cuánto vale se lee en la altura.`], [3 - w, `{a} es ${a > 0 ? 'positivo: abre hacia arriba' : 'negativo: abre hacia abajo'}.`]],
+            por: `Abre hacia ${a > 0 ? 'arriba: el vértice es el punto más bajo' : 'abajo: el vértice es el punto más alto'}.` }; }
+        },
+        {
+          tipo: 'op', ini: [-4, 2, 1], rnd: () => { const p = azar(-6, 3); return [p, p + 2 * azar(1, 4), elegir(1, -1)]; },
+          make: (p, q, a) => { const h = (p + q) / 2; return {
+            q: `Una parábola abre hacia ${a > 0 ? 'arriba' : 'abajo'} y sus ceros son ${n(p)} y ${n(q)}. ¿Dónde crece?`, ok: a > 0 ? 1 : 0, ops: [`En (−∞; ${n(h)})`, `En (${n(h)}; +∞)`, `En (${n(p)}; ${n(q)})`],
+            pistas: ['El eje está en el medio de los ceros.', `El vértice está en ${n(h)}. ¿De qué lado sube?`],
+            err: [[a > 0 ? 0 : 1, 'De ese lado baja.'], [2, 'Entre los ceros baja y sube. Ese intervalo sirve para el signo.']],
+            por: `El vértice está en ${n(h)}, y la parábola abre hacia ${a > 0 ? 'arriba' : 'abajo'}.` }; }
+        },
+        {
+          tipo: 'txt', q: '{y = x^2 − 4x + 7} no tiene ceros. ¿Cómo conseguís cinco puntos para dibujarla?',
+          modelo: 'El eje está en 2 y el vértice es (2; 3). La ordenada al origen es 7: (0; 7), y su reflejo es (4; 7). Falta otro par: con 1 da 4, y su reflejo es (3; 4). Con esos cinco puntos se dibuja.',
+          mirar: ['Usa el vértice y la ordenada con su reflejo.', 'Suma otra entrada y su reflejo.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -418,7 +482,11 @@ return {
     { t: 'formas', q: `¿Qué forma muestra el vértice sin cuentas?`, ok: 2, ops: ['La polinómica', 'La factorizada', 'La canónica'], err: { 0: 'Muestra la ordenada al origen.', 1: 'Muestra los ceros.' } },
     { t: 'formas', q: `¿Cuál es igual a ${m(CAN(1, 2, -9))}?`, ok: 0, ops: [m(FAC(1, 5, -1)), m(FAC(1, 2, -9)), m(FAC(1, 3, -3))], err: { 1: '2 y −9 son las coordenadas del vértice, no los ceros.', 2: `Falta tener en cuenta el ${m(`${x} − 2`)}: ${m(`${x} − 2 = 3`)} o ${m(`${x} − 2 = −3`)}.` } },
     { t: 'maximo', q: `La altura de una pelota es máxima en el vértice (2; 23), con el tiempo en segundos y la altura en metros. ¿A qué altura llega?`, ok: 1, ops: ['2 m', '23 m', '46 m'], err: { 0: 'Ese es el tiempo, en segundos.', 2: 'No hay que multiplicar: la altura es la salida.' } },
-    { t: 'maximo', q: 'Un rectángulo tiene 48 m de perímetro. ¿Qué medidas dan la mayor área?', ok: 2, ops: ['23 por 1', '16 por 8', '12 por 12'], err: { 0: 'Da 23 m². Hay mejores.', 1: 'Da 128 m². Hay mejores.' } }
+    { t: 'maximo', q: 'Un rectángulo tiene 48 m de perímetro. ¿Qué medidas dan la mayor área?', ok: 2, ops: ['23 por 1', '16 por 8', '12 por 12'], err: { 0: 'Da 23 m². Hay mejores.', 1: 'Da 128 m². Hay mejores.' } },
+    ...conMat([
+    { t: 'graficar', q: 'Una parábola tiene eje {x = 5} y pasa por (2; 9). ¿Por qué otro punto pasa?', ok: 2, ops: ['(−2; 9)', '(5; 9)', '(8; 9)'], err: { 0: 'El reflejo se toma respecto del eje de la parábola, que está en 5.', 1: 'Ese está sobre el eje. El reflejo está del otro lado.' } },
+    { t: 'graficar', q: '{f(x) = x^2 − 6x + 5} tiene vértice (3; −4) y ceros 1 y 5. ¿Dónde es negativa?', ok: 0, ops: ['En (1; 5)', 'En (−∞; 3)', 'En (−∞; 1) y en (5; +∞)'], err: { 1: 'Ahí decrece. El signo cambia en los ceros.', 2: 'Abre hacia arriba: a los costados está arriba del eje.' } }
+    ])
   ],
 
   examen: [
@@ -465,6 +533,10 @@ CAPS[6].resumen = {
   ],
   maximo: [
     ['La mejor opción está en el vértice', 'Si lo que querés hacer máximo o mínimo es una función cuadrática, buscá su vértice.', 'Con 32 cm de hilo, el área es {x(16 − x)}. Vale 0 en 0 y en 16, así que el vértice está en 8: un cuadrado de 64 cm².', '', 'La entrada dice cuándo o con qué medida. La salida dice cuánto.']
+  ],
+  graficar: [
+    ['Cinco puntos', 'El vértice, los dos ceros, la ordenada al origen y su reflejo. Se unen con una curva.', '{y = x^{2} − 6x + 5}: (3; −4), (1; 0), (5; 0), (0; 5) y (6; 5).', '', 'Si no tiene ceros, usá otra entrada y su reflejo.'],
+    ['Leer el dibujo', 'El vértice da la imagen, el extremo y dónde cambia el crecimiento. Los ceros separan los signos.', 'Imagen [−4; +∞), mínimo −4 en 3, negativa en (1; 5).', '', '']
   ]
 };
-CAPS[6].figs = { ax2: 1, canonica: 0, factorizada: 0, maximo: 0 };
+CAPS[6].figs = { ax2: 1, canonica: 0, factorizada: 0, maximo: 0, graficar: 0 };

@@ -7,8 +7,8 @@ const V = (h, k, a = 1) => `${y_} = ${a === 1 ? '' : a === -1 ? '−' : n(a)}${v
 const cubica = (a, b, c, k = .25) => t => k * (t - a) * (t - b) * (t - c);
 return {
   num: 4, titulo: 'Estudio de funciones: dominio, ceros y crecimiento', corto: 'estudio de funciones', neg: true,
-  mapa: [['dominio'], ['signo', 'crecer'], ['mover'], ['estirar']],
-  fuera: 'El conjunto de llegada (sección 1.1, página 52) y la prueba de que una función crece comparando dos entradas con letras (sección 3, página 57) no están en esta ruta: si entran, estudialos del libro. El estudio completo de una función (sección 4.2, página 61) reúne todos los temas de esta ruta: leelo en el libro.',
+  mapa: [['dominio'], ['signo', 'crecer'], ['mover'], ['estirar'], ['estudio']],
+  fuera: 'El conjunto de llegada (sección 1.1, página 52) y la prueba de que una función crece comparando dos entradas con letras (sección 3, página 57) no están en esta ruta: si entran, estudialos del libro.',
   previo: 'Este capítulo usa los <a href="#1/intervalos">intervalos</a> y el <a href="#1/modulo">valor absoluto</a> (capítulo 1).',
   pregunta: 'un termómetro anota la temperatura cada 3 horas. ¿Qué se puede leer en el gráfico y qué no?',
 
@@ -341,7 +341,72 @@ return {
           mirar: ['Encuentra el punto (3; −8).', 'Explica por qué pasa a ser mínimo.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'estudio', t: 'Estudio completo de una función', sec: 'Sección 4.2', pag: '61', antes: ['estirar'],
+      meta: 'Contestar todas las preguntas del capítulo sobre una misma función.',
+      esencial: [
+        ['Con el vértice y los ceros alcanza.', 'Se dibuja la V y se lee lo demás.'],
+        ['Imagen y extremos son alturas.', 'Se leen en el eje vertical.'],
+        ['Dominio, ceros, signo y crecimiento se dicen con entradas.', 'Se leen en el eje horizontal.'],
+        ['El vértice separa donde crece de donde decrece.', 'Los ceros separan donde es positiva de donde es negativa.']
+      ],
+      fig: () => ejes({ ex: [-5, 3, 1], ey: [-7, 6, 1], alto: 210, curvas: [[t => 3 * Math.abs(t + 1) - 6]], puntos: [[-1, -6, '(−1; −6)', -10, 10], [-3, 0, '', 0, 0], [1, 0, '', 0, 0]], rot: 'V con vértice (−1; −6), que abre hacia arriba y corta el eje horizontal en −3 y en 1' }),
+      ejemplo: {
+        t: 'Estudiar {f(x) = 3|x + 1| − 6}',
+        pasos: [
+          ['Vértice (−1; −6)', 'El 3 es positivo: abre hacia arriba.'],
+          ['{|x + 1| = 2}', 'Los ceros están a distancia 2 del −1: son −3 y 1.'],
+          ['Imagen [−6; +∞)', 'El vértice es el punto más bajo. El mínimo es −6, en −1. No tiene máximo.'],
+          ['Negativa en (−3; 1)', 'Entre los ceros está debajo del eje. Es positiva en (−∞; −3) y en (1; +∞).'],
+          ['Decrece en (−∞; −1)', 'Y crece en (−1; +∞).']
+        ],
+        fin: 'El dominio son todos los reales.'
+      },
+      cuidado: 'Positiva no es lo mismo que creciente. En −4, esta función es positiva y decrece.',
+      videos: [['leer-una-v', 'Todo lo que dice un gráfico']],
+      ej: [
+        {
+          tipo: 'num', ini: [2, -8, 4], rnd: () => { let a, h, d; do { a = elegir(2, 3, 4, 5); h = azar(-4, 5); d = azar(1, 5); } while (!h); return [a, h, d]; },
+          make: (a, h, d) => { d = Math.abs(d); return {
+            q: `¿Cuáles son los ceros de {f(x) = ${a}|x${mas(-h)}| − ${a * d}}?`, r: [h - d, h + d], rot: ['Menor', 'Mayor'],
+            pistas: [`Despejá: {|x${mas(-h)}| = ${d}}.`, `Están a distancia ${d} del ${n(h)}.`],
+            err: [[[-h - d, -h + d], 'Revisá el signo: ¿qué número anula lo de adentro?'], [[h - a * d, h + a * d], `Falta dividir por ${a}.`], [[h + d, h - d], 'Son esos, pero primero va el menor.']].filter(z => z[0].join() !== [h - d, h + d].join()),
+            por: `{${n(h)} − ${d} = ${n(h - d)}} y {${n(h)} + ${d} = ${n(h + d)}}` }; }
+        },
+        {
+          tipo: 'op', ini: [-2, 3, 5], rnd: () => { let l; do l = [elegir(-4, -3, -2, 2, 3, 4), azar(-6, 6), azar(-7, 7)]; while (!l[1] || !l[2] || l[1] === l[2] || l[0] === -2 && l[1] === 3 && l[2] === 4); return l; },
+          make: (a, h, k) => { const w = a > 0 ? 0 : 1; return {
+            q: `¿Cuál es la imagen de {f(x) = ${n(a)}|x${mas(-h)}|${mas(k)}}?`, ok: w, ops: [`[${n(k)}; +∞)`, `(−∞; ${n(k)}]`, `[${n(h)}; +∞)`],
+            pistas: ['¿Hacia dónde abre la V?', `La altura del vértice es ${n(k)}. ¿Es la más alta o la más baja?`],
+            err: [[1 - w, `El ${n(a)} es ${a > 0 ? 'positivo: abre hacia arriba' : 'negativo: abre hacia abajo'}.`], [2, `${n(h)} es la entrada del vértice. La imagen se lee en las alturas.`]],
+            por: `El vértice está a la altura ${n(k)} y la V abre hacia ${w ? 'abajo' : 'arriba'}.` }; }
+        },
+        {
+          tipo: 'op', ini: [1, 5, 1], rnd: () => { const p = azar(-6, 3); return [p, p + 2 * azar(1, 4), elegir(1, -1)]; },
+          make: (p, q, a) => ({
+            q: `Una V abre hacia ${a > 0 ? 'arriba' : 'abajo'} y sus ceros son ${n(p)} y ${n(q)}. ¿Dónde es positiva?`, ok: a > 0 ? 2 : 0, ops: [`En (${n(p)}; ${n(q)})`, `En (${n((p + q) / 2)}; +∞)`, `En (−∞; ${n(p)}) y en (${n(q)}; +∞)`],
+            pistas: ['Hacé un boceto con los ceros marcados.', '¿Dónde queda arriba del eje horizontal?'],
+            err: [[a > 0 ? 0 : 2, 'Ahí está debajo del eje.'], [1, 'Ese tramo empieza en el vértice: sirve para el crecimiento, no para el signo.']],
+            por: a > 0 ? 'Abre hacia arriba: queda arriba del eje a los costados.' : 'Abre hacia abajo: queda arriba del eje entre los ceros.'
+          })
+        },
+        {
+          tipo: 'num', ini: [-5, 3], rnd: () => { const p = azar(-8, 3); return [p, p + 2 * azar(1, 5)]; },
+          make: (p, q) => ({
+            q: `Los ceros de una V son ${n(p)} y ${n(q)}. ¿En qué entrada tiene el vértice?`, r: (p + q) / 2,
+            pistas: ['La V es simétrica.', 'El vértice está a la misma distancia de los dos ceros.'],
+            err: errs((p + q) / 2, [(q - p) / 2, 'Esa es la distancia de cada cero al vértice.'], [p + q, 'Falta dividir por 2.']),
+            por: `{[${n(p)} + ${p < 0 && q < 0 ? `(${n(q)})` : n(q)}/2] = ${n((p + q) / 2)}}`
+          })
+        },
+        {
+          tipo: 'txt', q: `De una función se sabe que decrece en (−∞; 2), crece en (2; +∞) y su mínimo es −3. ¿Cuántos ceros puede tener? Hacé un dibujo.`,
+          modelo: 'Dos como mucho. En 2 está a la altura −3, debajo del eje. A cada lado sube, y puede cruzar el eje una sola vez, porque no vuelve a bajar. Si la gráfica no tiene cortes y sube lo suficiente, hay uno de cada lado. Si de un lado sube pero nunca llega a 0, ahí no hay.',
+          mirar: ['Usa que el mínimo está debajo del eje.', 'Dice que de cada lado cruza una vez como mucho.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -354,7 +419,11 @@ return {
     { t: 'mover', q: `¿Hacia dónde se corre el gráfico al pasar de ${m(fx(x))} a ${m(fx(`${x} − 8`))}?`, ok: 1, ops: ['8 a la izquierda', '8 a la derecha', '8 hacia abajo'], err: { 0: 'Hace falta una entrada 8 más grande para repetir cada valor.', 2: 'Hacia abajo iría si se restara afuera.' } },
     { t: 'mover', q: `¿Dónde está el vértice de ${m(V(-1, 5))}?`, ok: 0, ops: ['(−1; 5)', '(1; 5)', '(5; −1)'], err: { 1: 'Adentro da 0 con −1, no con 1.', 2: 'Primero va la entrada.' } },
     { t: 'estirar', q: `El punto (4; 3) está en el gráfico de ${f_}. ¿Cuál está en el de ${m(`−2${fx(x)}`)}?`, ok: 2, ops: ['(−8; 3)', '(4; 1)', '(4; −6)'], err: { 0: 'Se multiplica la salida, no la entrada.', 1: 'Se multiplica por −2, no se resta.' } },
-    { t: 'estirar', q: `¿Cuál es más cerrada que la V de ${m(`${y_} = ${v(x)}`)}?`, ok: 1, ops: [m(`${y_} = ${fr(1, 5)}${v(x)}`), m(`${y_} = 6${v(x)}`), m(`${y_} = −${v(x)}`)], err: { 0: 'Sus alturas son más chicas: queda más abierta.', 2: 'Es igual de abierta, pero para abajo.' } }
+    { t: 'estirar', q: `¿Cuál es más cerrada que la V de ${m(`${y_} = ${v(x)}`)}?`, ok: 1, ops: [m(`${y_} = ${fr(1, 5)}${v(x)}`), m(`${y_} = 6${v(x)}`), m(`${y_} = −${v(x)}`)], err: { 0: 'Sus alturas son más chicas: queda más abierta.', 2: 'Es igual de abierta, pero para abajo.' } },
+    ...conMat([
+    { t: 'estudio', q: 'Una V abre hacia arriba y tiene vértice (4; −1). ¿Cuál es su imagen?', ok: 0, ops: ['[−1; +∞)', '[4; +∞)', '(−∞; −1]'], err: { 1: 'El 4 es la entrada del vértice. La imagen se lee en las alturas.', 2: 'Abre hacia arriba: el vértice es el punto más bajo.' } },
+    { t: 'estudio', q: 'Una V abre hacia abajo y tiene ceros en −2 y en 6. ¿Dónde crece?', ok: 1, ops: ['En (−2; 6)', 'En (−∞; 2)', 'En (2; +∞)'], err: { 0: 'Ahí es positiva. Crece hasta el vértice, que está en 2.', 2: 'Abre hacia abajo: después del vértice baja.' } }
+    ])
   ],
 
   examen: [
@@ -400,6 +469,9 @@ CAPS[4].resumen = {
   estirar: [
     ['Multiplicar la salida', 'Las entradas quedan igual y cada altura se multiplica. Más que 1, se estira. Entre 0 y 1, se aplasta.', 'La entrada 1 da 1 en {|x|} y da 3 en {3|x|}.', '{(p; q)} pasa a {(p; a · q)}.', 'Los ceros no se mueven.'],
     ['Dar vuelta', 'Con un signo menos adelante, lo de arriba pasa abajo.', 'La entrada 1 da −1 en {−|x|}.', '{−f(x)} es el reflejo de {f(x)} en el eje horizontal.', '']
+  ],
+  estudio: [
+    ['Todo de una función', 'Ubicá el vértice y los ceros, hacé el dibujo y leé lo demás.', '{f(x) = 3|x + 1| − 6}: vértice (−1; −6), ceros −3 y 1, imagen [−6; +∞), negativa en (−3; 1) y creciente en (−1; +∞).', '', 'Imagen y extremos se leen en el eje vertical. Lo demás, en el horizontal.']
   ]
 };
-CAPS[4].figs = { dominio: 1, signo: 1, crecer: 0, mover: 1, estirar: 0 };
+CAPS[4].figs = { dominio: 1, signo: 1, crecer: 0, mover: 1, estirar: 0, estudio: 0 };
