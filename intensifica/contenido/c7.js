@@ -8,8 +8,8 @@ const ROT = ['Menor', 'Mayor'];
 const FORM = (b, r, d) => fr(`${b} ± ${r}`, d);
 return {
   num: 7, titulo: 'Ecuaciones cuadráticas: fórmula resolvente y discriminante', corto: 'ecuaciones cuadráticas', neg: true,
-  mapa: [['cuadrado', 'cero'], ['completar'], ['formula'], ['cuantas', 'problemas'], ['corte']],
-  fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 92), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 94) está en un video y en dos ejercicios. Factorizar con las soluciones (sección 4.2, página 95) y las inecuaciones cuadráticas (sección 5.2, página 98) también se estudian del libro.',
+  mapa: [['cuadrado', 'cero'], ['completar'], ['formula'], ['cuantas', 'problemas'], ['corte', 'soluciones'], ['inecuaciones']],
+  fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 92), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 94) está en un video y en dos ejercicios.',
   previo: 'Este capítulo usa <a href="#3/factorizar">factorizar</a> y el <a href="#3/cero">producto cero</a> (capítulo 3), y la <a href="#6/canonica">forma canónica</a> (capítulo 6).',
   pregunta: 'el ancho de un cantero sale de una ecuación con dos soluciones. ¿Por qué el cantero tiene un solo ancho?',
 
@@ -481,7 +481,136 @@ return {
           mirar: ['Dice que 1 y 3 son valores de x.', 'Da los dos puntos: (1; 1) y (3; 9).']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'soluciones', t: 'Factorizar con las soluciones', sec: 'Sección 4.2', pag: '95', antes: ['cuantas'],
+      meta: 'Escribir {ax^2 + bx + c} como producto, también cuando {a} no es 1.',
+      esencial: [
+        ['Las soluciones dan los factores.', 'Si son {x_1} y {x_2}: {ax^2 + bx + c = a(x − x_1)(x − x_2)}.'],
+        ['El coeficiente {a} queda adelante.', 'Sin él, el término en {x^2} no coincide.'],
+        ['La suma de las soluciones es {−[b/a]} y el producto, {[c/a]}.', 'Sirven para controlar sin desarrollar todo.'],
+        ['Si hay una sola solución, el factor va al cuadrado.', ''],
+        ['Si no hay soluciones reales, no se puede factorizar.', 'Cada factor de grado 1 daría una solución.']
+      ],
+      ejemplo: {
+        t: 'Factorizar {2x^2 + 5x − 3}',
+        pasos: [
+          ['{Δ = 25 + 24 = 49}', 'Es positivo: hay dos soluciones.'],
+          ['{[−5 + 7/4] = [1/2]} y {[−5 − 7/4] = −3}', 'La fórmula resolvente.'],
+          ['{2(x − [1/2])(x + 3)}', 'El 2 adelante, y cada solución con el signo cambiado.'],
+          ['{[1/2] · (−3) = −[3/2]}', 'Controlamos: el producto es {[c/a]}.']
+        ]
+      },
+      cuidado: '{(x − [1/2])(x + 3)} tiene las mismas soluciones, pero al desarrollar empieza con {x^2}. Falta el 2.',
+      videos: [['el-numero-de-adelante', 'El número que queda adelante']],
+      ej: [
+        {
+          tipo: 'op', ini: [3, 2, -5], rnd: () => { let l; do l = [elegir(2, 3, 4, 5, -2), nz(-6, 6), nz(-6, 6)]; while (l[1] === l[2] || l[1] === -l[2]); return l; },
+          make: (a, r, s) => ({
+            q: `Una ecuación {ax^2 + bx + c = 0} tiene {a = ${n(a)}} y soluciones ${n(r)} y ${n(s)}. ¿Cómo se factoriza el primer miembro?`, ok: 2, ops: [`{(x${mas(-r)})(x${mas(-s)})}`, `{${n(a)}(x${mas(r)})(x${mas(s)})}`, `{${n(a)}(x${mas(-r)})(x${mas(-s)})}`],
+            pistas: ['¿Con qué empieza al desarrollar?', `Con {x = ${n(r)}}, el factor tiene que dar 0.`],
+            err: [[0, `Al desarrollar empieza con {x^2}, no con {${n(a)}x^2}.`], [1, `Con ${n(r)} no da 0: el signo se cambia.`]],
+            por: `Con ${n(r)} y con ${n(s)} da 0, y empieza con {${n(a)}x^2}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, -6, -20], rnd: () => { const a = azar(2, 5); return [a, a * nz(-8, 8), -a * azar(2, 15)]; },
+          make: (a, b, c) => ({
+            q: `Sin resolver, ¿cuánto dan la suma y el producto de las soluciones de {${poli(a, b, c)} = 0}?`, r: [-b / a, c / a], rot: ['Suma', 'Producto'],
+            pistas: ['La suma es {−[b/a]} y el producto, {[c/a]}.', `{−[${n(b)}/${a}]} y {[${n(c)}/${a}]}`],
+            err: [[[b / a, c / a], 'La suma lleva el signo cambiado.'], [[-b, c], `Falta dividir por ${a}.`], [[c / a, -b / a], 'Están al revés.']].filter(z => z[0].join() !== [-b / a, c / a].join()),
+            por: `Suma ${n(-b / a)} y producto ${n(c / a)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, 4, -1], rnd: () => { let l; do l = [azar(2, 4), nz(-5, 5), nz(-5, 5)]; while (l[1] === l[2]); return l; },
+          make: (a, r, s) => ({
+            q: `Una solución de {${poli(a, -a * (r + s), a * r * s)} = 0} es ${n(r)}. ¿Cuál es la otra?`, r: s,
+            pistas: ['¿Cuánto da el producto de las dos?', `{[${n(a * r * s)}/${a}] = ${n(r * s)}}: ¿por qué número hay que multiplicar a ${n(r)}?`],
+            err: errs(s, [-s, 'Revisá el signo.'], [a * s, `Falta dividir por ${a}.`], [-r, 'El opuesto es solución solo si no hay término en {x}.']),
+            por: `{${p(r)} · ${p(s)} = ${n(r * s)}}`
+          })
+        },
+        {
+          tipo: 'op', ini: [2, 3, 4], rnd: () => { if (Math.random() < .3) return elegir([1, 14, 49], [4, 12, 9], [9, -6, 1], [1, -16, 64]); return [azar(1, 4), azar(-7, 7), nz(-6, 6)]; },
+          make: (a, b, c) => { const d = b * b - 4 * a * c, k = d > 0 ? 0 : d === 0 ? 1 : 2; return {
+            q: `¿Se puede escribir {${poli(a, b, c)}} como producto de factores de grado 1?`, ok: k, ops: ['Sí, con dos factores distintos', 'Sí, con un factor al cuadrado', 'No'],
+            pistas: ['Cada factor de grado 1 da una solución. ¿Cuántas hay?', `{Δ = ${b * b}${mas(-4 * a * c)}}`],
+            err: [0, 1, 2].filter(i => i !== k).map(i => [i, `El discriminante da ${n(d)}: ${['hay dos soluciones', 'hay una sola solución', 'no hay soluciones reales'][k]}.`]),
+            por: `{Δ = ${n(d)}}: ${['hay dos soluciones', 'hay una sola', 'no hay ninguna'][k]}.` }; }
+        },
+        {
+          tipo: 'txt', q: 'Las soluciones de {4x^2 − 8x − 12 = 0} son 3 y −1. Alguien escribe {4x^2 − 8x − 12 = (x − 3)(x + 1)}. ¿Qué falta y cómo lo controlás?',
+          modelo: 'Falta el 4 adelante: 4(x − 3)(x + 1). Al desarrollar (x − 3)(x + 1) queda x² − 2x − 3, que es la cuarta parte. También se ve con x = 0: el primer miembro da −12 y el producto, −3.',
+          mirar: ['Pone el 4 como factor.', 'Controla desarrollando o con un número.']
+        }
+      ]
+    }),
+    conMat({
+      id: 'inecuaciones', t: 'Inecuaciones cuadráticas', sec: 'Sección 5.2', pag: '98', antes: ['soluciones'],
+      meta: 'Encontrar los tramos donde una parábola está arriba o abajo del eje.',
+      esencial: [
+        ['El signo solo cambia en un cero.', 'Por eso alcanza con los ceros y hacia dónde abre.'],
+        ['Menor que 0 es debajo del eje. Mayor que 0, arriba.', ''],
+        ['Si abre hacia arriba, es negativa entre los ceros.', 'Y positiva a los costados: son dos tramos.'],
+        ['Si abre hacia abajo, es al revés.', ''],
+        ['Con ≤ o ≥, los ceros también son solución.', 'Los intervalos llevan corchete en los ceros.']
+      ],
+      fig: () => ejes({ ex: [-4, 8, 1], ey: [-18, 18, 6], alto: 200, curvas: [[t => t * t - 4 * t - 12]], puntos: [[-2, 0, '−2', -9, -9, 1], [6, 0, '6', 9, -9, 1]], rot: 'Parábola que abre hacia arriba y corta el eje en −2 y en 6. Está debajo del eje entre esos dos números' }),
+      ejemplo: {
+        t: 'Resolver {x^2 − 4x − 12 > 0}',
+        pasos: [
+          ['{(x + 2)(x − 6) = 0}', 'Los ceros son −2 y 6.'],
+          ['{a = 1}', 'Es positivo: abre hacia arriba.'],
+          ['Arriba del eje', 'Mayor que 0. Eso pasa a los costados de los ceros.'],
+          ['(−∞; −2) ∪ (6; +∞)', 'Dos tramos. Los ceros no entran, porque ahí da 0.']
+        ],
+        fin: 'Controlamos con 0, que está en el medio: da −12, y no es mayor que 0.'
+      },
+      cuidado: 'Un cuadrado mayor que un número tiene dos tramos. {x^2 > 49} vale en {x > 7} y también en {x < −7}.',
+      videos: [['a-los-costados', 'Dos tramos, no uno']],
+      ej: [
+        {
+          tipo: 'num', ini: [-2, 7], rnd: () => { let r, s; do { r = azar(-7, 5); s = r + azar(2, 9); } while (!r || r === -3 && s === 5 || !s || r === -s || r === -1 && s === 3 || r === 1 && s === 4 || r === -4 && s === 2); return [r, s]; },
+          make: (r, s) => ({
+            q: `La solución de {${poli(1, -(r + s), r * s)} < 0} es un intervalo. ¿Cuáles son sus extremos?`, r: [r, s], rot: ['Desde', 'Hasta'],
+            pistas: ['Buscá los ceros.', `Dos números que suman ${n(r + s)} y multiplican ${n(r * s)}.`],
+            err: [[[-s, -r], 'Los signos están cambiados: reemplazalos en la expresión.'], [[s, r], 'Son esos. Primero va el menor.']],
+            por: `Los ceros son ${n(r)} y ${n(s)}, y la parábola abre hacia arriba: es negativa entre ellos.`
+          })
+        },
+        {
+          tipo: 'op', ini: [-2, 7, 1, 1], rnd: () => { const r = azar(-6, 3); return [r, r + azar(2, 8), elegir(1, -1), elegir(1, -1)]; },
+          make: (r, s, a, g) => { const med = a * g < 0; return {
+            q: `Una parábola abre hacia ${a > 0 ? 'arriba' : 'abajo'} y sus ceros son ${n(r)} y ${n(s)}. ¿Dónde es ${g > 0 ? 'mayor' : 'menor'} que 0?`, ok: med ? 0 : 1, ops: [`En (${n(r)}; ${n(s)})`, `En (−∞; ${n(r)}) y en (${n(s)}; +∞)`, `Solo en (${n(s)}; +∞)`],
+            pistas: ['Dibujala con los ceros marcados.', `¿Qué parte queda ${g > 0 ? 'arriba' : 'debajo'} del eje?`],
+            err: [[med ? 1 : 0, `Ahí está ${g > 0 ? 'debajo' : 'arriba'} del eje.`], [2, med ? `Ahí está ${g > 0 ? 'debajo' : 'arriba'} del eje.` : 'Falta el otro costado.']],
+            por: `Queda ${g > 0 ? 'arriba' : 'debajo'} del eje ${med ? 'entre los ceros' : 'a los costados'}.` }; }
+        },
+        {
+          tipo: 'num', ini: [-1, 4], rnd: () => { let r, s; do { r = azar(-6, 3); s = r + azar(3, 8); } while (!r || !s || r === -4 && s === 2 || r === 1 && s === 4); return [r, s]; },
+          make: (r, s) => ({
+            q: `¿Cuántos números enteros cumplen {(x${mas(-r)})(x${mas(-s)}) ≤ 0}?`, r: s - r + 1,
+            pistas: ['¿Los ceros cumplen la condición?', `Contá los enteros desde ${n(r)} hasta ${n(s)}.`],
+            err: errs(s - r + 1, [s - r - 1, 'Con ≤, los ceros también cumplen.'], [s - r, 'Falta contar uno de los extremos.']),
+            por: `Van de ${n(r)} a ${n(s)}, con los dos incluidos.`
+          })
+        },
+        {
+          tipo: 'op', ini: [0, 6], rnd: () => [azar(0, 3), azar(2, 12)],
+          make: (w, k) => { const ok = [0, 2, 2, 0][w]; return {
+            q: `¿Qué números cumplen {${[`x^2 + ${k} > 0`, `x^2 + ${k} < 0`, `−x^2 − ${k} > 0`, `−x^2 − ${k} < 0`][w]}}?`, ok, ops: ['Todos', `Los que están entre −${k} y ${k}`, 'Ninguno'],
+            pistas: ['¿Tiene ceros?', `Sin ceros, toda la parábola queda de un mismo lado del eje. Probá con {x = 0}.`],
+            err: [[2 - ok, 'Probá con {x = 0} y mirá el signo.'], [1, 'No hay ceros: el signo no cambia nunca.']],
+            por: `La parábola queda toda ${w < 2 ? 'arriba' : 'debajo'} del eje.` }; }
+        },
+        {
+          tipo: 'txt', q: 'Para resolver {x^2 < 5x}, alguien divide por {x} y escribe {x < 5}. Probá con {x = −1}. ¿Cómo lo resolvés?',
+          modelo: 'Con −1 da 1 < −5, que es falso: −1 no es solución. No se puede dividir por x sin conocer su signo. Se pasa todo: x² − 5x < 0. Los ceros son 0 y 5, la parábola abre hacia arriba, y la solución es (0; 5).',
+          mirar: ['Muestra que −1 no cumple.', 'Pasa todo a un miembro y usa los ceros.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -498,7 +627,13 @@ return {
     { t: 'problemas', q: 'El lado de un cuadrado sale de una ecuación con soluciones −7 y 4. ¿Cuánto mide?', ok: 1, ops: ['7 o 4', '4', 'Falta un dato'], err: { 0: '−7 no se puede cambiar por 7: 7 no es solución.', 2: '−7 no puede ser una medida, así que queda una sola.' } },
     { t: 'problemas', q: 'Dos números suman 3 y multiplicados dan −10. ¿De qué ecuación son soluciones?', ok: 2, ops: [eq(1, 3, -10), eq(1, -3, 10), eq(1, -3, -10)], err: { 0: 'La suma va con el signo cambiado.', 1: 'El producto va con su signo.' } },
     { t: 'corte', q: `¿Cómo se busca dónde se cortan ${m(`${y_} = ${xe(2)} + 1`)} e ${m(`${y_} = 3${x} − 1`)}?`, ok: 0, ops: [`Con ${m(`${xe(2)} + 1 = 3${x} − 1`)}`, `Con ${m(`${xe(2)} + 1 = 0`)}`, `Con ${m(`${xe(2)} + 3${x} = 0`)}`], err: { 1: 'Eso busca los ceros de la parábola.', 2: 'Las salidas se igualan, no se suman.' } },
-    { t: 'corte', q: 'Al igualar una parábola y una recta queda una ecuación con discriminante 0. ¿Cuántos puntos tienen en común?', ok: 1, ops: ['Ninguno', 'Uno', 'Dos'], err: { 0: 'Ninguno sería con discriminante negativo.', 2: 'Dos sería con discriminante positivo.' } }
+    { t: 'corte', q: 'Al igualar una parábola y una recta queda una ecuación con discriminante 0. ¿Cuántos puntos tienen en común?', ok: 1, ops: ['Ninguno', 'Uno', 'Dos'], err: { 0: 'Ninguno sería con discriminante negativo.', 2: 'Dos sería con discriminante positivo.' } },
+    ...conMat([
+    { t: 'soluciones', q: 'Las soluciones de {3x^2 − 3x − 18 = 0} son 3 y −2. ¿Cómo se factoriza {3x^2 − 3x − 18}?', ok: 1, ops: ['{(x − 3)(x + 2)}', '{3(x − 3)(x + 2)}', '{3(x + 3)(x − 2)}'], err: { 0: 'Al desarrollar empieza con {x^2}, no con {3x^2}.', 2: 'Con 3 no da 0: los signos están cambiados.' } },
+    { t: 'soluciones', q: '¿Por qué {x^2 + 16} no se puede escribir como producto de dos factores de grado 1?', ok: 0, ops: ['Porque no tiene soluciones reales', 'Porque le falta el término en {x}', 'Porque 16 es un cuadrado'], err: { 1: '{x^2 − 16} tampoco lo tiene, y se factoriza.', 2: '{x^2 − 16} también lleva un 16, y se factoriza.' } },
+    { t: 'inecuaciones', q: '{x^2 − 81 < 0}: ¿qué números cumplen?', ok: 2, ops: ['{x < 9}', '{x < −9} o {x > 9}', 'Los que están entre −9 y 9'], err: { 0: 'Con −10 da 19, que no es menor que 0.', 1: 'Esos dan más que 0.' } },
+    { t: 'inecuaciones', q: '{(x − 1)(x − 8) > 0}: ¿cuál de estos números cumple?', ok: 1, ops: ['5', '−3', '8'], err: { 0: 'Está entre los ceros: un factor es positivo y el otro, negativo.', 2: 'Con 8 da 0, que no es mayor que 0.' } }
+    ])
   ],
 
   examen: [
@@ -548,6 +683,13 @@ CAPS[7].resumen = {
   corte: [
     ['Donde valen lo mismo', 'En un punto de corte, la recta y la parábola dan la misma salida. Igualás las dos fórmulas y resolvés.', '{x^{2} − 2x = x + 4} da 4 y −1. En la recta: (4; 8) y (−1; 3).', 'Si {ax^{2} + bx + c = mx + n}, entonces {ax^{2} + (b − m)x + (c − n) = 0}.', 'La segunda coordenada se calcula en la recta.'],
     ['Cuántos puntos hay', 'Lo dice el discriminante de esa ecuación.', 'En el dibujo, {y = x^{2} + 1}: con {y = 2x + 4} hay dos, con {y = 2x} hay uno y con {y = 2x − 3}, ninguno.', 'Positivo: dos.<br>Cero: uno.<br>Negativo: ninguno.', '']
+  ],
+  soluciones: [
+    ['De las soluciones a los factores', 'Cada solución da un factor, con el signo cambiado. Adelante va el coeficiente de {x^{2}}.', '{2x^{2} + 5x − 3} tiene soluciones {[1/2]} y −3: es {2(x − [1/2])(x + 3)}.', '{ax^{2} + bx + c = a(x − p)(x − q)}, con {p} y {q} las soluciones.', 'Sin soluciones reales, no se puede factorizar.'],
+    ['Suma y producto', 'Se conocen sin resolver la ecuación.', 'En {2x^{2} + 5x − 3 = 0} suman {−[5/2]} y multiplican {−[3/2]}.', 'La suma es {−[b/a]} y el producto, {[c/a]}.', 'Sirven para controlar.']
+  ],
+  inecuaciones: [
+    ['Arriba o abajo del eje', 'Buscá los ceros y mirá hacia dónde abre. Menor que 0 es debajo; mayor que 0, arriba.', '{x^{2} − 4x − 12 > 0} tiene ceros −2 y 6 y abre hacia arriba: (−∞; −2) ∪ (6; +∞).', '', 'Con ≤ o ≥, los ceros también son solución.']
   ]
 };
-CAPS[7].figs = { cuadrado: 0, completar: 0, cuantas: 0, corte: 1 };
+CAPS[7].figs = { cuadrado: 0, completar: 0, cuantas: 0, corte: 1, inecuaciones: 0 };

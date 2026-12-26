@@ -6,10 +6,10 @@ const SE = a => r3(Math.sin(G(a))), CO = a => r3(Math.cos(G(a))), TG = a => r3(M
 // Elige datos para los que redondear da lo mismo con el valor de tres decimales que con el de la calculadora
 const firme = (arma, f, g) => { let v; do v = arma(); while (r1(f(...v)) !== r1(g(...v)) || Math.abs(f(...v) * 10 % 1 - .5) < .08); return v; };
 const terna = () => elegir([3, 4, 5], [4, 3, 5], [7, 24, 25], [24, 7, 25], [20, 21, 29], [21, 20, 29], [12, 35, 37], [9, 40, 41]);
+const RE = v => [0, 1, 0, -1][(v / 90) % 4], RC = v => [1, 0, -1, 0][(v / 90) % 4];         // seno y coseno de un múltiplo de 90°
 return {
   num: 11, titulo: 'Trigonometría: seno, coseno y tangente', corto: 'trigonometría',
-  mapa: [['razones'], ['lados', 'relaciones'], ['angulos', 'exactos'], ['coseno']],
-  fuera: 'El área de un triángulo con el seno (sección 4.1, página 153) y los gráficos del seno y del coseno (sección 6, páginas 156 y 157) no están en esta ruta. Si entran, estudialos del libro. Los gráficos también se pueden <a href="https://aperisse.com.ar/matematica-3/g/ondas/">mover en pantalla</a>.',
+  mapa: [['razones'], ['lados', 'relaciones'], ['angulos', 'exactos'], ['coseno', 'ondas'], ['area']],
   previo: 'Este capítulo usa los <a href="#10/semejanza">triángulos semejantes</a> (capítulo 10), el teorema de Pitágoras y las <a href="#2/props">raíces</a> (capítulo 2). Vas a necesitar una calculadora científica en grados.',
   pregunta: '¿cómo se mide la altura de un árbol sin subirse?',
 
@@ -395,7 +395,135 @@ return {
           mirar: ['Dice que la corrección se achica.', 'Nombra Pitágoras.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'ondas', t: 'Gráficos del seno, el coseno y la tangente', sec: 'Secciones 6 y 6.1', pag: '156 y 157', antes: ['exactos'],
+      meta: 'Leer las tres curvas: cortes, máximos, mínimos, período y asíntotas.',
+      esencial: [
+        ['Entre 0° y 90°, el seno crece y el coseno decrece.', 'Se cortan en 45°, donde los dos catetos son iguales.'],
+        ['El seno y el coseno van de −1 a 1.', 'El seno llega a 1 en 90°. El coseno, en 0° y en 360°.'],
+        ['Los dos vuelven a empezar cada 360°.', 'Son funciones periódicas, y 360° es su período.'],
+        ['La tangente es el seno dividido el coseno.', 'Donde el coseno vale 0 no existe: ahí tiene una asíntota.'],
+        ['Qué significan más allá de 90° se estudia más adelante.', 'Por ahora se leen los gráficos.']
+      ],
+      fig: () => ejes({ ex: [0, 360, 90], ey: [-1, 1, 1], alto: 130, nx: 'ángulo', curvas: [[t => Math.sin(G(t))], [t => Math.cos(G(t)), 0, 360, 'eje']], puntos: [[45, Math.SQRT1_2, '', 0, 0], [90, 1, 'seno', 10, 2], [360, 1, 'coseno', -10, 0]], rot: 'El seno, con línea llena, sale de 0, sube a 1 en 90°, corta en 180°, baja a −1 en 270° y vuelve a 0 en 360°. El coseno, punteado, sale de 1, corta en 90°, baja a −1 en 180°, corta en 270° y vuelve a 1' }) + mover('ondas', 'Mover las curvas'),
+      ejemplo: {
+        t: '¿Dónde no existe la tangente, entre 0° y 360°?',
+        pasos: [
+          [`${tg('x')} = ${fr(sen('x'), cos('x'))}`, 'Es una división: el coseno no puede ser 0.'],
+          ['90° y 270°', 'El gráfico del coseno corta el eje en esos ángulos.'],
+          ['Dos asíntotas', 'Son las rectas verticales en 90° y en 270°. El gráfico se corta.'],
+          ['0°, 180° y 360°', 'Ahí el seno vale 0, y la tangente también.']
+        ]
+      },
+      cuidado: 'Los gráficos llevan el ángulo en el eje horizontal. La altura no es un ángulo: es un número.',
+      videos: [['tres-graficos-del-angulo', 'Donde la tangente se corta']],
+      ej: [
+        {
+          tipo: 'op', ini: [270, 0], rnd: () => [90 * azar(1, 8), azar(0, 1)],
+          make: (a, w) => { const v = w ? RC(a) : RE(a); return {
+            q: `Mirá el gráfico del ${w ? 'coseno' : 'seno'}. ¿Cuánto vale en ${a}°?`, ok: v + 1, ops: ['−1', '0', '1'],
+            pistas: [a > 360 ? 'Cada 360° se repite. Restale una vuelta.' : `¿Dónde empieza la curva del ${w ? 'coseno' : 'seno'}, en 0°?`, `De 0° a 360° pasa por ${w ? '1; 0; −1; 0 y 1' : '0; 1; 0; −1 y 0'}, cada 90°.`],
+            err: [-1, 0, 1].filter(q => q !== v).map(q => [q + 1, (w ? RE(a) : RC(a)) === q ? `Ese es el ${w ? 'seno' : 'coseno'}.` : 'Seguí la curva de a 90°.']),
+            por: `En ${a}° la curva ${v ? `está en su ${v > 0 ? 'máximo' : 'mínimo'}` : 'corta el eje'}.` }; }
+        },
+        {
+          tipo: 'num', ini: [25, 0], rnd: () => { let a; do a = azar(10, 85); while (a === 30); return [a, azar(0, 1)]; },
+          make: (a, w) => ({
+            q: `¿Cuál es el primer ángulo mayor que 360° que tiene el mismo ${w ? 'coseno' : 'seno'} que ${a}°, una vuelta después?`, r: a + 360, u: '°',
+            pistas: ['¿Cuánto mide el período?', `{${a} + 360}`],
+            err: errs(a + 360, [a + 180, 'Media vuelta después, el signo es el contrario.'], [360 - a, 'Ese es menor que 360°.'], [a + 90, 'El período no es 90°.']),
+            por: `El período es 360°: {${a} + 360 = ${a + 360}}.`
+          })
+        },
+        {
+          tipo: 'op', ini: [450], rnd: () => [90 * azar(1, 8)],
+          make: a => { const e = RC(a) !== 0; return {
+            q: `¿Qué pasa con la tangente en ${a}°?`, ok: e ? 0 : 2, ops: ['Vale 0', 'Vale 1', 'No existe'],
+            pistas: ['Es el seno dividido el coseno.', `En ${a}°, el coseno vale ${n(RC(a))} y el seno, ${n(RE(a))}.`],
+            err: [[e ? 2 : 0, e ? `El coseno vale ${n(RC(a))}: se puede dividir.` : 'El que vale 0 es el coseno, y no se puede dividir por 0.'], [1, 'Vale 1 cuando el seno y el coseno son iguales.']],
+            por: e ? `{[0/${n(RC(a))}] = 0}` : 'El coseno vale 0: hay una asíntota.' }; }
+        },
+        {
+          tipo: 'num', ini: [3, 0], rnd: () => [elegir(1, 3, 4, 5, 10), azar(0, 1)],
+          make: (k, w) => ({
+            q: `Desde 0° hasta ${n(360 * k)}°, con los extremos incluidos, ¿cuántas veces corta el eje el ${w ? 'coseno' : 'seno'}?`, r: w ? 2 * k : 2 * k + 1,
+            pistas: ['¿Cada cuántos grados corta?', w ? 'El primer corte está en 90° y sigue cada 180°.' : 'El primer corte está en 0° y sigue cada 180°.'],
+            err: errs(w ? 2 * k : 2 * k + 1, [w ? 2 * k + 1 : 2 * k, w ? 'En 0° el coseno vale 1: no corta.' : 'En 0° también corta: contalo.'], [k, 'En cada vuelta corta más de una vez.']),
+            por: w ? `Dos por vuelta: {2 · ${k} = ${2 * k}}` : `Dos por vuelta, más el último: {2 · ${k} + 1 = ${2 * k + 1}}`
+          })
+        },
+        {
+          tipo: 'txt', q: 'Alguien dice: "el coseno de 60° es la mitad del coseno de 0°, entonces en 30° tiene que valer 0,75". Mirá el gráfico. ¿Es así?',
+          modelo: 'No. En 30° el coseno vale 0,87. La curva no es una recta: entre 0° y 60° baja despacio al principio y más rápido después. Por eso en la mitad del camino todavía está más arriba que el promedio.',
+          mirar: ['Dice que la curva no es una recta.', 'Compara 0,87 con 0,75.']
+        }
+      ]
+    }),
+    conMat({
+      id: 'area', t: 'El área de un triángulo con el seno', sec: 'Sección 4.1', pag: '153', antes: ['coseno'],
+      meta: 'Calcular el área con dos lados y el ángulo que forman.',
+      esencial: [
+        ['El área es base por altura, dividido 2.', 'Si no se conoce la altura, se calcula.'],
+        ['La altura forma un triángulo rectángulo.', 'Es el cateto opuesto al ángulo C, y el lado {b} es la hipotenusa: mide {b · sen C}.'],
+        ['Entonces, el área es {[1/2] · a · b · sen C}.', 'C es el ángulo agudo que forman los lados {a} y {b}.'],
+        ['El ángulo tiene que ser el que está entre los dos lados.', 'Con otro ángulo, la altura es otra.']
+      ],
+      fig: () => { const k = 17, a = 10, b = 7, x0 = 85, y0 = 118, X = x0 + b * k * Math.cos(G(50)), Y = y0 - b * k * Math.sin(G(50)); return svg(340, 148, P([[x0, y0], [x0 + a * k, y0], [X, Y]], 'cl') + L(X, Y, X, y0, 'eje') + recto(X, y0, 9, 1, -1) + ang(x0, y0, 0, 50, 24, '50°', 17) + T(x0 + a * k / 2 + 14, y0 + 20, '10 cm', 'f') + T((x0 + X) / 2 - 10, (y0 + Y) / 2 - 4, '7 cm', 'f der') + T(X + 8, (y0 + Y) / 2 + 6, 'altura', 'izq'), 'Triángulo de base 10 cm con un lado de 7 cm que forma 50° con la base. La altura cae punteada sobre la base'); },
+      ejemplo: {
+        t: 'Dos lados miden 10 cm y 7 cm, y forman 50°. ¿Cuál es el área?',
+        pasos: [
+          [`altura = 7 · ${sen('50°')}`, 'Es el cateto opuesto a 50°. La hipotenusa es el lado de 7 cm.'],
+          ['7 · 0,766 = 5,362', 'La altura mide unos 5,4 cm.'],
+          ['{[10 · 5,362/2] = 26,81}', 'Base por altura, dividido 2.'],
+          ['26,8 cm²', 'Redondeado a un decimal.']
+        ]
+      },
+      cuidado: `${fr('10 · 7', 2)} = 35 sería el área si los lados formaran 90°. Con otro ángulo, la altura es menor que 7.`,
+      videos: [['una-altura-escondida', 'La altura que falta']],
+      ej: [
+        {
+          tipo: 'num', ini: [10, 6], rnd: () => { let a, b; do { a = azar(4, 16); b = 2 * azar(2, 9); } while (a === 12 && b === 8 || a === 8 && b === 12 || a === b); return [a, b]; },
+          make: (a, b) => ({
+            q: `Dos lados de un triángulo miden ${a} cm y ${b} cm, y forman 30°. ¿Cuál es el área?`, r: a * b / 4, u: 'cm²',
+            pistas: [`¿Cuánto mide la altura sobre el lado de ${a} cm? El seno de 30° es 0,5.`, `La altura es ${n(b / 2)} cm. Falta base por altura, dividido 2.`],
+            err: errs(a * b / 4, [a * b / 2, 'Falta un paso: por el seno y dividido 2.'], [a * b, 'Falta el seno y dividir por 2.']),
+            por: `{[${a} · ${n(b / 2)}/2] = ${n(a * b / 4)}}`
+          })
+        },
+        {
+          tipo: 'num', ini: [9, 14, 65], rnd: () => firme(() => [azar(5, 20), azar(5, 20), elegir(20, 25, 35, 40, 50, 55, 65, 70, 80)], (a, b, g) => a * b * SE(g) / 2, (a, b, g) => a * b * Math.sin(G(g)) / 2),
+          make: (a, b, g) => { const v = r1(a * b * SE(g) / 2); return {
+            q: `Dos lados de un triángulo miden ${a} m y ${b} m, y forman ${g}°. Calculá el área y redondeá a un decimal.`, r: v, u: 'm²',
+            pistas: ['¿Qué altura necesitás?', `{[1/2] · ${a} · ${b} · sen ${g}°}, con {sen ${g}° ≈ ${n(SE(g))}}`],
+            err: errs(v, [r1(a * b * SE(g)), 'Falta dividir por 2.'], [r1(a * b * CO(g) / 2), 'La altura es el cateto opuesto: va el seno.'], [a * b / 2, 'Eso valdría con un ángulo de 90°.']),
+            por: `{${n(a * b / 2)} · ${n(SE(g))} ≈ ${n(v)}}` }; }
+        },
+        {
+          tipo: 'num', ini: [10, 20], rnd: () => { const a = azar(4, 15); return [a, a * azar(1, 5)]; },
+          make: (a, S_) => ({
+            q: `Un triángulo tiene ${S_} cm² de área. Un lado mide ${a} cm y forma 30° con otro lado. ¿Cuánto mide ese otro lado?`, r: 4 * S_ / a, u: 'cm',
+            pistas: ['Escribí el área con el lado que falta.', `{[1/2] · ${a} · b · 0,5 = ${S_}}`],
+            err: errs(4 * S_ / a, [2 * S_ / a, 'Esa es la altura. El lado es la hipotenusa.'], [S_ / a, 'Faltan el ½ de la fórmula y el seno.']),
+            por: `La altura es {[2 · ${S_}/${a}] = ${n(2 * S_ / a)}}, y el lado mide el doble.`
+          })
+        },
+        {
+          tipo: 'op', ini: [40, 75], rnd: () => { let a, b; do { a = 5 * azar(2, 16); b = 5 * azar(2, 17); } while (Math.abs(a - b) < 10); return [a, b]; },
+          make: (a, b) => ({
+            q: `Dos triángulos tienen un lado de 8 cm y otro de 11 cm. En el primero forman ${a}° y en el segundo, ${b}°. ¿Cuál tiene más área?`, ok: a > b ? 0 : 1, ops: ['El primero', 'El segundo', 'Tienen la misma'],
+            pistas: ['La base es la misma. ¿Qué pasa con la altura?', 'Entre 0° y 90°, el seno crece con el ángulo.'],
+            err: [[a > b ? 1 : 0, 'Con un ángulo menor, la altura es menor.'], [2, 'Los lados son iguales, pero la altura cambia con el ángulo.']],
+            por: 'Con el ángulo mayor, el seno es mayor y la altura también.'
+          })
+        },
+        {
+          tipo: 'txt', q: 'Un triángulo tiene un lado {a = 9} cm, otro {b = 5} cm, y el ángulo opuesto a {b} mide 28°. ¿Se puede calcular el área con {[1/2] · 9 · 5 · sen 28°}?',
+          modelo: 'No. La fórmula pide el ángulo que está entre los dos lados, y el de 28° está enfrente del lado de 5 cm. La altura que se calcularía no es la que corresponde a ninguno de esos dos lados. Antes hay que averiguar el ángulo que forman.',
+          mirar: ['Dice qué ángulo hace falta.', 'Ubica el de 28° enfrente de un lado.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -410,7 +538,13 @@ return {
     { t: 'exactos', q: `¿Cuánto vale ${m(sen('30°'))}?`, ok: 2, ops: [m(fr(raiz(3), 2)), m(fr(raiz(2), 2)), m(fr(1, 2))], err: { 0: 'Ese es el de 60°.', 1: 'Ese es el de 45°.' } },
     { t: 'exactos', q: `¿Cuánto vale ${m(tg('45°'))}?`, ok: 0, ops: ['1', m(raiz(3)), m(fr(1, 2))], err: { 1: 'Esa es la de 60°.', 2: 'Con 45° los catetos son iguales.' } },
     { t: 'coseno', q: '¿Cuándo hace falta el teorema del coseno?', ok: 1, ops: ['Con dos catetos', 'Con dos lados y el ángulo agudo entre ellos', 'Con dos ángulos'], err: { 0: 'Con un ángulo recto alcanza Pitágoras.', 2: 'Hacen falta dos lados.' } },
-    { t: 'coseno', q: `Dos lados miden 6 y 10 y forman 60°, con ${m(`${cos('60°')} = 0,5`)}. ¿Cuánto vale el cuadrado del tercero?`, ok: 2, ops: ['136', '16', '76'], err: { 0: 'Eso es Pitágoras: falta la corrección.', 1: 'Falta multiplicar el producto por el coseno.' } }
+    { t: 'coseno', q: `Dos lados miden 6 y 10 y forman 60°, con ${m(`${cos('60°')} = 0,5`)}. ¿Cuánto vale el cuadrado del tercero?`, ok: 2, ops: ['136', '16', '76'], err: { 0: 'Eso es Pitágoras: falta la corrección.', 1: 'Falta multiplicar el producto por el coseno.' } },
+    ...conMat([
+    { t: 'ondas', q: '¿Cada cuántos grados se repite el gráfico del seno?', ok: 2, ops: ['90°', '180°', '360°'], err: { 0: 'En 90° llega al máximo. Todavía tiene que bajar.', 1: 'En 180° corta el eje, pero sigue hacia abajo.' } },
+    { t: 'ondas', q: '¿Por qué la tangente no existe en 90°?', ok: 0, ops: ['Porque el coseno vale 0', 'Porque el seno vale 1', 'Porque es el máximo'], err: { 1: 'Que el seno valga 1 no molesta. El problema es el denominador.', 2: 'La tangente no tiene máximo.' } },
+    { t: 'area', q: 'Dos lados de 6 cm y 10 cm forman 30°. ¿Cuál es el área? El seno de 30° es 0,5.', ok: 1, ops: ['30 cm²', '15 cm²', '60 cm²'], err: { 0: 'Eso sería con un ángulo recto. Falta el seno.', 2: 'Faltan el seno y dividir por 2.' } },
+    { t: 'area', q: 'Para calcular el área con dos lados y un ángulo, ¿qué ángulo hace falta?', ok: 0, ops: ['El que forman los dos lados', 'El opuesto al lado mayor', 'Cualquiera de los tres'], err: { 1: 'Con ese no sale la altura sobre ninguno de los dos.', 2: 'La altura depende del ángulo que está entre los dos lados.' } }
+    ])
   ],
 
   examen: [
@@ -457,6 +591,13 @@ CAPS[11].resumen = {
   ],
   coseno: [
     ['Pitágoras con una corrección', 'Si el ángulo entre dos lados es agudo, el tercero es más corto que con un ángulo recto. Por eso se resta algo.', 'En el dibujo, {64 + 16 − 2 · 8 · 4 · 0,5 = 48}, y {√(48) ≈ 6,9}.', 'c² = a² + b² − 2ab cos C', 'C es el ángulo agudo entre a y b, y c es el lado de enfrente. Se llama teorema del coseno.']
+  ],
+  ondas: [
+    ['Dos curvas que se repiten', 'El seno y el coseno van de −1 a 1 y vuelven a empezar cada 360°.', 'El seno sale de 0 y llega a 1 en 90°. El coseno sale de 1 y corta el eje en 90°.', '', 'El período de los dos es 360°.'],
+    ['La tangente se corta', 'Es el seno dividido el coseno. Donde el coseno vale 0, no existe.', 'En 90° y en 270° tiene asíntotas. En 0°, 180° y 360° vale 0.', '', 'No tiene máximo ni mínimo.']
+  ],
+  area: [
+    ['Área con un ángulo', 'La altura se calcula con el seno del ángulo que forman los dos lados.', 'Con 10 cm, 7 cm y 50°: la altura mide 7 · 0,766 = 5,362 y el área, 26,8 cm².', 'Área = ½ · a · b · sen C, con C agudo entre los lados a y b.', 'Tiene que ser el ángulo que está entre los dos lados.']
   ]
 };
-CAPS[11].figs = { razones: 0, lados: 0, angulos: 1, exactos: 0, coseno: 0 };
+CAPS[11].figs = { razones: 0, lados: 0, angulos: 1, exactos: 0, coseno: 0, ondas: 0, area: 0 };

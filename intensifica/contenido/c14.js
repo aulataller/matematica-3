@@ -14,8 +14,8 @@ function arbol(r, h, fin, rot) {
 }
 return {
   num: 14, titulo: 'Probabilidad condicional e independencia', corto: 'probabilidad condicional',
-  mapa: [['tabla'], ['condicional'], ['independencia', 'arboles'], ['test']],
-  fuera: 'La prueba de la regla del producto (sección 3, página 188) no está en esta ruta: si entra, estudiala del libro. El juego de las tres puertas (sección 4.1, página 189) está solo en el video del tema de árboles. Los sorteos de tres personas y los problemas de "al menos uno" (sección 4.2, páginas 190 y 191) también se estudian del libro.',
+  mapa: [['tabla'], ['condicional'], ['independencia', 'arboles'], ['test', 'almenos']],
+  fuera: 'La prueba de la regla del producto (sección 3, página 188) no está en esta ruta: si entra, estudiala del libro. El juego de las tres puertas (sección 4.1, página 189) está solo en el video del tema de árboles.',
   previo: 'Este capítulo usa la probabilidad con casos igualmente probables (Matemática 2). El libro la recuerda en la sección 1. Las fracciones se pueden dejar sin simplificar.',
   pregunta: 'un filtro de correo casi siempre acierta. Si marca un mensaje como no deseado, ¿es seguro que lo es?',
 
@@ -329,7 +329,65 @@ return {
           mirar: ['Dice que faltan las falsas alarmas.', 'Dice que los robos son raros, o compara las dos cantidades.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'almenos', t: 'Sorteos y "al menos uno"', sec: 'Sección 4.2', pag: '190 y 191', antes: ['arboles'],
+      meta: 'Calcular sorteos sin devolver y usar lo contrario cuando hay muchos casos.',
+      esencial: [
+        ['Lo contrario de "al menos uno" es "ninguno".', 'Queda un solo camino para calcular.'],
+        ['P(al menos uno) = 1 − P(ninguno).', 'Las dos probabilidades suman 1.'],
+        ['Sin devolver, cada fracción tiene uno menos.', 'Baja el total y baja la cantidad de los que salieron.'],
+        ['También se puede contar grupos con combinaciones.', 'Da lo mismo que multiplicar en el árbol.']
+      ],
+      ejemplo: {
+        t: 'Una bolsa tiene 5 fichas blancas y 3 negras. Se sacan dos sin devolver. ¿Qué probabilidad hay de que salga al menos una negra?',
+        pasos: [
+          ['Ninguna negra', 'Es lo contrario: las dos son blancas.'],
+          ['{[5/8] · [4/7] = [20/56] = [5/14]}', 'Una sola rama del árbol.'],
+          ['{1 − [5/14] = [9/14]}', 'Al menos una negra.'],
+          ['{[C(5; 2)/C(8; 2)] = [10/28] = [5/14]}', 'Controlamos con combinaciones: pares de blancas sobre pares posibles.']
+        ]
+      },
+      cuidado: 'Lo contrario de "al menos una negra" no es "al menos una blanca". Puede salir una de cada color.',
+      videos: [['por-el-lado-de-ninguna', 'Un camino en vez de siete']],
+      ej: [
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 3)],
+          make: w => { const [q, a, b, c] = [['Se tira una moneda cuatro veces. ¿Qué es lo contrario de "sale al menos una cara"?', 'Sale al menos una ceca', 'Sale una sola cara', 'No sale ninguna cara'], ['Se revisan 10 lámparas. ¿Qué es lo contrario de "ninguna falla"?', 'Fallan todas', 'Falla una sola', 'Falla al menos una'], ['Se sacan 3 cartas. ¿Qué es lo contrario de "las tres son rojas"?', 'Las tres son negras', 'Ninguna es roja', 'Al menos una no es roja'], ['Se eligen 5 personas. ¿Qué es lo contrario de "al menos una usa anteojos"?', 'Las cinco usan anteojos', 'Una sola usa anteojos', 'Ninguna usa anteojos']][w]; return {
+            q, ok: 2, ops: [a, b, c], pistas: ['Lo contrario junta todos los casos que faltan.', 'Tiene que pasar una de las dos cosas, y nunca las dos a la vez.'],
+            err: [[0, 'Quedan casos que no están en ninguna de las dos.'], [1, 'Quedan casos que no están en ninguna de las dos, o están en las dos.']], por: 'Entre las dos cubren todos los casos, sin repetir.' }; }
+        },
+        {
+          tipo: 'num', ini: [4, 6], rnd: () => { let a, b; do { a = azar(3, 8); b = azar(2, 6); } while (a === 3 && b === 2 || a === 4 && b === 3 || a === 5 && b === 4 || a === 6 && b === 4 || a === 5 && b === 3); return [a, b]; },
+          make: (a, b) => { const t = a + b, N_ = t * (t - 1), k = N_ - a * (a - 1); return {
+            q: `Una caja tiene ${a} lápices con punta y ${b} sin punta. Se sacan dos sin mirar y sin devolver. ¿Qué probabilidad hay de que al menos uno esté sin punta?`, r: F(k, N_),
+            pistas: ['¿Qué es lo contrario?', `Los dos con punta: {[${a}/${t}] · [${a - 1}/${t - 1}]}.`],
+            err: [[a * (a - 1) / N_, 'Esa es la de que los dos tengan punta. Falta restarla de 1.'], [b / t, 'Esa es la de sacar uno sin punta en un solo intento.'], [b * (b - 1) / N_, 'Esa es la de que los dos estén sin punta.'], [1 - a * a / (t * t), 'El primero no se devuelve: quedan menos.']].filter((e, i, z) => Math.abs(e[0] - k / N_) > 1e-9 && z.findIndex(q => Math.abs(q[0] - e[0]) < 1e-9) === i),
+            por: `{1 − [${a * (a - 1)}/${N_}] = [${k}/${N_}]}` }; }
+        },
+        {
+          tipo: 'num', ini: [0.2], rnd: () => [elegir(.1, .2, .4, .5, .6, .8, .9)],
+          make: v => { const f = redondear(1 - v, 4), r = redondear(1 - f ** 3, 4); return {
+            q: `Un pájaro encuentra alimento en cada vuelo con probabilidad ${n(v)}, y los vuelos son independientes. Hace tres. ¿Qué probabilidad hay de que encuentre en al menos uno?`, r,
+            pistas: ['Calculá lo contrario.', `En ninguno: {${n(f)} · ${n(f)} · ${n(f)}}.`],
+            err: errs(r, [redondear(f ** 3, 4), 'Esa es la de no encontrar nunca. Falta restarla de 1.'], [redondear(v ** 3, 4), 'Esa es la de encontrar en los tres.'], [redondear(3 * v, 4), 'Sumando se cuentan varias veces los casos en que encuentra en más de uno.']),
+            por: `{1 − ${n(redondear(f ** 3, 4))} = ${n(r)}}` }; }
+        },
+        {
+          tipo: 'num', ini: [7, 5], rnd: () => { let a, b; do { a = azar(3, 7); b = azar(2, 6); } while (a === 5 && b === 4 || a === 6 && b === 4 || a === 4 && b === 6); return [a, b]; },
+          make: (a, b) => { const t = a + b, k = a * (a - 1) * (a - 2), N_ = t * (t - 1) * (t - 2); return {
+            q: `De ${a} canciones y ${b} cuentos, un programa elige 3 al azar, sin repetir. ¿Qué probabilidad hay de que las 3 sean canciones?`, r: F(k, N_),
+            pistas: ['¿Cuántas canciones y cuántas opciones quedan después de cada elección?', `{[${a}/${t}] · [${a - 1}/${t - 1}] · [${a - 2}/${t - 2}]}`],
+            err: [[(a / t) ** 3, 'Eso sería si se pudieran repetir.'], [a / t, 'Esa es la de la primera sola.'], [1 - k / N_, 'Esa es la de que haya al menos un cuento.']].filter(e => Math.abs(e[0] - k / N_) > 1e-9),
+            por: `{[${k}/${N_}] = ${mcd(k, N_) === N_ ? 1 : `[${k / mcd(k, N_)}/${N_ / mcd(k, N_)}]`}}` }; }
+        },
+        {
+          tipo: 'txt', q: 'La probabilidad de que llueva es 0,6 el sábado y 0,6 el domingo. Alguien suma y dice que la de que llueva algún día es 1,2. ¿Qué pasó? Suponé que un día no influye en el otro.',
+          modelo: 'Una probabilidad no puede pasar de 1. Al sumar, contó dos veces el caso en que llueve los dos días. Conviene lo contrario: que no llueva ninguno es 0,4 · 0,4 = 0,16, y que llueva al menos uno es 1 − 0,16 = 0,84.',
+          mirar: ['Dice que no puede ser mayor que 1.', 'Usa que no llueva ningún día.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -342,7 +400,11 @@ return {
     { t: 'arboles', q: 'Una caja tiene 3 lápices rojos y 5 negros. Sale un rojo y no se devuelve. ¿Qué probabilidad hay de que el segundo sea rojo?', ok: 1, ops: [m(fr(3, 8)), m(fr(2, 7)), m(fr(3, 7))], err: { 0: 'Ese lápiz ya no está.', 2: 'También hay un rojo menos.' } },
     { t: 'arboles', q: 'Un suceso junta dos finales de un árbol. ¿Qué se hace con sus probabilidades?', ok: 2, ops: ['Se multiplican', 'Se toma la mayor', 'Se suman'], err: { 0: 'Se multiplica a lo largo de un camino.', 1: 'Sirven los dos finales.' } },
     { t: 'test', q: 'Un test dio 30 positivos en enfermos y 70 en sanos. Si da positivo, ¿qué probabilidad hay de estar enfermo?', ok: 0, ops: ['0,3', '0,7', 'Cerca de 0,43'], err: { 1: 'Esa es la de estar sano.', 2: 'Se divide por todos los positivos, no solo por los falsos.' } },
-    { t: 'test', q: '¿Qué es un falso positivo?', ok: 1, ops: ['Un enfermo que da negativo', 'Un sano que da positivo', 'Un test vencido'], err: { 0: 'Ese es un falso negativo.', 2: 'Es un resultado equivocado: positivo en alguien sano.' } }
+    { t: 'test', q: '¿Qué es un falso positivo?', ok: 1, ops: ['Un enfermo que da negativo', 'Un sano que da positivo', 'Un test vencido'], err: { 0: 'Ese es un falso negativo.', 2: 'Es un resultado equivocado: positivo en alguien sano.' } },
+    ...conMat([
+    { t: 'almenos', q: 'La probabilidad de que no salga ningún premio es 0,35. ¿Cuál es la de que salga al menos uno?', ok: 0, ops: ['0,65', '0,35', 'No se puede saber'], err: { 1: 'Esa es la de que no salga ninguno.', 2: 'Son contrarias: juntas suman 1.' } },
+    { t: 'almenos', q: 'De 6 fichas verdes y 2 blancas se sacan dos sin devolver. ¿Qué cuenta da la probabilidad de que las dos sean verdes?', ok: 2, ops: ['{[6/8] · [6/8]}', '{[6/8] + [5/7]}', '{[6/8] · [5/7]}'], err: { 0: 'La primera no se devuelve: quedan 7 fichas, y 5 verdes.', 1: 'En un camino se multiplica.' } }
+    ])
   ],
 
   examen: [
@@ -386,6 +448,9 @@ CAPS[14].resumen = {
   ],
   test: [
     ['Un aviso puede ser falso', 'Imaginás 1.000 casos y contás los avisos verdaderos y los falsos. La pregunta es qué parte de todos los avisos es verdadera.', '90 correos bien marcados y 45 marcados por error: {[90/135] ≈ 0,67}.', 'avisos verdaderos ÷ (avisos verdaderos + avisos falsos)', 'Si lo que se busca es raro, los falsos pueden ser más que los verdaderos.']
+  ],
+  almenos: [
+    ['Al menos uno', 'Lo contrario es "ninguno". Calculás ese solo camino y lo restás de 1.', '5 blancas y 3 negras, dos sin devolver: {1 − [5/8] · [4/7] = [9/14]}.', 'P(al menos uno) = 1 − P(ninguno)', 'Lo contrario de "al menos una negra" no es "al menos una blanca".']
   ]
 };
 CAPS[14].figs = { arboles: 0 };

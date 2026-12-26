@@ -7,8 +7,8 @@ const lineal = (a, b, v) => suma([a, v], [b, '']);                            //
 const esc = (h, k) => { let s = ''; for (let i = 0; i < h; i++) for (let j = 0; j <= h; j++) s += C(170 - (h + 1) * k / 2 + k / 2 + j * k, 4 + k / 2 + i * k, k * .34, j <= i ? 'n' : 'b'); return svg(340, h * k + 10, s, `Dos escaleras de ${h} escalones forman un rectángulo de ${h} por ${h + 1}`); };
 return {
   num: 3, titulo: 'Expresiones algebraicas: factorización, patrones y demostraciones', corto: 'expresiones algebraicas', neg: true,
-  mapa: [['productos', 'patrones'], ['factorizar', 'probar'], ['cero', 'dominio']],
-  fuera: 'La fórmula que parece dar siempre primos (sección 4.1, página 42) y los capicúas (sección 4, página 41) no están en esta ruta: si entran, estudialos del libro. Racionalizar un denominador con dos términos (sección 1.2, página 35) y restar o multiplicar expresiones con letras en el denominador (sección 5.1, página 44) también se estudian del libro.',
+  mapa: [['productos', 'patrones'], ['factorizar', 'probar'], ['cero', 'dominio'], ['denominadores', 'racionalizar']],
+  fuera: 'La fórmula que parece dar siempre primos (sección 4.1, página 42) y los capicúas (sección 4, página 41) no están en esta ruta: si entran, estudialos del libro.',
   pregunta: 'si multiplicás dos números que difieren en 2 y sumás 1, siempre da un cuadrado. ¿Por qué?',
 
   temas: [
@@ -406,7 +406,136 @@ return {
           mirar: ['Nombra el número que queda afuera.', 'Dice que al gráfico le falta un punto.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'denominadores', t: 'Operar con denominadores', sec: 'Sección 5.1', pag: '44', antes: ['dominio'],
+      meta: 'Sumar, restar y multiplicar expresiones con la letra en el denominador.',
+      esencial: [
+        ['Se opera como con las fracciones.', 'Cada letra ocupa el lugar de un número.'],
+        ['Para sumar o restar hace falta el mismo denominador.', 'El producto de los dos denominadores sirve siempre.'],
+        ['Al cambiar el denominador, también cambia el numerador.', '{[4/x] = [4(x + 5)/x(x + 5)]}'],
+        ['Para multiplicar, factorizá antes.', 'Así ves qué factores se simplifican.'],
+        ['El dominio se mira al principio.', 'Quedan afuera los números que anulan algún denominador.']
+      ],
+      ejemplo: {
+        t: 'Escribir {[4/x] − [1/x + 5]} como una sola fracción',
+        pasos: [
+          ['{x ≠ 0} y {x ≠ −5}', 'Con esos números no se puede calcular.'],
+          ['{[4(x + 5)/x(x + 5)] − [x/x(x + 5)]}', 'Llevamos las dos al mismo denominador.'],
+          ['{[4x + 20 − x/x(x + 5)]}', 'Restamos los numeradores.'],
+          ['{[3x + 20/x(x + 5)]}', 'Controlamos con 5: {[4/5] − [1/10] = [7/10]} y {[35/50] = [7/10]}.']
+        ]
+      },
+      cuidado: 'Los denominadores no se suman. {[1/2] + [1/3]} no es {[2/5]}: da {[5/6]}.',
+      videos: [['un-mismo-denominador', 'Sumar fracciones con letras']],
+      ej: [
+        {
+          tipo: 'num', ini: [2, 3, 4], rnd: () => [azar(2, 7), azar(2, 7), azar(3, 9)],
+          make: (a, b, c) => ({
+            q: `{[${a}/x] + [${b}/x + ${c}] = [P · x + Q/x(x + ${c})]}. ¿Cuánto valen {P} y {Q}?`, r: [a + b, a * c], rot: ['{P}', '{Q}'],
+            pistas: ['¿Por qué hay que multiplicar cada numerador para llegar al mismo denominador?', `Arriba queda {${a}(x + ${c}) + ${b}x}.`],
+            err: [[[a + b, a], `El ${a} multiplica también al ${c}.`], [[a * c, a + b], 'Están al revés.'], [[a, a * c], `Falta sumar los ${b}{x} de la otra fracción.`]].filter(z => z[0].join() !== [a + b, a * c].join()),
+            por: `{${a}x + ${a * c} + ${b}x = ${a + b}x + ${a * c}}`
+          })
+        },
+        {
+          tipo: 'op', ini: [6, 4], rnd: () => { let a, b; do { a = azar(1, 9); b = azar(1, 9); } while (a === b); return [a, b]; },
+          make: (a, b) => ({
+            q: `¿Para qué números se puede calcular {[5/x − ${a}] + [2/x + ${b}]}?`, ok: 1, ops: [`Todos menos el ${a}`, `Todos menos el ${a} y el −${b}`, `Todos menos el −${a} y el ${b}`],
+            pistas: ['Mirá los dos denominadores.', `{x − ${a} = 0} y {x + ${b} = 0}`],
+            err: [[0, 'El segundo denominador también puede ser 0.'], [2, 'Revisá los signos: reemplazalos en cada denominador.']],
+            por: `Con ${a} se anula el primer denominador y con −${b}, el segundo.`
+          })
+        },
+        {
+          tipo: 'op', ini: [6], rnd: () => { let a; do a = azar(2, 11); while (a === 3 || a === 4); return [a]; },
+          make: a => ({
+            q: `Simplificá {[x^2 − ${a * a}/x] · [x/x + ${a}]}.`, ok: 2, ops: [`{x + ${a}}`, `{x − ${a * a}}`, `{x − ${a}}`],
+            pistas: ['¿Se puede factorizar algún numerador?', `{[(x + ${a})(x − ${a}) · x/x(x + ${a})]}`],
+            err: [[0, 'Ese es el factor que se simplifica.'], [1, 'Se simplifican factores, no términos. Factorizá primero.']],
+            por: `Se simplifican {x} y {x + ${a}}. Vale para {x} distinto de 0 y de −${a}.`
+          })
+        },
+        {
+          tipo: 'op', ini: [3, 7], rnd: () => [azar(2, 9), azar(2, 9)],
+          make: (a, b) => ({
+            q: `¿A qué es igual {[${a}/x]} dividido {[${b}/x + 1]}?`, ok: 0, ops: [`{[${a}(x + 1)/${b}x]}`, `{[${a * b}/x(x + 1)]}`, `{[${b}x/${a}(x + 1)]}`],
+            pistas: ['Para dividir, se multiplica por la fracción inversa.', `{[${a}/x] · [x + 1/${b}]}`],
+            err: [[1, 'Eso es multiplicar. Falta invertir la segunda.'], [2, 'Se invierte la segunda fracción, no la primera.']],
+            por: `{[${a}/x] · [x + 1/${b}] = [${a}(x + 1)/${b}x]}`
+          })
+        },
+        {
+          tipo: 'txt', q: 'Alguien escribe {[1/x] + [1/6] = [2/x + 6]}. Probá con {x = 3} y explicá qué pasó.',
+          modelo: 'Con 3, el primer miembro es 1/3 + 1/6 = 1/2, y el segundo, 2/9. No son iguales. Sumó numeradores y denominadores por separado. Con el mismo denominador queda (6 + x) sobre 6x, y con 3 da 9/18, que es 1/2.',
+          mirar: ['Reemplaza en los dos miembros.', 'Dice que hace falta el mismo denominador.']
+        }
+      ]
+    }),
+    conMat({
+      id: 'racionalizar', t: 'Racionalizar con dos términos', sec: 'Sección 1.2', pag: '35', antes: ['dominio'],
+      meta: 'Sacar las raíces de un denominador como {√(11) − √(6)}.',
+      esencial: [
+        ['Racionalizar es escribir la misma fracción sin raíces en el denominador.', ''],
+        ['Con dos términos se usa la suma por diferencia.', '{(√(a) − √(b))(√(a) + √(b)) = a − b}: cada raíz queda al cuadrado.'],
+        ['Si el denominador es una resta, se multiplica por la suma.', 'Y si es una suma, por la resta. Los números son los mismos.'],
+        ['Se multiplica arriba y abajo por lo mismo.', 'Es multiplicar por 1: el valor no cambia.']
+      ],
+      ejemplo: {
+        t: 'Racionalizar {[10/√(11) − √(6)]}',
+        pasos: [
+          ['{√(11) + √(6)}', 'Es una resta: elegimos la suma de los mismos números.'],
+          ['{[10(√(11) + √(6))/(√(11) − √(6))(√(11) + √(6))]}', 'Multiplicamos arriba y abajo.'],
+          ['{[10(√(11) + √(6))/11 − 6]}', 'Suma por diferencia: desaparecen las dos raíces.'],
+          ['{2(√(11) + √(6))}', '10 dividido 5 es 2.']
+        ]
+      },
+      cuidado: 'Multiplicar por {√(11)} no alcanza: abajo queda {11 − √(66)}. Todavía hay una raíz.',
+      videos: [['sacar-las-raices-de-abajo', 'Dos raíces menos']],
+      ej: [
+        {
+          tipo: 'op', ini: [7, 2, 1], rnd: () => { let a, b; do { a = azar(5, 15); b = azar(2, a - 1); } while ([a, b].some(v => Number.isInteger(Math.sqrt(v))) || a === 5 && b === 3 || a === 7 && b === 3); return [a, b, azar(0, 1)]; },
+          make: (a, b, w) => ({
+            q: `¿Por qué expresión conviene multiplicar arriba y abajo {[1/√(${a}) ${w ? '+' : '−'} √(${b})]}?`, ok: w ? 1 : 0, ops: [`{√(${a}) + √(${b})}`, `{√(${a}) − √(${b})}`, `{√(${a})}`],
+            pistas: ['¿Qué producto deja los dos términos al cuadrado?', 'Suma por diferencia: los mismos números, con el otro signo.'],
+            err: [[w ? 0 : 1, 'Queda un binomio al cuadrado, y el término del medio tiene una raíz.'], [2, `Queda {${a} ${w ? '+' : '−'} √(${a * b})}: todavía hay una raíz.`]],
+            por: `{(√(${a}) + √(${b}))(√(${a}) − √(${b})) = ${a - b}}`
+          })
+        },
+        {
+          tipo: 'num', ini: [13, 5], rnd: () => { let a, b; do { a = azar(5, 19); b = azar(2, a - 1); } while ([a, b].some(v => Number.isInteger(Math.sqrt(v)))); return [a, b]; },
+          make: (a, b) => ({
+            q: `¿Cuánto da {(√(${a}) − √(${b}))(√(${a}) + √(${b}))}?`, r: a - b,
+            pistas: ['¿Qué producto de binomios es?', 'Cada raíz queda al cuadrado, y se restan.'],
+            err: errs(a - b, [a * a - b * b, 'El cuadrado de la raíz de un número es ese número.'], [a + b, 'Los cuadrados se restan.'], [a * b, 'No se multiplican entre sí: es una resta de cuadrados.']),
+            por: `{${a} − ${b} = ${a - b}}`
+          })
+        },
+        {
+          tipo: 'num', ini: [4, 7], rnd: () => { let k, b; do { k = azar(2, 7); b = azar(2, k * k - 2); } while (Number.isInteger(Math.sqrt(b)) || k === 3 && b === 3); return [k, b]; },
+          make: (k, b) => ({
+            q: `Al racionalizar {[1/${k} − √(${b})]}, ¿qué número queda en el denominador?`, r: k * k - b,
+            pistas: [`Multiplicá por {${k} + √(${b})}.`, `{${k}^2 − (√(${b}))^2}`],
+            err: errs(k * k - b, [k - b, `El ${k} también queda al cuadrado.`], [k * k + b, 'En una suma por diferencia, los cuadrados se restan.']),
+            por: `{${k * k} − ${b} = ${k * k - b}}`
+          })
+        },
+        {
+          tipo: 'num', ini: [3, 10, 6], rnd: () => { let a, b; do { a = azar(5, 15); b = azar(2, a - 2); } while ([a, b].some(v => Number.isInteger(Math.sqrt(v))) || a === 7 && b === 3); return [azar(2, 6), a, b]; },
+          make: (c, a, b) => ({
+            q: `{[${c * (a - b)}/√(${a}) + √(${b})] = k(√(${a}) − √(${b}))}. ¿Cuánto vale {k}?`, r: c,
+            pistas: ['¿Qué queda en el denominador al multiplicar por la resta?', `{[${c * (a - b)}/${a} − ${b}]}`],
+            err: errs(c, [c * (a - b), `Falta dividir por ${a - b}.`], [a - b, 'Ese es el denominador que queda.']),
+            por: `{[${c * (a - b)}/${a - b}] = ${c}}`
+          })
+        },
+        {
+          tipo: 'txt', q: 'Alguien multiplica solo el denominador de {[1/√(7) − √(5)]} por {√(7) + √(5)} y escribe {[1/2]}. ¿Qué pasó?',
+          modelo: 'Cambió el valor de la fracción. Hay que multiplicar arriba y abajo por lo mismo, que es multiplicar por 1. Arriba queda √7 + √5, y el resultado es (√7 + √5) sobre 2.',
+          mirar: ['Dice que cambió el valor.', 'Multiplica también el numerador.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -421,7 +550,13 @@ return {
     { t: 'cero', q: `¿Qué soluciones tiene ${m(`(${x} + 2)(${x} − 9) = 0`)}?`, ok: 0, ops: ['−2 y 9', '2 y −9', 'Solo 9'], err: { 1: 'Los signos están cambiados: con 2 el primer factor da 4.', 2: 'El otro factor también puede ser 0.' } },
     { t: 'cero', q: `¿Qué soluciones tiene ${m(`${x2} = 12${x}`)}?`, ok: 2, ops: ['Solo 12', '12 y −12', '0 y 12'], err: { 0: 'Con 0 también se cumple.', 1: `Con −12 da 144 y −144.` } },
     { t: 'dominio', q: `¿Para qué números se puede calcular ${m(fr(5, `${x} − 8`))}?`, ok: 1, ops: ['Para todos', 'Para todos menos el 8', 'Para todos menos el −8'], err: { 0: 'Con 8, el denominador es 0.', 2: 'Con −8 el denominador es −16: se puede.' } },
-    { t: 'dominio', q: `¿Cuánto da ${m(fr(`${x} + 12`, `${x} + 4`))} cuando ${m(`${x} = 4`)}?`, ok: 0, ops: ['2', '3', '4'], err: { 1: 'Tachaste las x. No son factores: primero hay que reemplazar.', 2: 'Reemplazá: 16 dividido 8.' } }
+    { t: 'dominio', q: `¿Cuánto da ${m(fr(`${x} + 12`, `${x} + 4`))} cuando ${m(`${x} = 4`)}?`, ok: 0, ops: ['2', '3', '4'], err: { 1: 'Tachaste las x. No son factores: primero hay que reemplazar.', 2: 'Reemplazá: 16 dividido 8.' } },
+    ...conMat([
+    { t: 'denominadores', q: '¿A qué es igual {[2/x] + [3/x + 1]}?', ok: 1, ops: ['{[5/2x + 1]}', '{[5x + 2/x(x + 1)]}', '{[5/x(x + 1)]}'], err: { 0: 'Los denominadores no se suman.', 2: 'Al cambiar el denominador, cada numerador también cambia.' } },
+    { t: 'denominadores', q: '¿Para qué números se puede calcular {[1/x] · [x/x − 7]}?', ok: 2, ops: ['Para todos', 'Para todos menos el 7', 'Para todos menos el 0 y el 7'], err: { 0: 'Hay denominadores que pueden ser 0.', 1: 'La {x} se simplifica después: con 0 la primera fracción no existe.' } },
+    { t: 'racionalizar', q: '¿Cuánto da {(√(10) − √(3))(√(10) + √(3))}?', ok: 0, ops: ['7', '91', '{√(7)}'], err: { 1: 'El cuadrado de {√(10)} es 10, no 100.', 2: 'Cada raíz queda al cuadrado: ya no hay raíces.' } },
+    { t: 'racionalizar', q: '¿Por qué conviene multiplicar arriba y abajo {[1/√(6) + √(5)]}?', ok: 1, ops: ['{√(6) + √(5)}', '{√(6) − √(5)}', '{√(5)}'], err: { 0: 'Queda {11 + 2√(30)}: sigue habiendo una raíz.', 2: 'Queda {√(30) + 5}: sigue habiendo una raíz.' } }
+    ])
   ],
 
   examen: [
@@ -473,6 +608,13 @@ CAPS[3].resumen = {
   dominio: [
     ['Qué números quedan afuera', 'Los que hacen 0 el denominador, porque no se puede dividir por 0. Los demás forman el dominio.', 'En {[x^2 − 9/x − 3]}, el 3 queda afuera.', '', ''],
     ['Simplificar', 'Factorizá arriba y abajo. Si hay un factor repetido, se simplifica.', '{[(x + 3)(x − 3)/x − 3] = x + 3}, para {x} distinto de 3. El gráfico es una recta con un hueco.', '{[a · c/b · c] = [a/b]}, con {b} y {c} distintos de 0.', 'No se tachan términos que se suman.']
+  ],
+  denominadores: [
+    ['Sumar o restar', 'Se busca un denominador común, que puede ser el producto. Después se operan los numeradores.', '{[4/x] − [1/x + 5] = [3x + 20/x(x + 5)]}', '', 'Los denominadores no se suman.'],
+    ['Multiplicar y dividir', 'Factorizá, multiplicá arriba y abajo, y simplificá los factores iguales. Para dividir, multiplicá por la inversa.', '{[x^{2} − 9/x] · [x/x + 3] = x − 3}', '', 'Vale para los números que no anulan ningún denominador.']
+  ],
+  racionalizar: [
+    ['Dos raíces en el denominador', 'Multiplicá arriba y abajo por los mismos números, con el otro signo en el medio.', '{[10/√(11) − √(6)] = [10(√(11) + √(6))/11 − 6] = 2(√(11) + √(6))}', '{(√(a) − √(b))(√(a) + √(b)) = a − b}', '']
   ]
 };
 CAPS[3].figs = { productos: 0, patrones: 1, dominio: 1 };

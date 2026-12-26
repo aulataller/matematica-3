@@ -17,9 +17,10 @@ function caja({ a = 0, b, paso, cajas, nombres, rot = '' }) {
 }
 const enc = tabla(['Peso (kg)', 'Encomiendas'], [['[0; 10)', 16], ['[10; 20)', 40], ['[20; 30)', 16], ['[30; 50)', 8]]);
 const acum = tabla(['Menos de…', 'Porcentaje'], [['10 kg', '20 %'], ['20 kg', '70 %'], ['30 kg', '90 %'], ['50 kg', '100 %']]);
+const G_ = a => a * Math.PI / 180;
 return {
   num: 12, titulo: 'Estadística: cuartiles y diagramas de caja', corto: 'cuartiles y diagramas de caja', neg: true,
-  mapa: [['marcas', 'cuartiles'], ['percentiles', 'caja'], ['comparar'], ['atipicos']],
+  mapa: [['muestra'], ['marcas', 'cuartiles'], ['percentiles', 'caja'], ['comparar'], ['atipicos']],
   fuera: 'El índice de desarrollo humano (sección 1, página 166) no está en esta ruta. Si entra, estudialo del libro.',
   previo: 'Este capítulo usa la media, la mediana y la frecuencia acumulada (Matemática 2). El libro las recuerda en las secciones 1 y 3.',
   pregunta: 'dos heladerías tardan, en promedio, lo mismo en atender. ¿Da igual a cuál ir?',
@@ -402,7 +403,71 @@ return {
           mirar: ['Dice que atípico no es lo mismo que error.', 'Elige la mediana y explica por qué.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'muestra', t: 'Población, muestra y gráficos', sec: 'Antes de empezar', pag: '163', antes: [],
+      meta: 'Reconocer si una muestra puede engañar y elegir el gráfico que contesta la pregunta.',
+      esencial: [
+        ['La población son todos. La muestra, los que se consultan.', 'Se elige una muestra porque no se puede preguntar a todos.'],
+        ['Si una parte de la población no puede salir elegida, la muestra puede engañar.', 'Sumar más respuestas del mismo tipo no lo corrige.'],
+        ['Elegir al azar no favorece a ningún grupo.', 'Aun así, otra muestra daría números un poco distintos.'],
+        ['Cada gráfico contesta una pregunta.', 'Barras: qué categoría tiene más. Circular: qué parte del total es cada una. Histograma: cómo se reparten datos medidos.'],
+        ['En el gráfico circular, cada parte ocupa su fracción de 360°.', '']
+      ],
+      fig: () => { const c = [100, 82], r = 66, d = [['natación', 144, 'g'], ['fútbol', 108, 'cl'], ['básquet', 72, 'b'], ['otros', 36, 'nada']]; let s = '', u = 0; d.forEach(([t, g, k], i) => { const q = z => [c[0] + r * Math.sin(G_(z)), c[1] - r * Math.cos(G_(z))], [a, b] = [q(u), q(u + g)], w = [c[0] + r * .62 * Math.sin(G_(u + g / 2)), c[1] - r * .62 * Math.cos(G_(u + g / 2))]; s += `<path class="${k}" d="M${c}L${a}A${r} ${r} 0 0 1 ${b}Z"/>` + T(w[0], w[1] + 5, g + '°', 'f') + R(192, 26 + i * 30, 14, 14, k) + T(214, 38 + i * 30, `${t}: ${g / 7.2} (${g}°)`, 'izq'); u += g; }); return svg(340, 164, s, 'Gráfico circular de 50 respuestas: natación 20, con 144°; fútbol 15, con 108°; básquet 10, con 72°; otros 5, con 36°'); },
+      ejemplo: {
+        t: 'Un club de 900 socios encuesta a 50, elegidos al azar. 20 prefieren natación. ¿Qué ángulo le toca en el gráfico circular?',
+        pasos: [
+          ['900 y 50', 'La población son los 900 socios. La muestra, los 50 encuestados.'],
+          [`${fr(20, 50)} = 0,4`, 'Es la parte de la muestra que eligió natación.'],
+          ['0,4 · 360° = 144°', 'El giro completo representa a los 50.'],
+          ['0,4 · 900 = 360', 'Si la muestra es buena, unos 360 socios prefieren natación. Es una estimación.']
+        ]
+      },
+      cuidado: 'Una muestra grande no siempre es buena. Si la encuesta se hace en la pileta, gana natación aunque respondan 500.',
+      videos: [['grande-no-es-buena', '¿Más respuestas es mejor?']],
+      ej: [
+        {
+          tipo: 'num', ini: [60, 21], rnd: () => { const t = elegir(40, 50, 60, 90, 200); let k; do k = azar(4, t - 5); while (360 * k % t || k * 2 === t); return [t, k]; },
+          make: (t, k) => ({
+            q: `En una encuesta a ${t} personas, ${k} eligieron la opción A. ¿Qué ángulo le corresponde en un gráfico circular?`, r: 360 * k / t, u: '°',
+            pistas: ['¿Qué parte del total es?', `{[${k}/${t}] · 360}`],
+            err: errs(360 * k / t, [redondear(100 * k / t, 2), 'Ese es el porcentaje. El giro completo son 360°.'], [k, 'Esa es la cantidad de personas, no el ángulo.'], [360 - 360 * k / t, 'Ese es el ángulo de las demás respuestas.']),
+            por: `{[${k}/${t}] · 360 = ${n(360 * k / t)}}`
+          })
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 3)],
+          make: w => { const c = [['¿Qué parte de los gastos de un kiosco se va en cada cosa?', 1], ['¿Cuál de cinco colectivos tuvo más pasajeros, y por cuánto?', 0], ['¿Cómo se reparten los tiempos de 300 corredores, medidos en minutos?', 2], ['¿Cómo se reparten los pesos de 150 paquetes, en gramos?', 2]][w]; return {
+            q: `¿Qué gráfico contesta mejor esta pregunta? "${c[0]}"`, ok: c[1], ops: ['De barras', 'Circular', 'Histograma'],
+            pistas: ['¿Compara cantidades, muestra partes de un total o reparte medidas en intervalos?', ['Pregunta por partes de un total.', 'Pregunta por la diferencia entre categorías.', 'Son medidas: se agrupan en intervalos.', 'Son medidas: se agrupan en intervalos.'][w]],
+            err: [0, 1, 2].filter(i => i !== c[1]).map(i => [i, ['Las barras sirven para comparar categorías.', 'El circular muestra partes de un total.', 'El histograma es para medidas agrupadas en intervalos.'][i]]),
+            por: ['Son partes de un total.', 'Se comparan alturas desde 0.', 'Son datos medidos.', 'Son datos medidos.'][w] }; }
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 3)],
+          make: w => { const c = [['Para saber cuánto leen los vecinos de un barrio', 'a 400 personas que salen de la biblioteca', 'a 60 vecinos sorteados del padrón', 'a 200 personas en una librería'], ['Para saber si los estudiantes de una escuela desayunan', 'a 120 que compran en el kiosco del recreo', 'a 40 sorteados de la lista de toda la escuela', 'a los 30 de un mismo curso'], ['Para saber si una ciudad quiere más bicisendas', 'a 500 personas que van en bicicleta', 'a 80 personas sorteadas entre todos los habitantes', 'a 300 personas en una bicicletería'], ['Para saber qué opinan los clientes de un supermercado', 'a 250 que hacen un reclamo', 'a 50 sorteados entre todos los que compraron en el mes', 'a los primeros 100 de un sábado']][w]; return {
+            q: `${c[0]}, ¿a quiénes conviene encuestar?`, ok: 1, ops: c.slice(1).map(t => t[0].toUpperCase() + t.slice(1)),
+            pistas: ['¿Quiénes quedan afuera en cada opción?', 'Fijate cómo se eligen, no cuántos son.'],
+            err: [[0, 'Son más, pero todos del mismo tipo.'], [2, 'Muchos no tienen ninguna posibilidad de salir elegidos.']],
+            por: 'Con un sorteo entre todos, ningún grupo queda afuera.' }; }
+        },
+        {
+          tipo: 'num', ini: [2400, 80, 28], rnd: () => { const m_ = elegir(40, 50, 80), k = elegir(12, 15, 20, 25, 30); return [m_ * k, m_, azar(5, m_ - 6)]; },
+          make: (P_, m_, k) => ({
+            q: `De ${n(P_)} estudiantes se sorteó una muestra de ${m_}, y ${k} viajan en tren. Según la muestra, ¿cuántos de los ${n(P_)} viajan en tren, aproximadamente?`, r: P_ * k / m_,
+            pistas: ['¿Qué parte de la muestra viaja en tren?', `{[${k}/${m_}] · ${P_}}`],
+            err: errs(P_ * k / m_, [k, 'Esos son los de la muestra.'], [P_ - P_ * k / m_, 'Esos son los que no viajan en tren.'], [P_ / k, 'Primero hace falta la parte de la muestra.']),
+            por: `Cada persona de la muestra representa a {[${P_}/${m_}] = ${P_ / m_}}: {${k} · ${P_ / m_} = ${n(P_ * k / m_)}}`
+          })
+        },
+        {
+          tipo: 'txt', q: 'Un programa de radio pregunta algo a sus oyentes y llaman 3.000 personas. Otro equipo sortea 100 vecinos de la ciudad y les pregunta lo mismo. ¿En qué resultado confiarías más?',
+          modelo: 'En el de los 100 vecinos. En la radio contestan solo quienes la escuchan y tienen ganas de llamar: por más que sean muchos, los demás quedan afuera. En el sorteo, cualquier vecino puede salir elegido.',
+          mirar: ['Dice quiénes quedan afuera en la radio.', 'Separa el tamaño de la muestra de cómo se eligió.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -417,7 +482,11 @@ return {
     { t: 'comparar', q: 'Dos líneas de tren tienen la misma mediana de demora. La caja de una es mucho más corta. ¿Qué quiere decir?', ok: 0, ops: ['Sus demoras son más parejas', 'Tarda menos', 'Tiene menos datos'], err: { 1: 'El centro es el mismo.', 2: 'La caja no muestra cuántos datos hay.' } },
     { t: 'comparar', q: 'En un curso, 7 es Q1 de las notas. En otro, 7 es Q3. Se aprueba con 7. ¿En cuál aprobaron más?', ok: 1, ops: ['En el segundo', 'En el primero', 'Igual en los dos'], err: { 0: 'En el segundo, 7 deja por debajo a tres cuartos.', 2: 'Q1 y Q3 dejan partes distintas por debajo.' } },
     { t: 'atipicos', q: 'Q1 = 10 y Q3 = 14. ¿Desde qué valor un dato alto es atípico?', ok: 2, ops: ['Más de 18', 'Más de 16', 'Más de 20'], err: { 0: 'Es 1,5 veces el rango, no una.', 1: 'El rango es 4, y 1,5 · 4 es 6.' } },
-    { t: 'atipicos', q: 'El dato más grande de una lista se hace mucho más grande. ¿Qué cambia?', ok: 0, ops: ['La media', 'La mediana', 'Q1'], err: { 1: 'Depende de los lugares, y no cambiaron.', 2: 'Depende de los lugares, y no cambiaron.' } }
+    { t: 'atipicos', q: 'El dato más grande de una lista se hace mucho más grande. ¿Qué cambia?', ok: 0, ops: ['La media', 'La mediana', 'Q1'], err: { 1: 'Depende de los lugares, y no cambiaron.', 2: 'Depende de los lugares, y no cambiaron.' } },
+    ...conMat([
+    { t: 'muestra', q: 'Se sortean 60 de los 1.500 trabajadores de una fábrica y se les pregunta cómo viajan. ¿Cuál es la población?', ok: 1, ops: ['Los 60 sorteados', 'Los 1.500 trabajadores', 'Los medios de transporte'], err: { 0: 'Esa es la muestra.', 2: 'Esa es la información que se busca.' } },
+    { t: 'muestra', q: 'Un cuarto de los encuestados contestó "sí". ¿Qué ángulo ocupa en el gráfico circular?', ok: 2, ops: ['25°', '45°', '90°'], err: { 0: 'Ese es el porcentaje: 25 %.', 1: 'Un cuarto de 360° es más.' } }
+    ])
   ],
 
   examen: [
@@ -463,6 +532,10 @@ CAPS[12].resumen = {
   atipicos: [
     ['Datos muy lejos de la caja', 'Medís la caja, tomás una vez y media ese largo y lo llevás hacia afuera desde cada borde. Lo que queda más lejos es atípico.', 'En el dibujo, la caja mide 6: el límite es {18 + 1,5 · 6 = 27}. El 36 lo pasa.', 'Límite de arriba: Q3 + 1,5 · (Q3 − Q1)<br>Límite de abajo: Q1 − 1,5 · (Q3 − Q1)', 'Es un acuerdo. Atípico no quiere decir error.'],
     ['Un dato extremo mueve la media', 'La media usa todos los valores. Los cuartiles miran los lugares.', 'Si en 2; 4; 6 el 6 pasa a 60, la mediana sigue en 4 y la media pasa de 4 a 22.', '', '']
+  ],
+  muestra: [
+    ['Todos o algunos', 'La población son todos. La muestra, los que se consultan. Conviene elegirla al azar, para que nadie quede afuera.', '50 socios sorteados entre 900.', '', 'Una muestra grande también puede engañar, si todos son del mismo tipo.'],
+    ['Gráfico circular', 'Cada parte ocupa su fracción del giro completo.', '20 de 50: {[20/50] · 360° = 144°}.', 'ángulo = parte ÷ total · 360°', 'Para comparar cantidades conviene el de barras. Para medidas, el histograma.']
   ]
 };
-CAPS[12].figs = { percentiles: 0, caja: 0, comparar: 0, atipicos: 0 };
+CAPS[12].figs = { percentiles: 0, caja: 0, comparar: 0, atipicos: 0, muestra: 1 };
