@@ -348,7 +348,7 @@ return {
         ['Se llama atípico al que se aleja mucho de la caja.', 'Más de 1,5 veces el rango intercuartil. Es un acuerdo, no un teorema.'],
         ['Hay un límite de cada lado.', 'Q3 más 1,5 veces el rango, y Q1 menos 1,5 veces el rango.'],
         ['En el dibujo va aparte, con un punto.', 'El bigote llega hasta el último dato que no es atípico.'],
-        ['Un dato extremo mueve la media, pero no la caja.', 'Los cuartiles dependen de los lugares.']
+        ['Un dato extremo mueve la media, pero no la caja.', 'Con 6 datos o más, si crece el dato más grande, los cuartiles no cambian: dependen de los lugares.']
       ],
       fig: () => caja({ b: 40, paso: 5, cajas: [['', [8, 12, 15, 18, 25], [36]]], rot: 'Diagrama de caja con Q1 12, mediana 15, Q3 18, bigote hasta 25 y un punto suelto en 36' }),
       ejemplo: {

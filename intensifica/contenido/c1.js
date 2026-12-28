@@ -20,7 +20,7 @@ return {
         ['Un racional se puede escribir como fracción de enteros.', `Su decimal termina o se repite: ${m(`${fr(5, 8)} = 0,625`)} y ${m(`${fr(1, 3)} = 0,333…`)}`],
         ['Un irracional no se puede escribir así.', `Su decimal sigue sin fin y sin período, como ${m(`${raiz(7)} = 2,645751…`)}`],
         ['Cada cifra elige un tramo diez veces más chico.', 'Un solo punto está en todos esos tramos: es el número.'],
-        ['Para comparar dos positivos, buscá la primera cifra distinta.', 'El que tiene la cifra menor es el menor. Entre negativos, el orden se invierte.']
+        ['Para comparar dos positivos, buscá la primera cifra distinta.', 'Vale si ninguno termina en nueves repetidos. El que tiene la cifra menor es el menor. Entre negativos, el orden se invierte.']
       ],
       fig: () => graduada({ a: 2, b: 3, paso: .1, marcas: [[2, '2'], [2.6, '2,6'], [2.7, '2,7'], [3, '3']], puntos: [[Math.sqrt(7), '√7']], rot: 'Raíz de 7 está entre 2,6 y 2,7' }),
       ejemplo: {
@@ -152,7 +152,7 @@ return {
         ['Una cota es un valor que queda por debajo o por encima.', `${m(`2,64 &lt; ${raiz(7)} &lt; 2,65`)}`],
         ['Las cotas se suman.', 'Las de abajo entre sí y las de arriba entre sí.'],
         ['Si son positivas, también se multiplican.', ''],
-        ['Son seguras las cifras en que coinciden las dos cotas.', 'Si necesitás más cifras, empezá con cotas más finas.'],
+        ['Son seguras las cifras en que coinciden las dos cotas, hasta la primera distinta.', 'Si necesitás más cifras, empezá con cotas más finas.'],
         ['El resultado exacto se escribe con las raíces.', `${m(`${raiz(7)} + ${raiz(11)}`)} es exacto. El decimal, no.`]
       ],
       ejemplo: {
