@@ -48,3 +48,7 @@ Páginas propias que acompañan los recuadros del libro con programas de geometr
 `ejercicios/N/` tiene los ejercicios con gráficos del capítulo N: la página, la hoja para imprimir y las respuestas.
 El QR de la primera página de cada capítulo del libro abre `https://aperisse.com.ar/matematica-3/ejercicios/N/`:
 esas direcciones van impresas y no se cambian.
+
+## Actualizaciones
+
+- 28/12/2026: "Intensificá", capítulos 1 y 12: tres frases con la misma condición que el libro.
