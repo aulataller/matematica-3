@@ -10,13 +10,13 @@ const fTan = (paso = 3) => { const O = [104, 104], r = 60, P_ = [264, 104], d = 
 return {
   num: 9, titulo: 'Circunferencia: ángulos, puntos notables y tangentes', corto: 'circunferencia',
   mapa: [['inscripto', 'tangente'], ['mismo', 'cuadri'], ['notables', 'trazar']],
-  fuera: 'La prueba de que el inscripto es la mitad del central, en sus tres casos (sección 1, páginas 119 y 120), la de que las alturas se cortan en un punto (sección 4.1, página 126) y la del recíproco para cuadriláteros (sección 3, página 123) no están en esta ruta. Si entran, estudialas del libro.',
+  fuera: 'La prueba de que el inscripto es la mitad del central, en sus tres casos (sección 1, páginas 125 y 126), la de que las alturas se cortan en un punto (sección 4.1, página 132) y la del recíproco para cuadriláteros (sección 3, página 129) no están en esta ruta. Si entran, estudialas del libro.',
   previo: 'Este capítulo usa los ángulos de un triángulo y la bisectriz (Matemática 1), y la mediatriz y el teorema de Pitágoras (Matemática 2). El libro recuerda varios de esos temas.',
   pregunta: 'si movés el vértice de un ángulo por el borde de un círculo, sin mover los otros dos puntos, ¿cambia el ángulo?',
 
   temas: [
     {
-      id: 'inscripto', t: 'Ángulo inscripto y central', sec: 'Sección 1', pag: '119 y 120', antes: [],
+      id: 'inscripto', t: 'Ángulo inscripto y central', sec: 'Sección 1', pag: '125 y 126', antes: [],
       meta: 'Calcular uno sabiendo el otro.',
       esencial: [
         ['El central tiene el vértice en el centro.', 'Sus lados son dos radios.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'tangente', t: 'Recta tangente', sec: 'Sección 5', pag: '127 a 131', antes: [],
+      id: 'tangente', t: 'Recta tangente', sec: 'Sección 5', pag: '133 a 137', antes: [],
       meta: 'Reconocer una tangente y usar el ángulo recto que forma con el radio.',
       esencial: [
         ['Una tangente toca la circunferencia en un solo punto.', ''],
@@ -145,7 +145,7 @@ return {
       ]
     },
     {
-      id: 'mismo', t: 'Mismo arco, mismo ángulo', sec: 'Sección 2', pag: '121 y 122', antes: ['inscripto'],
+      id: 'mismo', t: 'Mismo arco, mismo ángulo', sec: 'Sección 2', pag: '127 y 128', antes: ['inscripto'],
       meta: 'Comparar ángulos sin calcular el central y reconocer ángulos rectos.',
       esencial: [
         ['Los inscriptos que abarcan el mismo arco son iguales.', 'Todos son la mitad del mismo central.'],
@@ -210,7 +210,7 @@ return {
       ]
     },
     {
-      id: 'cuadri', t: 'Cuadriláteros inscriptos', sec: 'Sección 3', pag: '123 y 124', antes: ['inscripto'],
+      id: 'cuadri', t: 'Cuadriláteros inscriptos', sec: 'Sección 3', pag: '129 y 130', antes: ['inscripto'],
       meta: 'Usar que los ángulos opuestos suman 180°.',
       esencial: [
         ['Está inscripto si sus cuatro vértices están en una circunferencia.', 'No todo cuadrilátero se puede inscribir.'],
@@ -272,7 +272,7 @@ return {
       ]
     },
     {
-      id: 'notables', t: 'Puntos notables del triángulo', sec: 'Sección 4', pag: '124 a 126', antes: ['mismo'],
+      id: 'notables', t: 'Puntos notables del triángulo', sec: 'Sección 4', pag: '130 a 132', antes: ['mismo'],
       meta: 'Saber qué punto sirve para cada cosa.',
       esencial: [
         ['Las tres mediatrices se cortan en el circuncentro.', 'Está a la misma distancia de los tres vértices. Es el centro de la circunferencia que pasa por ellos.'],
@@ -334,7 +334,7 @@ return {
       ]
     },
     conMat({
-      id: 'trazar', t: 'Trazar tangentes con regla y compás', sec: 'Sección 5.2', pag: '130', antes: ['mismo'],
+      id: 'trazar', t: 'Trazar tangentes con regla y compás', sec: 'Sección 5.2', pag: '136', antes: ['mismo'],
       meta: 'Dibujar la tangente por un punto y las dos tangentes desde afuera.',
       esencial: [
         ['La tangente es perpendicular al radio en el punto donde toca.', 'Por un punto T de la circunferencia, se traza la perpendicular a OT.'],

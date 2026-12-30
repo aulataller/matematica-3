@@ -6,7 +6,7 @@ const cr = (k, m_) => (k === 1 ? '' : k) + raiz(m_);                            
 return {
   num: 2, titulo: 'Radicales y exponente fraccionario', corto: 'radicales', neg: true,
   mapa: [['raiz'], ['props'], ['extraer', 'expo'], ['racional']],
-  fuera: `La razón entre los lados de la hoja A4 (sección 4.1, páginas 26 y 27) y por qué se rompe el exponente fraccionario con base negativa (sección 5.1, página 30) no están en esta ruta: si entran, estudialas del libro.`,
+  fuera: `La razón entre los lados de la hoja A4 (sección 4.1, páginas 27 y 28) y por qué se rompe el exponente fraccionario con base negativa (sección 5.1, página 31) no están en esta ruta: si entran, estudialas del libro.`,
   previo: 'Este capítulo usa los <a href="#1/recta">números irracionales</a> y las <a href="#1/cotas">cotas</a> (capítulo 1).',
   pregunta: 'al doblar una hoja A4 por la mitad, la mitad tiene la misma forma. ¿Qué relación tienen los lados?',
 
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'extraer', t: 'Extraer factores y sumar', sec: 'Sección 3', pag: '24 y 25', antes: ['props'],
+      id: 'extraer', t: 'Extraer factores y sumar', sec: 'Sección 3', pag: '24 a 26', antes: ['props'],
       meta: 'Simplificar un radical y juntar los que son semejantes.',
       esencial: [
         ['Buscá un factor que sea un cuadrado y sacalo de la raíz.', `${m(`${r(50)} = ${r('25 · 2')} = 5${r(2)}`)}`],
@@ -208,7 +208,7 @@ return {
       ]
     },
     {
-      id: 'expo', t: 'Exponente fraccionario', sec: 'Sección 5', pag: '28 a 31', antes: ['props'],
+      id: 'expo', t: 'Exponente fraccionario', sec: 'Sección 5', pag: '29 a 32', antes: ['props'],
       meta: 'Pasar de una potencia con exponente fraccionario a una raíz, y calcular.',
       esencial: [
         ['El denominador es el índice de la raíz. El numerador, el exponente.', `${m(`${pe(A, '<i>m</i>', '<i>n</i>').replace('NaN', '<i>m</i>')} = ${rn('<i>n</i>', `${A}<sup><i>m</i></sup>`)}`)}, con base positiva.`],
@@ -274,7 +274,7 @@ return {
       ]
     },
     {
-      id: 'racional', t: 'Racionalización de denominadores', sec: 'Sección 4', pag: '25 a 28', antes: ['extraer'],
+      id: 'racional', t: 'Racionalización de denominadores', sec: 'Sección 4', pag: '26 a 29', antes: ['extraer'],
       meta: 'Escribir una fracción sin raíces en el denominador, sin cambiar su valor.',
       esencial: [
         ['Racionalizar es quitar la raíz del denominador.', 'El valor no cambia: solo cambia la escritura.'],
