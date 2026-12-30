@@ -15,7 +15,7 @@ return {
 
   temas: [
     {
-      id: 'razones', t: 'Seno, coseno y tangente', sec: 'Secciones 1 y 2', pag: '154 a 156', antes: [],
+      id: 'razones', t: 'Seno, coseno y tangente', sec: 'Secciones 1 y 2', pag: '150 a 152', antes: [],
       meta: 'Reconocer los lados y escribir las tres razones.',
       esencial: [
         ['La hipotenusa está enfrente del ángulo recto.', 'Es el lado más largo.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'lados', t: 'Calcular un lado', sec: 'Sección 4', pag: '157 a 160', antes: ['razones'],
+      id: 'lados', t: 'Calcular un lado', sec: 'Sección 4', pag: '153 a 156', antes: ['razones'],
       meta: 'Encontrar un lado con un ángulo y otro lado.',
       esencial: [
         ['Dibujá el triángulo y marcá el ángulo recto.', 'Escribí el lado que conocés y el que buscás.'],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'relaciones', t: 'Relaciones entre las razones', sec: 'Sección 2', pag: '155 y 156', antes: ['razones'],
+      id: 'relaciones', t: 'Relaciones entre las razones', sec: 'Sección 2', pag: '151 y 152', antes: ['razones'],
       meta: 'Pasar de una razón a las otras sin conocer el ángulo.',
       esencial: [
         ['El cuadrado del seno más el cuadrado del coseno da 1.', m(`sen<sup>2</sup> ${al} + cos<sup>2</sup> ${al} = 1`)],
@@ -206,7 +206,7 @@ return {
       ]
     },
     {
-      id: 'angulos', t: 'Calcular un ángulo', sec: 'Sección 4', pag: '158, 159 y 161', antes: ['lados'],
+      id: 'angulos', t: 'Calcular un ángulo', sec: 'Sección 4', pag: '154, 155 y 157', antes: ['lados'],
       meta: 'Encontrar el ángulo con dos lados, y usar elevación y depresión.',
       esencial: [
         ['Con dos lados se calcula una razón.', 'Elegís la que usa los dos que conocés.'],
@@ -269,7 +269,7 @@ return {
       ]
     },
     {
-      id: 'exactos', t: 'Valores exactos de ángulos notables', sec: 'Sección 3', pag: '157', antes: ['relaciones'],
+      id: 'exactos', t: 'Valores exactos de ángulos notables', sec: 'Sección 3', pag: '153', antes: ['relaciones'],
       meta: 'Usar 30°, 45° y 60° sin calculadora.',
       esencial: [
         ['Medio cuadrado tiene ángulos de 45°.', `Con lado 1, la hipotenusa mide ${m(raiz(2))}.`],
@@ -333,7 +333,7 @@ return {
       ]
     },
     {
-      id: 'coseno', t: 'Teorema del coseno', sec: 'Sección 5', pag: '161 a 163', antes: ['exactos'],
+      id: 'coseno', t: 'Teorema del coseno', sec: 'Sección 5', pag: '157 a 159', antes: ['exactos'],
       meta: 'Calcular el tercer lado cuando no hay ángulo recto.',
       esencial: [
         ['Sirve con dos lados y el ángulo agudo entre ellos.', `Los lados son ${m('<i>a</i>')} y ${m('<i>b</i>')}; el ángulo, ${m('C')}.`],
@@ -397,7 +397,7 @@ return {
       ]
     },
     conMat({
-      id: 'ondas', t: 'Gráficos del seno, el coseno y la tangente', sec: 'Secciones 6 y 6.1', pag: '163 a 165', antes: ['exactos'],
+      id: 'ondas', t: 'Gráficos del seno, el coseno y la tangente', sec: 'Secciones 6 y 6.1', pag: '159 a 161', antes: ['exactos'],
       meta: 'Leer las tres curvas: cortes, máximos, mínimos, período y asíntotas.',
       esencial: [
         ['Entre 0° y 90°, el seno crece y el coseno decrece.', 'Se cortan en 45°, donde los dos catetos son iguales.'],
@@ -461,7 +461,7 @@ return {
       ]
     }),
     conMat({
-      id: 'area', t: 'El área de un triángulo con el seno', sec: 'Sección 4.1', pag: '160', antes: ['coseno'],
+      id: 'area', t: 'El área de un triángulo con el seno', sec: 'Sección 4.1', pag: '156', antes: ['coseno'],
       meta: 'Calcular el área con dos lados y el ángulo que forman.',
       esencial: [
         ['El área es base por altura, dividido 2.', 'Si no se conoce la altura, se calcula.'],

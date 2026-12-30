@@ -8,7 +8,7 @@ const esc = (h, k) => { let s = ''; for (let i = 0; i < h; i++) for (let j = 0; 
 return {
   num: 3, titulo: 'Expresiones algebraicas: factorización, patrones y demostraciones', corto: 'expresiones algebraicas', neg: true,
   mapa: [['productos', 'patrones'], ['factorizar', 'probar'], ['cero', 'dominio'], ['denominadores', 'racionalizar']],
-  fuera: 'La fórmula que parece dar siempre primos (sección 4.1, página 43) y los capicúas (sección 4, página 43) no están en esta ruta: si entran, estudialos del libro.',
+  fuera: 'La fórmula que parece dar siempre primos (sección 4.1, páginas 42 y 43) y los capicúas (sección 4, página 42) no están en esta ruta: si entran, estudialos del libro.',
   pregunta: 'si multiplicás dos números que difieren en 2 y sumás 1, siempre da un cuadrado. ¿Por qué?',
 
   temas: [
@@ -144,7 +144,7 @@ return {
       ]
     },
     {
-      id: 'factorizar', t: 'Factorizar', sec: 'Secciones 2 y 2.2', pag: '37 a 39', antes: ['productos'],
+      id: 'factorizar', t: 'Factorizar', sec: 'Secciones 2 y 2.2', pag: '36 a 39', antes: ['productos'],
       meta: 'Escribir una suma como un producto, reconociendo tres formas.',
       esencial: [
         ['Factorizar es pasar de una suma a un producto.', 'El valor no cambia: es la misma expresión escrita de otra manera.'],
@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'probar', t: 'Demostraciones con letras', sec: 'Sección 4', pag: '42 a 44', antes: ['patrones'],
+      id: 'probar', t: 'Demostraciones con letras', sec: 'Sección 4', pag: '42 y 43', antes: ['patrones'],
       meta: 'Probar que algo vale siempre, o mostrar que no con un contraejemplo.',
       esencial: [
         ['Los ejemplos no prueban que algo vale siempre.', 'Siempre queda un número sin probar.'],
@@ -343,7 +343,7 @@ return {
       ]
     },
     {
-      id: 'dominio', t: 'Expresiones con denominador', sec: 'Sección 5', pag: '45 a 47', antes: ['factorizar'],
+      id: 'dominio', t: 'Expresiones con denominador', sec: 'Sección 5', pag: '44 a 46', antes: ['factorizar'],
       meta: 'Simplificar una expresión y decir para qué números vale.',
       esencial: [
         ['No se puede dividir por 0.', `${m(fr(`${x2} − 9`, `${x} − 3`))} no está definida en 3.`],
@@ -408,7 +408,7 @@ return {
       ]
     },
     conMat({
-      id: 'denominadores', t: 'Operar con denominadores', sec: 'Sección 5.1', pag: '46', antes: ['dominio'],
+      id: 'denominadores', t: 'Operar con denominadores', sec: 'Sección 5.1', pag: '45', antes: ['dominio'],
       meta: 'Sumar, restar y multiplicar expresiones con la letra en el denominador.',
       esencial: [
         ['Se opera como con las fracciones.', 'Cada letra ocupa el lugar de un número.'],
