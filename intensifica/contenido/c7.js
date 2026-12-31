@@ -9,7 +9,7 @@ const FORM = (b, r, d) => fr(`${b} ± ${r}`, d);
 return {
   num: 7, titulo: 'Ecuaciones cuadráticas: fórmula resolvente y discriminante', corto: 'ecuaciones cuadráticas', neg: true,
   mapa: [['cuadrado', 'cero'], ['completar'], ['formula'], ['cuantas', 'problemas'], ['corte', 'soluciones'], ['inecuaciones']],
-  fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 94), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 96) está en un video y en dos ejercicios.',
+  fuera: 'De dónde sale la fórmula resolvente, paso por paso (sección 4, página 93), no está en esta ruta: si entra, estudiala del libro. La cuenta para encontrar dos números con su suma y su producto (sección 4.1, página 95) está en un video y en dos ejercicios.',
   previo: 'Este capítulo usa <a href="#3/factorizar">factorizar</a> y el <a href="#3/cero">producto cero</a> (capítulo 3), y la <a href="#6/canonica">forma canónica</a> (capítulo 6).',
   pregunta: 'el ancho de un cantero sale de una ecuación con dos soluciones. ¿Por qué el cantero tiene un solo ancho?',
 
@@ -278,7 +278,7 @@ return {
       ]
     },
     {
-      id: 'cuantas', t: 'Cuántas soluciones hay', sec: 'Sección 4', pag: '95 y 96', antes: ['formula'],
+      id: 'cuantas', t: 'Cuántas soluciones hay', sec: 'Sección 4', pag: '94 y 95', antes: ['formula'],
       meta: 'Saber cuántas soluciones tiene una ecuación sin resolverla.',
       esencial: [
         [`El discriminante es ${m(`${D_} = ${b_}<sup>2</sup> − 4${a_}${c_}`)}.`, 'Es el número que queda debajo de la raíz.'],
@@ -342,7 +342,7 @@ return {
       ]
     },
     {
-      id: 'problemas', t: 'Qué soluciones sirven', sec: 'Secciones 4.1 y 5', pag: '96 a 98', antes: ['formula'],
+      id: 'problemas', t: 'Qué soluciones sirven', sec: 'Secciones 4.1 y 5', pag: '95 a 98', antes: ['formula'],
       meta: 'Plantear la ecuación de un problema y quedarse con las soluciones que tienen sentido.',
       esencial: [
         ['Ponemos nombre a lo que buscamos.', 'Y escribimos qué valores puede tomar: es el dominio del problema.'],
@@ -483,7 +483,7 @@ return {
       ]
     },
     conMat({
-      id: 'soluciones', t: 'Factorizar con las soluciones', sec: 'Sección 4.2', pag: '97', antes: ['cuantas'],
+      id: 'soluciones', t: 'Factorizar con las soluciones', sec: 'Sección 4.2', pag: '96', antes: ['cuantas'],
       meta: 'Escribir {ax^2 + bx + c} como producto, también cuando {a} no es 1.',
       esencial: [
         ['Las soluciones dan los factores.', 'Si son {x_1} y {x_2}: {ax^2 + bx + c = a(x − x_1)(x − x_2)}.'],
